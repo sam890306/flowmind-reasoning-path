@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { GAPS, GLOSSARY, VERDICTS, VOCAB, reasonLabel } from './data'
+import { Prose, inline } from './Markdown'
 
 const P = {
   fleet: 'M3 5h7v6H3zM14 5h7v4h-7zM14 12h7v7h-7zM3 14h7v5H3z',
@@ -84,13 +85,19 @@ export function Clamp({ text, lines = 3, className = '' }) {
   const [open, setOpen] = useState(false)
   if (!text) return null
   const body = String(text).trim()
-  if (body.length <= lines * 90 && body.split('\n').length <= lines) return <p className={`prose ${className}`}>{body}</p>
+  if (body.length <= lines * 80 && body.split('\n').length <= lines) return <Prose text={body} className={className} />
   return (
     <div className="clamp">
-      <p className={`prose ${className}${open ? '' : ' clamped'}`} style={{ '--lines': lines }}>{body}</p>
+      <div className={open ? '' : 'clamped'} style={{ '--lines': lines }}><Prose text={body} className={className} /></div>
       <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Show more'}</button>
     </div>
   )
+}
+
+/** A generated sentence with its figures set apart by weight only (same face, same size). */
+export function Emph({ text }) {
+  const parts = String(text).split(/((?<![\w.])[+−-]?\d[\d,]*(?:\.\d+)?%?(?![\w]))/)
+  return <>{parts.map((p, i) => (i % 2 ? <b key={i}>{p}</b> : p))}</>
 }
 
 /** A long id: shortened, full value in the title, copied on click. */
@@ -109,10 +116,11 @@ export const fmtDate = (iso, time) => (iso ? new Date(iso).toLocaleString('en-GB
 /** Goal text: clamped to three lines with a toggle when it is long, a plain paragraph otherwise. */
 export function Goal({ text = '' }) {
   const [open, setOpen] = useState(false)
-  if (text.length <= 260 && text.split('\n').length <= 3) return <p className="sub">{text}</p>
+  const body = /\$|\\[([]/.test(text) ? inline(text, 'goal') : text // formulas in a goal render; plain goals stay plain text
+  if (text.length <= 260 && text.split('\n').length <= 3) return <p className="sub">{body}</p>
   return (
     <div className="goal">
-      <p className={`sub${open ? ' goal-open' : ' goal-clamp'}`}>{text}</p>
+      <p className={`sub${open ? ' goal-open' : ' goal-clamp'}`}>{body}</p>
       <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Show more'}</button>
     </div>
   )

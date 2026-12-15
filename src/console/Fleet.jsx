@@ -224,7 +224,7 @@ export default function Fleet({ go }) {
                       <td><b>{c.name}</b>{c.research ? <small><Id v={c.id} />{c.deliveredAt && ` · delivered ${fmtDate(c.deliveredAt)}`}</small> : <small className="mono">{c.id}</small>}</td>
                       <td>{userOf(c.owner).name}</td>
                       {sum
-                        ? <td className="sum-cell"><b className={vd ? vd.cls : ''}>{sum.head}</b><small>{sum.notes.slice(0, 2).join(' · ') || 'held-out result'}</small></td>
+                        ? <td className="sum-cell"><b>{sum.label} <span className={`num ${vd ? vd.cls : ''}`}>{sum.value}</span></b><small>{sum.notes.slice(0, 2).join(' · ') || 'held-out result'}</small></td>
                         : <td className="num">{r.score} <Level k="verified" plain={Boolean(vd) && vd.tone !== 'ok'} /></td>}
                       {sum
                         ? <td>{vd && <VerdictPill c={c} />}</td>

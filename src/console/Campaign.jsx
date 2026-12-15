@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import { useSim, act, can, whyNot, spentOf, rolesOf, resultOf, fmtVal, fmtDelta, tPlus, userOf, cpuRange, logFor, ACTIVE } from './store'
 import { ROLE_SHARE, roleOf, vocab, isResearch, reasonLabel } from './data'
-import { Icon, Pill, Num, Ring, Bar, Btn, Avatar, campStatus, Level, stageTone, stageLabel, srcOf, Gap, Goal, Id, Term, Clamp, usd, VerdictPill, verdictOf } from './ui'
+import { Icon, Pill, Num, Ring, Bar, Btn, Avatar, campStatus, Level, stageTone, stageLabel, srcOf, Gap, Goal, Id, Term, Clamp, Emph, usd, VerdictPill, verdictOf } from './ui'
 import Benchmark, { useReplay, viewAt, analysisOf } from './Benchmark'
 import { sentence } from './metrics'
 import { ResearchRecord, Backends, Named, Compared, hasRecord } from './Research'
@@ -433,7 +433,7 @@ export default function Campaign({ c, go }) {
       {research && tab !== 'live' && (
         <p className={`answer-strip t-${vd?.tone || 'accent'}`}>
           {vd ? <VerdictPill c={c} /> : <Pill tone="accent" dot>not yet verified</Pill>}
-          <span>{vd && bmA ? (c.research.benchmark?.plain || c.research.headline?.plain || sentence(bmA)) : vd ? vd.text : 'The held-out measurement has not been taken yet.'}</span>
+          <span><Emph text={vd && bmA ? (c.research.benchmark?.plain || c.research.headline?.plain || sentence(bmA)) : vd ? vd.text : 'The held-out measurement has not been taken yet.'} /></span>
           <button type="button" className="link" onClick={() => setTab('live')}>See the evidence</button>
         </p>
       )}

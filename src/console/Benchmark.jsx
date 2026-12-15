@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { tPlus } from './store'
 import { VERDICTS, vocab } from './data'
 import { analyse, sentence, summary, groups, seriesKeys, valueOf, fmtMetric, humanize } from './metrics'
-import { Icon, Pill, Gap, Term, Clamp, verdictOf } from './ui'
+import { Icon, Pill, Gap, Term, Clamp, Emph, verdictOf } from './ui'
 
 const SPEEDS = [1, 5, 20] // minutes of campaign time per second of replay
 const TICK = 100
@@ -295,7 +295,7 @@ export default function Benchmark({ c, replay, onPick, metricsOpen = false }) {
           </p>
         ) : !bm ? <p className="bench-say">No held-out numbers were sent for this run{vd ? `, only the verdict: ${vd.label.toLowerCase()}` : ''}.</p>
           : (
-            <p className="bench-say">{bm.plain || sentence(a)}{!bm.plain && <Gap k="plain" />}</p>
+            <p className="bench-say"><Emph text={bm.plain || sentence(a)} />{!bm.plain && <Gap k="plain" />}</p>
           )}
         {!before && c.life === 7 && a && !a.empty && (
           <div className="bench-vis">

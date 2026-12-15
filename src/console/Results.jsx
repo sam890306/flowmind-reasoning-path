@@ -6,6 +6,7 @@ import { Icon, Pill, Num, Bar, Btn, Level, Copy, Avatar, Gap, Goal, Term, Clamp,
 import { ResearchRecord, Named, Compared, Protocol, Ledger, Review, Agents, Rounds, Caveats, Backends } from './Research'
 import Benchmark, { useReplay, summaryOf } from './Benchmark'
 import { fmtMetric } from './metrics'
+import Markdown from './Markdown'
 
 function report(c) {
   const m = c.metric
@@ -81,7 +82,7 @@ function ResearchDetail({ c, go }) {
           <h2><Icon n="doc" />Deliverables</h2>
           <div className="seg">{[['report', 'Paper'], ['patch', 'Pipeline'], ['get', 'Download']].map(([k, l]) => <button key={k} type="button" className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
         </header>
-        {tab === 'report' && (c.reportText ? <pre className="report paper">{c.reportText}</pre> : <p className="muted pad-s">{c.hasReport ? 'Loading the paper…' : 'No paper was attached to this delivery.'}</p>)}
+        {tab === 'report' && (c.reportText ? <div className="md-wrap"><article className="md"><Markdown text={c.reportText} /></article></div> : <p className="muted pad-s">{c.hasReport ? 'Loading the paper…' : 'No paper was attached to this delivery.'}</p>)}
         {tab === 'patch' && (
           <>
             <p className="muted pad-s">The pipeline of the selected candidate, as a diff. <Gap k="candidateDetail" /></p>
@@ -220,7 +221,7 @@ function Detail({ c, go }) {
         )}
         {tab === 'report' && (research && !c.reportText
           ? <p className="muted pad-s">{c.hasReport ? 'Loading the paper…' : 'No paper was attached to this delivery.'}</p>
-          : <pre className="report">{c.reportText || report(c)}</pre>)}
+          : <div className="md-wrap"><article className="md"><Markdown text={c.reportText || report(c)} /></article></div>)}
         {tab === 'get' && (
           <div className="pad-s stack">
             {dl ? (
@@ -250,8 +251,8 @@ function ResCard({ c, i, go }) {
       <span className="res-h"><b>{c.name}</b>{vd ? <VerdictPill c={c} /> : <Level k="verified" />}</span>
       {sum ? (
         <>
-          <strong className={`res-sum ${vd ? vd.cls : ''}`}>{sum.head}</strong>
-          <span className="muted">{sum.notes.join(' · ') || 'held-out result'} <Level k="verified" plain={!vd || vd.tone !== 'ok'} /></span>
+          <span className="res-line"><span className="res-metric">{sum.label}</span><b className={vd ? vd.cls : ''}>{sum.value}</b></span>
+          <span className="res-notes">{sum.notes.join(' · ') || 'held-out result'}</span>
         </>
       ) : (
         <>

@@ -209,7 +209,7 @@ export function summary(a) {
   if (a.isDelta && a.pair) notes.push(`method ${fmtMetric(a.pair.m)} vs baseline ${fmtMetric(a.pair.b)}`)
   if (a.p) notes.push(`p ${pText(a.p)}`)
   if (a.n) notes.push(`${fmtMetric(a.n.value)} ${a.n.unit}`)
-  return { head, notes }
+  return { head, label: p.label, value: head.slice(p.label.length + 1), notes }
 }
 
 /** Sort every reported key into one group, by naming pattern. Order of the tests is the order of precedence. */
