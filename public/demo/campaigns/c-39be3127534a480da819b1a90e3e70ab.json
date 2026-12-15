@@ -1,0 +1,1283 @@
+{
+ "events": [
+  {
+   "hyp": null,
+   "id": 1,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Campaign created"
+  },
+  {
+   "hyp": null,
+   "id": 2,
+   "kind": "life",
+   "src": "engine",
+   "t": 6,
+   "text": "Spawned supervisor"
+  },
+  {
+   "hyp": null,
+   "id": 3,
+   "kind": "life",
+   "src": "engine",
+   "t": 6,
+   "text": "Started in design phase, cap $None"
+  },
+  {
+   "hyp": null,
+   "id": 4,
+   "kind": "life",
+   "src": "engine",
+   "t": 18,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 5,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 875,
+   "text": "a_9d163cfa -> supervisor: Designer report: the protocol is ready to review and freeze. It is in /work/protocol of agent a_9d163cfa614fb4065396e0038f53d386 and contains split.py, evaluate.py, protocol.json, README_inputs.md and baseline/solution.py.\n\nSPLIT (split.py, seed 20241124): the unit of generalization is the cell line"
+  },
+  {
+   "hyp": null,
+   "id": 6,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 888,
+   "text": "a_9d163cfa -> all: The protocol is written and tested locally in /work/protocol (split.py, evaluate.py, protocol.json, README_inputs.md, baseline/solution.py). It is ready for a reviewer to attack it before freeze_protocol.\n\nTest results:\n- The baseline (mean guide fold change per gene and line, median-centred) scores"
+  },
+  {
+   "hyp": null,
+   "id": 7,
+   "kind": "life",
+   "src": "engine",
+   "t": 899,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 8,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 909,
+   "text": "a_bcfddfdf -> a_9d163cfa: Reviewer here. Please send the full text of evaluate.py and split.py (or key sections: how eval genes are chosen, what lands in public inputs, validity checks, score weights). Confirm essential_train/nonessential_train and eval halves are disjoint, and that no replicate or line appears in both parti"
+  },
+  {
+   "hyp": null,
+   "id": 9,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 934,
+   "text": "a_bcfddfdf -> supervisor: Reviewer report. I reviewed from the designer's description (message 2) only, not from the code. REQUIRED: (1) Test evaluate.py on NaN, inf, wrong shape, transposed, shuffled order, duplicate IDs and a crash, and confirm each scores 0 with no crash. Align outputs by ID, not by position. (2) Add a gu"
+  },
+  {
+   "hyp": null,
+   "id": 10,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 942,
+   "text": "a_bcfddfdf -> all: I did not get the code for evaluate.py or split.py, and I did not run any checks of my own against /materials. This review rests on the designer's message 2 only.\n\nRequired changes:\n1. Leakage: confirm the public and heldout partitions share no lines or replicates. Confirm the train and eval halves "
+  },
+  {
+   "hyp": null,
+   "id": 11,
+   "kind": "life",
+   "src": "engine",
+   "t": 994,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 12,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1265,
+   "text": "a_d2412ea3 -> supervisor: The repaired protocol is ready for freeze_protocol {agent: a_d2412ea3e1947fa12c5bf35dc001061f}. All files are in my /work/protocol: split.py, evaluate.py, protocol.json, README_inputs.md, baseline/solution.py. I ran it end to end: split on /materials into scratch, then the baseline, then evaluate.py"
+  },
+  {
+   "hyp": null,
+   "id": 13,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1278,
+   "text": "a_d2412ea3 -> all: Protocol repair is finished and tested end to end. The protocol is in my workspace at /work/protocol: split.py, evaluate.py, protocol.json, README_inputs.md and baseline/solution.py. It is ready for freeze_protocol {agent: a_d2412ea3e1947fa12c5bf35dc001061f}.\n\nSplit: same seed (20241124), stratified"
+  },
+  {
+   "hyp": null,
+   "id": 14,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1303,
+   "text": "screening of p_f5dd3341bf: score 0.8799"
+  },
+  {
+   "hyp": null,
+   "id": 15,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 1306,
+   "text": "promoted of p_f5dd3341bf: score 0.8799"
+  },
+  {
+   "hyp": null,
+   "id": 16,
+   "kind": "life",
+   "src": "engine",
+   "t": 1306,
+   "text": "Retired a_9d163cfa614fb4065396e0038f53d386: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 17,
+   "kind": "life",
+   "src": "engine",
+   "t": 1306,
+   "text": "Retired a_bcfddfdf05a5cb42de95c9dc22b0ba35: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 18,
+   "kind": "life",
+   "src": "engine",
+   "t": 1306,
+   "text": "Retired a_d2412ea3e1947fa12c5bf35dc001061f: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 19,
+   "kind": "life",
+   "src": "engine",
+   "t": 1306,
+   "text": "Protocol frozen (8c2f548b8c9d); research agents now see public inputs only"
+  },
+  {
+   "hyp": null,
+   "id": 20,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1306,
+   "text": "supervisor -> all: Protocol frozen. Research phase: agents see only /public (public inputs)."
+  },
+  {
+   "hyp": null,
+   "id": 21,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1318,
+   "text": "Hypothesis proposed: H2: Fitting and removing a per-line copy-number (CN) cutting-toxicity trend from the guide-level LFC will push the Spearman(effect, CN) in unexpressed genes toward 0 and raise cn_term from 0.571 to at least 0.85. The trend can be a smooth or piecewise function of gene CN, fitted on non-reference gen"
+  },
+  {
+   "hyp": null,
+   "id": 22,
+   "kind": "life",
+   "src": "engine",
+   "t": 1334,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 23,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1345,
+   "text": "Hypothesis proposed: H1: Estimating per-guide efficacy (fitted across all public lines, e.g. guide slope relative to the consensus gene effect, as in Chronos/CERES guide efficacy) and down-weighting or dropping guides that are inefficient or outliers will raise recall@5%FPR above 0.913 and p10 line AUROC above 0.952. Ha"
+  },
+  {
+   "hyp": null,
+   "id": 24,
+   "kind": "life",
+   "src": "engine",
+   "t": 1362,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 25,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1373,
+   "text": "Hypothesis proposed: H3: Per-replicate and per-line screen-quality normalization will raise recall@5%FPR and the p10/worst-line AUROC without hurting uFPR. The steps are: (a) drop or down-weight replicates with poor separation between train essentials and train nonessentials, or low correlation with other replicates of "
+  },
+  {
+   "hyp": null,
+   "id": 26,
+   "kind": "life",
+   "src": "engine",
+   "t": 1389,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 27,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1686,
+   "text": "screening of p_2ce48071eb: score 0.9333"
+  },
+  {
+   "hyp": null,
+   "id": 28,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1694,
+   "text": "a_2e234cea -> supervisor: H2 result: candidate p_2ce48071eb9adadf3184fd90922b41e4 screened 0.9333 (baseline 0.880). Per-line binned-median CN trend fitted on non-dependent genes (gene mean above 40th pct, excluding train essentials), subtracted, then scaled. rho(effect,CN|unexpressed) -0.124 -> -0.017, cn_term 0.571 -> 0.925"
+  },
+  {
+   "hyp": null,
+   "id": 29,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1697,
+   "text": "screening of p_0d73a1c948: score 0.8796"
+  },
+  {
+   "hyp": null,
+   "id": 30,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1698,
+   "text": "a_2e234cea -> all: H2 CN correction: candidate p_2ce48071 screened 0.9333 (baseline 0.880). rho(effect,CN|unexpressed) -0.124 -> -0.017, cn_term 0.571 -> 0.925. recall 0.915, uFPR 0.051, p10 AUROC 0.951. Fit per-line trend on likely non-dependent genes (gene mean above 40th percentile, excluding train essentials). Rec"
+  },
+  {
+   "hyp": null,
+   "id": 31,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1706,
+   "text": "a_d588f074 -> supervisor: H3 result: candidate p_0d73a1c948f717caf0cda8698a84696d (robust per-batch guide offsets + replicate QC weighting) scored 0.8796 vs baseline 0.8799. Recall 0.9139, uFPR 0.0507, p10 AUROC 0.9537 (baseline 0.952), worst-line AUROC 0.777 (baseline 0.804, worse), cn_term 0.566. Net: no gain. I did not sc"
+  },
+  {
+   "hyp": null,
+   "id": 32,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1707,
+   "text": "Hypothesis supported: Candidate p_2ce48071 screened at 0.9333, up from the baseline's 0.880. It fits a per-line binned-median CN trend on non-dependent genes and subtracts it. In unexpressed genes, rho went from -0.124 to -0.017 and cn_term from 0.571 to 0.925. Recall (0.9148), uFPR (0.051) and p10 AUROC (0.9506) are ess"
+  },
+  {
+   "hyp": null,
+   "id": 33,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1711,
+   "text": "a_d588f074 -> all: H3 (batch offsets + replicate QC) screened p_0d73a1c9 at 0.8796, versus a baseline of 0.8799. Recall was 0.9139, uFPR 0.0507, p10 AUROC 0.9537 and worst-line AUROC 0.777, which was lower than baseline's 0.804. Batch and replicate-QC normalization gave no gain. I did not screen the components separat"
+  },
+  {
+   "hyp": null,
+   "id": 34,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1721,
+   "text": "Hypothesis refuted: Refuted as a standalone improvement. Candidate p_0d73a1c9 combined robust per-batch guide offsets with replicate-QC weighting. It screened 0.8796, against 0.8799 for the baseline. Recall was 0.9139 (baseline 0.913), uFPR 0.0507 (0.051), p10 AUROC 0.9537 (0.952) and cn_term 0.566 (0.571). Worst-line "
+  },
+  {
+   "hyp": null,
+   "id": 35,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1724,
+   "text": "screening of p_8dba42158b: score 0.8796"
+  },
+  {
+   "hyp": null,
+   "id": 36,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1730,
+   "text": "a_96885e94 -> all: H1 full (drop multi-site guides + efficacy weighting) candidate p_8dba4215 screened 0.8796 vs baseline 0.8799. Recall 0.9135 (baseline 0.913), uFPR 0.0492 (0.051), p10 AUROC 0.951 (0.952), cn_term 0.567 (0.571). Guide efficacy weighting and multi-site dropping gave no meaningful gain. Only the CN co"
+  },
+  {
+   "hyp": null,
+   "id": 37,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 1737,
+   "text": "promoted of p_2ce48071eb: score 0.9333"
+  },
+  {
+   "hyp": null,
+   "id": 38,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1778,
+   "text": "Hypothesis refuted: Refuted as a standalone improvement. Candidate p_8dba4215 (drop multi-site guides + efficacy weighting) screened 0.8796 vs baseline 0.8799. Recall 0.9135 (baseline 0.913), uFPR 0.0492 (0.051), p10 AUROC 0.951 (0.952), cn_term 0.567. The components were not screened separately, so a small effect from"
+  },
+  {
+   "hyp": null,
+   "id": 39,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1789,
+   "text": "Hypothesis proposed: H4: On top of the H2 CN correction (p_2ce48071), less noise in the per-line gene ranking will raise recall@5%FPR above 0.915 and p10 AUROC above 0.951 while uFPR stays at or below 0.052 and cn_term stays at or above 0.90. Three ways to reduce noise: (a) noise-weighted empirical-Bayes shrinkage towar"
+  },
+  {
+   "hyp": null,
+   "id": 40,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1800,
+   "text": "supervisor -> a_2e234cea: New assignment: Research phase, new task H4 (hypothesis h_b573bce80d934304a9f6c9c8c95716c2), built on your promoted H2 candidate p_2ce48071 (score 0.9333). Recall at 5pct FPR and the p10 AUROC depend only on the ranking within each line, so only a less noisy per-line ranking helps. Start from your H"
+  },
+  {
+   "hyp": null,
+   "id": 41,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1811,
+   "text": "Hypothesis proposed: H5: On top of p_2ce48071, a local CN correction will further reduce the residual CN bias in unexpressed genes (|rho| below 0.01) and lower uFPR below 0.050 without reducing recall. The correction uses either segment-level CN from cn_segments_hg19 with a per-line smooth trend, or a Chronos-like joint"
+  },
+  {
+   "hyp": null,
+   "id": 42,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1823,
+   "text": "supervisor -> a_d588f074: New assignment: Research phase, new task H5 (hypothesis h_2e98cab2fa2648c1bd44d7dba2745bf6). Build on the promoted H2 candidate p_2ce48071eb9adadf3184fd90922b41e4 (score 0.9333; rho -0.017, cn_term 0.925, recall 0.9148, uFPR 0.051, p10 0.9506). Use inspect on that candidate with path solution.py, co"
+  },
+  {
+   "hyp": null,
+   "id": 43,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1834,
+   "text": "supervisor -> a_96885e94: New assignment: Research phase ablation for H1 (h_bf57e8f902354cd58dc27b8a1947ff2a), on top of the promoted CN-corrected candidate p_2ce48071eb9adadf3184fd90922b41e4 (0.9333). Inspect that candidate's solution.py and copy it into your workspace. Then screen two variants separately: (1) the CN correc"
+  },
+  {
+   "hyp": null,
+   "id": 44,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1881,
+   "text": "screening of p_caff6a0002: score 0.9299"
+  },
+  {
+   "hyp": null,
+   "id": 45,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1883,
+   "text": "screening of p_d12089c43e: score 0.9576"
+  },
+  {
+   "hyp": null,
+   "id": 46,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1891,
+   "text": "a_96885e94 -> supervisor: H1 ablation on top of CN candidate p_2ce48071 (0.9333). Variant 1 (CN + drop multi-site guides, no efficacy weighting) is identical to p_2ce48071, because that candidate already drops multi-site guides (nsite==1). I did not screen it separately, so its numbers are the candidate's: score 0.9333, reca"
+  },
+  {
+   "hyp": null,
+   "id": 47,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1897,
+   "text": "a_96885e94 -> all: Variant 1 (CN correction + drop multi-site guides, no efficacy weighting) is the same as the promoted p_2ce48071. Its solution.py already keeps only guides with nsite==1, so I did not re-screen it. Its score is 0.9333, with recall 0.915, uFPR 0.051, rho -0.017, cn_term 0.925 and p10 AUROC 0.951. I d"
+  },
+  {
+   "hyp": null,
+   "id": 48,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1901,
+   "text": "screening of p_dcbfcca6fd: score 0.934"
+  },
+  {
+   "hyp": null,
+   "id": 49,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1903,
+   "text": "screening of p_bcf4b115d5: score 0.928"
+  },
+  {
+   "hyp": null,
+   "id": 50,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1913,
+   "text": "a_2e234cea -> supervisor: H4 results (on top of H2 p_2ce48071 0.9333). (a) EB shrinkage toward cross-line gene mean (lam 0.7, per-line noise from train-nonessential residual variance, gene-specific tau2): p_d12089c4 = 0.9576. recall 0.9675, uFPR 0.0510, rho -0.0181, cn_term 0.912, p10 0.9811, worst-line 0.9488, median Spearm"
+  },
+  {
+   "hyp": null,
+   "id": 51,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1918,
+   "text": "a_2e234cea -> all: H4 results on top of p_2ce48071 (0.9333). (a) EB shrinkage toward the gene mean, lam 0.7: p_d12089c4 scored 0.9576. Recall 0.9675, uFPR 0.0510, rho -0.0181, cn_term 0.912, p10 AUROC 0.9811, worst-line AUROC 0.9488, median line Spearman with gene mean 0.9468 (limit 0.95). (b) Median guide aggregation"
+  },
+  {
+   "hyp": null,
+   "id": 52,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 1930,
+   "text": "promoted of p_d12089c43e: score 0.9576"
+  },
+  {
+   "hyp": null,
+   "id": 53,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1948,
+   "text": "a_d588f074 -> supervisor: H5 results. (a) Guide-level CN correction (gene_cn per guide, per-line binned trend on non-dependent genes, subtracted at guide level before aggregation) is candidate p_dcbfcca6. Score 0.93399 vs 0.93328 for p_2ce48071, a small gain. Recall 0.9148, uFPR 0.0513 (not below 0.050), rho -0.0113, cn_term"
+  },
+  {
+   "hyp": null,
+   "id": 54,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1953,
+   "text": "a_d588f074 -> all: H5 results. (a) Guide-level CN correction, candidate p_dcbfcca6, screened 0.93399 against 0.9333 for p_2ce48071. Recall 0.9148, uFPR 0.0513, rho -0.0113, cn_term 0.931, p10 AUROC 0.9503, worst-line AUROC 0.802, median line Spearman with the gene mean 0.748. That is a marginal gain, mostly from cn_te"
+  },
+  {
+   "hyp": null,
+   "id": 55,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1962,
+   "text": "Hypothesis supported: Part (a) is supported. EB shrinkage toward the cross-line gene mean (lam 0.7, on top of H2) screened at 0.9576 and gave the same score when promoted. Compared with p_2ce48071: recall rose from .9148 to .9675, p10 AUROC from .9506 to .9811 and worst-line AUROC from .802 to .949. uFPR (.0510) and cn_t"
+  },
+  {
+   "hyp": null,
+   "id": 56,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1972,
+   "text": "Hypothesis refuted: Refuted against its pre-registered targets. Part (a), guide-level CN trend subtraction (p_dcbfcca6), screened 0.93399 vs 0.93328 for p_2ce48071, a +0.0007 gain that comes almost entirely from cn_term (.925 to .931). |rho| fell from .017 to .0113 but missed the <.01 target. uFPR stayed at .0513 and m"
+  },
+  {
+   "hyp": null,
+   "id": 57,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1985,
+   "text": "supervisor -> a_2e234cea: New assignment: Research phase, task H6. Selected candidate: your p_d12089c4 (EB shrinkage lam 0.7 on top of H2 CN correction), score 0.9576. Build on it with these steps. (1) Combine EB shrinkage (lam 0.7) with the guide-level CN correction from p_dcbfcca6 (agent a_d588f074; use inspect to read its"
+  },
+  {
+   "hyp": null,
+   "id": 58,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1998,
+   "text": "Hypothesis proposed: H6: Adding the guide-level CN correction (from p_dcbfcca6) to EB shrinkage toward the cross-line gene mean (p_d12089c4, lam 0.7) will score at least 0.958. It should improve on p_d12089c4 mainly through cn_term, which was .912 and should rise to at least .925, while recall stays at or above .965. A "
+  },
+  {
+   "hyp": null,
+   "id": 59,
+   "kind": "screening",
+   "src": "engine",
+   "t": 2067,
+   "text": "screening of p_19d4a683e0: score 0.9584"
+  },
+  {
+   "hyp": null,
+   "id": 60,
+   "kind": "screening",
+   "src": "engine",
+   "t": 2138,
+   "text": "screening of p_a675f62935: score 0.9539"
+  },
+  {
+   "hyp": null,
+   "id": 61,
+   "kind": "screening",
+   "src": "engine",
+   "t": 2222,
+   "text": "screening of p_ad50c8c9fc: score 0.9474"
+  },
+  {
+   "hyp": null,
+   "id": 62,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2306,
+   "text": "a_2e234cea -> supervisor: H6 results. Combining EB shrinkage with the guide-level CN correction scored higher than p_d12089c4 at lam 0.7. Lower lam values scored lower.\n\nScreens (lam, candidate, score, recall, uFPR, rho, cn_term, p10 AUROC, worst-line AUROC, median Spearman with gene mean):\n- lam 0.7, p_19d4a683: 0.9584, rec"
+  },
+  {
+   "hyp": null,
+   "id": 63,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2312,
+   "text": "a_2e234cea -> all: H6 done. Screens (EB shrinkage on guide-level CN correction): lam0.7 p_19d4a683 score 0.9584 (best; vs 0.9576 for p_d12089c4); lam0.5 p_a675f629 0.9539 (recall .9577, uFPR .0510, rho -.0139, cn_term .921, p10 .974, worst .910, medSpearman .896); lam0.3 p_ad50c8c9 0.9474 (recall .9428, uFPR .0509, rh"
+  },
+  {
+   "hyp": null,
+   "id": 64,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 2344,
+   "text": "promoted of p_19d4a683e0: score 0.9584"
+  },
+  {
+   "hyp": null,
+   "id": 65,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 2371,
+   "text": "Hypothesis refuted: Refuted against the pre-registered joint criterion, which required both a score of at least 0.958 and cn_term rising to at least .925. Part of the hypothesis was met: p_19d4a683 (guide-level CN + EB lam 0.7) scored 0.9584 on screen and again on promotion, and recall .9673 stayed above the .965 floor"
+  },
+  {
+   "hyp": null,
+   "id": 66,
+   "kind": "life",
+   "src": "engine",
+   "t": 2397,
+   "text": "Finalize requested: # Correcting copy-number cutting toxicity and guide sampling noise in Avana CRISPR-Cas9 screens: a gene-dependency estimator verified on held-out cell lines\n\n## Abstract\nWe estimated per-gene, per-cell-line dependency from guide-level Avana log fold changes (LFC), about 4 sgRNAs per gene. The protoc"
+  },
+  {
+   "hyp": null,
+   "id": 67,
+   "kind": "verified",
+   "src": "verifier",
+   "t": 2405,
+   "text": "Held-out verification: score 0.9614 vs baseline 0.8906, verdict None"
+  },
+  {
+   "hyp": null,
+   "id": 68,
+   "kind": "life",
+   "src": "engine",
+   "t": 2405,
+   "text": "Spawned writer"
+  },
+  {
+   "hyp": null,
+   "id": 69,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2585,
+   "text": "writer -> all: Wrote PAPER.md. It has a title, a Chinese abstract (中文摘要) followed by the English Abstract, Introduction, Results (sections 2.1-2.5, four figures), Methods, Discussion and Limitations. Figures are in figures/: fig1_cn_bias, fig2_line_auroc, fig3_screen_scores and fig4_lambda. They come from make_fig"
+  }
+ ],
+ "id": "c-39be3127534a480da819b1a90e3e70ab",
+ "logs": {},
+ "patchExcerpt": "--- a/lam.txt\n+++ b/lam.txt\n@@ -0,0 +1 @@\n+0.7\n--- a/solution.py\n+++ b/solution.py\n@@ -1,24 +1,72 @@\n-# Baseline: average replicates per line, mean of guide LFCs per gene, median-center per line.\n-import os, numpy as np, pandas as pd\n-from scipy import sparse\n-P = os.environ.get('PUBLIC', '/public'); O = os.environ.get('OUTDIR', '/work/output')\n-os.makedirs(O, exist_ok=True)\n-def rl(p): return [x.strip() for x in open(p) if x.strip()]\n-lfc = np.load(f'{P}/lfc.npy'); guides = rl(f'{P}/guides.txt'); genes = rl(f'{P}/genes.txt'); lines = rl(f'{P}/lines.txt')\n-rep = pd.read_csv(f'{P}/replicates.tsv', sep='\\t')\n-L = np.stack([np.nanmean(lfc[:, (rep.CellLine == l).values], 1) for l in lines], 1)\n-gm = pd.read_csv(f'{P}/guide_map.tsv', sep='\\t')\n-nm = gm.groupby('sgRNA Sequence').size()\n-uniq = gm[gm['sgRNA Sequence'].map(nm) == 1]  # single perfect-match guides only\n-gix = {g: i for i, g in enumerate(guides)}; jix = {g: i for i, g in enumerate(genes)}\n-uniq = uniq[uniq['Gene Symbol'].isin(jix)]\n-r = uniq['Gene Symbol'].map(jix).values; c = uniq['sgRNA Sequence'].map(gix).values\n-A = sparse.csr_matrix((np.ones(len(r)), (r, c)), shape=(len(genes), len(guides)))\n-ok = np.isfinite(L); Lz = np.where(ok, L, 0)\n-G = (A @ Lz) / np.maximum(A @ ok.astype(float), 1)\n-G[np.asarray(A @ ok.astype(float)) == 0] = np.nan\n-G = G - np.nanmedian(G, 0)\n-G = np.where(np.isfinite(G), G, 0).astype(np.float32)\n-np.save(f'{O}/gene_effect.npy', G)\n-open(f'{O}/genes.txt', 'w').write('\\n'.join(genes) + '\\n'); open(f'{O}/lines.txt', 'w').write('\\n'.join(lines) + '\\n')\n-print('wrote', G.shape)\n+import numpy as np, pandas as pd, os\n+P='/public/'\n+LAM=0.7\n+lfc=np.load(P+'lfc.npy').astype(float)\n+guides=[l.strip() for l in open(P+'guides.txt')]\n+rep=pd.read_csv(P+'replicates.tsv',sep='\\t')\n+gm=pd.read_csv(P+'guide_map.tsv',sep='\\t')\n+genes=[l.strip() for l in open(P+'genes.txt')]\n+lines=[l.strip() for l in open(P+'lines.txt')]\n+cn=np.load(P+'gene_cn.npy').astype(float)\n+ess=set(l.strip() for l in open(P+'essential_train.txt'))\n+non=set(l.strip() for l in open(P+'nonessential_train.txt'))\n+gi={g:i for i,g in enumerate(genes)}\n+gidx={s:i for i,s in enumerate(guides)}\n+nsite=gm.groupby('sgRNA Sequence').size()\n+g2=gm.dropna(subset=['Gene Symbol']).drop_duplicates(['sgRNA Sequence','Gene Symbol'])\n+gn=g2.groupby('sgRNA Sequence')['Gene Symbol'].nunique()\n+G=len(genes);L=len(lines)\n+okset=set(s for s in guides if nsite.get(s,0)==1 and gn.get(s,0)==1)\n+m=g2[g2['sgRNA Sequence'].isin(okset)]\n+m=m.assign(r=[gidx[s] for s in m['sgRNA Sequence']],g=[gi.get(x,-1) for x in m['Gene Symbol']])\n+m=m[m.g>=0]\n+first=m.drop_duplicates('r')\n+rr=first.r.values; gg=first.g.values\n+cn_g=np.where(np.isfinite(cn[gg]),cn[gg],0.0)\n+X=np.full((len(rr),L),np.nan)\n+for j,l in enumerate(lines):\n+    cols=np.where(rep.CellLine.values==l)[0]\n+    X[:,j]=np.nanmean(lfc[rr][:,cols],axis=1)\n+def agg(Y):\n+    E=np.full((G,L),np.nan)\n+    df=pd.DataFrame(Y);df['g']=gg\n+    r=df.groupby('g').mean()\n+    E[r.index.values]=r.values\n+    return E\n+E=agg(X)\n+gmean=np.nanmean(E,axis=1)\n+nd_gene=(gmean>np.nanpercentile(gmean,40))&~np.isin(genes,list(ess))\n+nd=nd_gene[gg]\n+X2=X.copy()\n+for j in range(L):\n+    c=cn_g[:,j];e=X[:,j]\n+    v=nd&np.isfinite(c)&np.isfinite(e)\n+    if v.sum()<500: continue\n+    qs=np.unique(np.nanquantile(c[v],np.linspace(0,1,31)))\n+    ids=np.clip(np.searchsorted(qs,c[v],side='right')-1,0,len(qs)-1)\n+    cx=[];cy=[]\n+    for b in range(len(qs)):\n+        s=ids==b\n+        if s.sum()>30: cx.append(np.median(c[v][s]));cy.append(np.median(e[v][s]))\n+    cx=np.array(cx);cy=np.array(cy)\n+    ref=np.interp(0,cx,cy)\n+    X2[:,j]=e-(np.interp(c,cx,cy)-ref)\n+E2=agg(X2)\n+out=np.zeros_like(E2)\n+ne=[gi[g] for g in non if g in gi];ee=[gi[g] for g in ess if g in gi]\n+for j in range(L):\n+    e=E2[:,j]\n+    a=np.nanmedian(e[ne]);b=np.nanmedian(e[ee])\n+    out[:,j]=(e-a)/(a-b)\n+mu=np.nanmean(out,axis=1,keepdims=True)\n+sig2=np.array([np.nanvar(out[ne,j]) for j in range(L)])\n+tot=np.nanvar(out,axis=1,keepdims=True)\n+tau2=np.maximum(tot-np.nanmedian(sig2),0.0)+1e-6\n+w=tau2/(tau2+sig2[None,:])\n+w=1-LAM*(1-w)\n+out=mu+w*(out-mu)\n+out=np.where(np.isfinite(out),out,0.0)\n+os.makedirs('output',exist_ok=True)\n+np.save('output/gene_effect.npy',out)\n+open('output/genes.txt','w').write('\\n'.join(genes)+'\\n')\n+open('output/lines.txt','w').write('\\n'.join(lines)+'\\n')\n--- a/variant.txt\n+++ b/variant.txt\n@@ -0,0 +1 @@\n+b\n",
+ "patchTruncated": false,
+ "report": "# Removing copy-number cutting toxicity and shrinking noisy lines gives more accurate per-line gene dependency estimates from Avana CRISPR screens\n\n## 中文摘要\n\n我们使用基因组规模的 Avana CRISPR-Cas9 敲除筛选数据（每个基因约 4 条 sgRNA，公开分区含 257 个细胞系、608 个重复、74,247 条 guide），从 guide 水平的 log2 倍数变化中，为每个基因在每个细胞系中估计依赖性。我们检验了六个预先登记的假设，分别对应五类误差来源：拷贝数（CN）导致的切割毒性、多位点 guide、guide 效率、pDNA 批次/重复质量，以及细胞系水平的测量噪声。只有两项校正带来了实质提升。（1）对每个细胞系，在非依赖基因上拟合 CN 的分箱中位数趋势并从 guide LFC 中扣除。在公开数据上，该校正使未表达基因中效应与 CN 的 Spearman 相关从 −0.124 降至约 −0.01，CN 项从 0.571 升至 0.93。（2）依据各细胞系噪声，做经验贝叶斯收缩，向跨细胞系的基因均值收缩（λ=0.7）。在公开数据上，召回率（5% FPR）从 0.915 升至 0.967，最差 10% 细胞系的 AUROC 从 0.951 升至 0.981。guide 效率加权、剔除多位点 guide、批次偏移校正和重复 QC 加权单独使用时均无可测收益（假设被否定）。最终方法（候选 p_19d4a683）在研究期间从未使用过的保留细胞系上独立验证，得分为 0.9614，基线为 0.8906；召回率为 0.9679，未表达基因假阳性率为 0.05165。\n\n## Abstract\n\nWe estimate per-gene, per-cell-line gene dependency from guide-level Avana CRISPR-Cas9 log-fold changes (LFCs). The public partition contains 257 lines, 608 replicates and 74,247 guides. The goal is to detect true dependencies (sensitivity) without calling unexpressed or amplified genes essential (specificity). We registered and tested six hypotheses (H1–H6) about where errors in the raw screen measurements come from. Two corrections explain essentially all of the improvement.\n\nThe first is **copy-number (CN) cutting toxicity**. We subtract a per-line, non-parametric (binned-median) trend of guide LFC versus gene CN, fitted on non-dependent genes. On public data this moved the CN–effect Spearman correlation in unexpressed genes from −0.124 to about −0.01 and raised the score from 0.880 to 0.933 (H2, p_2ce48071).\n\nThe second is **line-level noise**. Empirical-Bayes shrinkage of each line's scaled effects toward the cross-line gene mean, weighted by that line's non-essential-gene variance (λ=0.7), raised public recall at 5% FPR from 0.915 to 0.967 and p10-line AUROC from 0.951 to 0.981 (H4, p_d12089c4, 0.9576).\n\nThe selected method combines guide-level CN correction with this shrinkage (p_19d4a683; public screen and promoted re-measurement 0.9584). Guide-efficacy weighting, dropping multi-targeting guides, pDNA-batch offset correction and replicate-QC weighting gave no measurable gain in our screens (H1 and H3 refuted).\n\nOn held-out cell lines never used during research, the selected method scored **0.9614**, against **0.8906** for the baseline. Recall at 5% FPR was 0.9679 (baseline 0.93). CN term was 0.9359 (baseline 0.5957). p10-line AUROC was 0.9817 (baseline 0.9577).\n\n## 1. Introduction\n\nPooled CRISPR-Cas9 knockout screens measure how strongly each sgRNA is depleted over about 21 days of culture. Turning guide depletion into a per-gene, per-line dependency estimate is complicated by several known artifacts:\n\n- **Copy-number cutting toxicity.** Guides that cut inside amplified regions cause many double-strand breaks. These breaks reduce fitness whether or not the gene matters, which produces false-positive \"dependencies\" in amplified, unexpressed genes.\n- **Multi-targeting guides.** Guides with several perfect-match sites can cause the same toxicity.\n- **Variable guide efficacy.**\n- **Sequencing/pDNA batch effects.**\n- **Variable screen quality across lines and replicates.**\n\nMethods such as CERES and Chronos model several of these artifacts jointly. Our goal was more limited and empirical: find out which corrections actually improve sensitivity and specificity, measured on cell lines and reference genes that were never seen during research.\n\nThe evaluation protocol was frozen before research began. It splits cell lines about 75/25, stratified by lineage, and holds out half of the CEGv2 core-essential and NEGv1 non-essential genes as evaluation labels. It also uses RNA expression (never given to candidates) to define per-line true negatives: genes with RPKM < 0.1. The score is\n\n0.40·recall + 0.25·(1 − unexpressed FPR) + 0.15·CN term + 0.15·p10-line AUROC + 0.05·AUROC(ess vs unexpressed).\n\nA guard sets the score to 0 if the output is essentially line-independent, meaning the median line Spearman with the gene mean is above 0.995.\n\n## 2. Results\n\nAll numbers in Sections 2.1–2.4 are **public-data measurements** (screen or promoted re-measurement on the 257 public lines, scored with held-out labels by the trusted evaluator), unless marked as the writer's own re-analysis. The independently verified held-out result is in Section 2.5.\n\n### 2.1 The baseline is limited mainly by copy-number bias\n\nThe frozen baseline averages guide LFCs per gene and scales them by train essential and non-essential medians (p_f5dd3341). It scored 0.8799. Recall at 5% FPR was 0.913, unexpressed FPR 0.051, p10 AUROC 0.952 and AUROC 0.952, but the CN term was only 0.571, because rho in unexpressed genes was −0.124. Per point of the composite, the largest recoverable loss was the CN term, followed by recall.\n\n### 2.2 Removing a per-line CN trend nearly removes CN bias (H2, supported)\n\nHypothesis h_92e10f3e (H2) proposed fitting and subtracting a per-line CN trend. For each line, we fitted a binned-median curve of effect against gene CN on presumed non-dependent genes: the upper 60% of genes by cross-line mean, excluding train essentials. We then subtracted it, anchored at CN log-ratio 0. Only single-site, single-gene guides were kept.\n\nThe resulting candidate p_2ce48071 scored **0.9333**, both on screen and on promoted re-measurement. rho moved from −0.124 to −0.017 and the CN term from 0.571 to 0.925. Recall (0.9148), unexpressed FPR (0.051) and p10 AUROC (0.9506) were essentially unchanged. The correction therefore removes a systematic bias without costing sensitivity.\n\nMoving the same correction from the gene level to the guide level (H5, h_2e98cab2, p_dcbfcca6) gave a further marginal gain: 0.93399, with rho −0.0113 and CN term 0.931. This missed H5's pre-registered targets (|rho| < 0.01 and a lower unexpressed FPR), so H5 was recorded as refuted. The guide-level correction was nevertheless kept in the final method.\n\nIn the writer's re-implementation of the selected method (`make_figs.py`), the median per-line Spearman between effect and CN fell from −0.142 (uncorrected) to −0.0025 (CN-corrected) and −0.0011 (CN-corrected + EB) (Figure 1). Expression data are not available to candidates, so this check is a proxy computed without the expression-defined unexpressed set. It is not the evaluator's metric.\n\n![Figure 1. Gene effect versus copy number before and after the per-line CN trend correction (writer's re-analysis on /public). Left: example line trend; right: distribution of per-line Spearman(effect, CN) for uncorrected, CN-corrected and CN-corrected + EB estimates.](figures/fig1_cn_bias.png)\n\n### 2.3 Guide-level and batch-level clean-up gave no measurable gain (H1, H3, refuted)\n\n**H1 (h_bf57e8f9): guide efficacy and multi-targeting guides.** We dropped multi-site guides and weighted guides by efficacy, estimated as each guide's slope against the consensus gene effect. On top of the baseline this scored 0.8796 against 0.8799 (p_8dba4215; recall 0.9135, unexpressed FPR 0.0492, CN term 0.567).\n\nOn top of the CN correction, efficacy weighting with multi-site guides kept (p_caff6a00) scored 0.9299. That is *below* the 0.9333 of the CN-only candidate, with lower recall (0.9103) and p10 AUROC (0.9461) (message 18).\n\nOnly about 2.0% of guides cut more than one site (writer's re-analysis). This probably explains why dropping them has little effect at the scale of the composite. The components of the original H1 candidate were not screened separately on the baseline, so a very small effect of either component cannot be excluded.\n\n**H3 (h_05006d81): batch offsets and replicate QC.** Robust per-pDNA-batch guide offsets combined with replicate-QC weighting gave p_0d73a1c9 at 0.8796. Recall was 0.9139, p10 AUROC 0.9537 and CN term 0.566. The supplied LFCs are already normalized, which may leave little batch structure to remove.\n\n**Median aggregation of guides** instead of the mean (H4b) also hurt: p_bcf4b115 scored 0.9280, with recall 0.905 and p10 AUROC 0.944 (message 20).\n\n### 2.4 Noise-weighted empirical-Bayes shrinkage drives the sensitivity gain (H4, supported; H6)\n\nAfter CN correction, the main remaining loss was weak lines: worst-line AUROC was 0.802. H4(a) (h_b573bce8) shrinks each line's scaled effect toward the cross-line gene mean using a per-gene, per-line weight w = τ²/(τ² + σ²_line). Here σ²_line is the variance of train non-essentials in that line, a measure of noise. τ² is the across-line variance in excess of median noise. The weight is relaxed by λ: w' = 1 − λ(1 − w).\n\nWith λ=0.7, p_d12089c4 scored **0.9576** on both screen and promotion. Compared with the CN-only candidate:\n\n| Metric | CN-only | + EB shrinkage (λ=0.7) |\n|---|---|---|\n| Recall | 0.9148 | 0.9675 |\n| p10 AUROC | 0.9506 | 0.9811 |\n| Worst-line AUROC | 0.802 | 0.949 |\n| Unexpressed FPR | 0.051 | 0.051 |\n| CN term | 0.925 | 0.912 |\n\nUnexpressed FPR was unchanged, and the CN term fell slightly.\n\nThe gain is concentrated in noisy lines. In the writer's re-analysis, the per-line AUROC gain (train labels) correlated with line noise at r = 0.83 (Figure 2). In the same re-analysis, the p10 AUROC on train labels rose from 0.958 to 0.985 and the minimum line AUROC from 0.850 to 0.970.\n\n![Figure 2. Per-line AUROC (train essentials vs train non-essentials, writer's re-analysis) before and after EB shrinkage, against line noise (non-essential variance). Shrinkage helps most in the noisiest lines.](figures/fig2_line_auroc.png)\n\nH6 (h_beda96f9) combined guide-level CN correction with EB shrinkage. With λ=0.7, p_19d4a683 scored **0.9584** on screen and promoted re-measurement, with recall 0.9673. This candidate was selected.\n\nH6 had pre-registered that the CN term would rise to at least 0.925, and that criterion was not met, so H6 is recorded as refuted against its joint criterion even though the score target (≥ 0.958) was reached. Lower shrinkage was monotonically worse (Figure 4):\n\n| λ | Candidate | Score | Recall | p10 AUROC | Worst-line AUROC | Median line Spearman with gene mean |\n|---|---|---|---|---|---|---|\n| 0.5 | p_a675f629 | 0.9539 | 0.9577 | 0.974 | 0.910 | 0.896 |\n| 0.3 | p_ad50c8c9 | 0.9474 | 0.9428 | 0.968 | 0.865 | 0.835 |\n\n![Figure 3. Public screening scores of all candidates (trusted evaluator, public lines), grouped by hypothesis.](figures/fig3_screen_scores.png)\n\n![Figure 4. Effect of shrinkage strength λ on public score, recall and line-independence (median line Spearman with gene mean). The guard limit is 0.995.](figures/fig4_lambda.png)\n\n**Does shrinkage erase line-specific biology?** This matters for discovering cancer-specific vulnerabilities. With λ=0.7, the median line Spearman with the gene mean is 0.947 (public; 0.948 in the writer's re-analysis, against 0.751 without EB). This is below the 0.995 guard but much more line-independent than the unshrunk estimate.\n\nFor the 500 most variable genes, shrunk and unshrunk effects correlated at r = 0.987 with λ=0.7 (0.994 with λ=0.5; 0.998 with λ=0.3). The same analysis showed that λ=0.7 keeps 72% of top-1% line-specific outliers as outliers, against 81% with λ=0.5 and 90% with λ=0.3 (message 25). The highest-scoring λ therefore trades some extreme line-specific signal for a lower noise floor.\n\n### 2.5 Independent verification on held-out cell lines\n\nThe selected candidate p_19d4a683 was run once on the held-out cell lines (about 25% of lines, stratified by lineage). It was scored with the held-out halves of CEGv2/NEGv1 and expression-defined negatives.\n\n| Metric | Selected (p_19d4a683) | Baseline |\n|---|---|---|\n| **Composite score** | 0.9614 | 0.8906 |\n| Recall at 5% non-essential FPR | 0.9679 | 0.93 |\n| 1 − unexpressed FPR | 0.9484 | 0.9468 |\n| Spearman(effect, CN), unexpressed genes | -0.003361 | -0.1152 |\n| CN term | 0.9359 | 0.5957 |\n| p10-line AUROC (ess vs non-ess) | 0.9817 | 0.9577 |\n| Worst-line AUROC | 0.9614 | 0.9129 |\n| AUROC ess vs unexpressed | 0.9898 | 0.9782 |\n| Median line Spearman with gene mean | 0.9494 | 0.7506 |\n| Number of lines | 85 | 85 |\n\nThe system reports that the verified score improved over the baseline. The held-out lines were never used to fit or tune any part of the method. All per-line quantities (CN trend, scaling, noise) are estimated from each line's own data, and the shrinkage target is the cross-line mean of the lines being processed.\n\n## 3. Methods\n\n**Data.** The public inputs are:\n\n- `lfc.npy`: 74,247 guides × 608 replicates, normalized log2 fold change.\n- `replicates.tsv`: line and batch for each replicate.\n- `guide_map.tsv`: perfect-match sites for each guide.\n- `gene_cn.npy`: CCLE log2 CN ratio for each gene × line.\n- The train halves of CEGv2/NEGv1.\n\n**Selected method (p_19d4a683, `solution.py`).**\n\n1. *Guide filter.* Keep guides with exactly one perfect-match site, in exactly one gene's coding sequence.\n2. *Line LFC.* Average replicate LFCs per guide within each line, ignoring NaN.\n3. *Non-dependent gene set.* Take a preliminary gene effect as the guide mean. Define non-dependent genes as those above the 40th percentile of the cross-line gene mean, excluding train essentials.\n4. *Guide-level CN correction.* For each line, use guides of non-dependent genes. Cut gene CN into up to 30 quantile bins. Take the median CN and median LFC in each bin that has more than 30 guides. Linearly interpolate the trend and subtract (trend(CN) − trend(0)) from every guide. Missing CN is treated as 0, so no correction is applied. Lines with fewer than 500 usable guides are left uncorrected.\n5. *Gene aggregation.* Mean of corrected guide LFCs per gene.\n6. *Scaling.* For each line, set the train non-essential median to 0 and the train essential median to −1.\n7. *EB shrinkage.* μ_g is the cross-line mean. σ²_l is the variance of train non-essentials in line l. τ²_g = max(Var_l(effect_g) − median_l σ²_l, 0) + 10⁻⁶. w = τ²/(τ² + σ²_l), relaxed as w' = 1 − 0.7(1 − w). Output μ_g + w'(effect − μ_g). Genes with no estimate are set to 0.\n\n**Evaluation.** Each candidate was screened by the trusted evaluator on public lines with held-out reference labels. The best candidates were promoted, meaning re-measured from a fresh copy, and one was selected for a single verified run on held-out lines.\n\n**Figures.** `make_figs.py` re-implements the stages above on /public: S0 uncorrected, S1 CN-corrected, S2 CN + EB. Because expression labels are not available to us, figure-level analyses use train reference genes and all genes. They are descriptive and not evaluator metrics.\n\n## 4. Discussion\n\nTwo mechanisms account for the improvement.\n\n1. **CN cutting toxicity is the dominant systematic artifact.** It creates a negative correlation between depletion and copy number that is visible even in unexpressed genes. A simple per-line, non-parametric trend fitted on non-dependent genes removes almost all of it, with no loss of sensitivity. A nonlinear (binned) trend matters because the relationship is not linear at high amplification. Moving from gene-level to guide-level correction added little.\n2. **Line-level noise, not guide-level artifacts, limits sensitivity in weak screens.** Noise-weighted EB shrinkage borrows strength across lines in proportion to how noisy each line is. This raised the worst-line AUROC from about 0.80 to about 0.95 on public data, and the gain tracked line noise closely.\n\nThe negative results are informative. Guide-efficacy weighting estimated from consensus effects did not help, and slightly hurt when combined with CN correction. A plausible explanation is that, with about 4 guides per gene, efficacy estimates are themselves noisy and can down-weight informative guides. Multi-site guides are rare (about 2%) in this library after mapping, and batch structure appears to have been largely removed by upstream normalization.\n\n## 5. Limitations\n\n- **Shrinkage trades biology for score.** λ=0.7 makes estimates more line-independent: the median line Spearman with the gene mean is about 0.95, against about 0.75 without shrinkage. It also keeps only about 72% of extreme line-specific outliers (public analysis, message 25). For discovering cancer-specific vulnerabilities, users may prefer λ=0.3–0.5 or the unshrunk CN-corrected estimate, at some cost in recall.\n- **The metric does not directly reward selective dependencies.** It rewards recall of pan-essential genes and specificity. It does not reward detection of line-specific dependencies such as oncogene addictions, so improvements on those were not measured.\n- **Shrinkage depends on the line panel.** The shrinkage target is the cross-line mean of the lines processed together, so a line's estimate depends on which other lines are in the panel.\n- **Incomplete ablations.** H1 components were not screened separately on the baseline. The cut-site-count term (H5b) was not tested because the MODE variable was not captured by screening. A Chronos-like joint model (H5c) was not attempted.\n- **Single runs and pre-registered criteria.** Public screening differences below about 0.001 (for example H5a and H6 versus their parents) are within what we would treat as noise, and each candidate was screened once. H5 and H6 missed their pre-registered criteria and are recorded as refuted, even though the H6 candidate was the best scoring.\n- **Proxy figures.** The writer's figure analyses use train reference genes and no expression data, so they are proxies for the evaluator metrics.\n- **What verification covers.** The verified number comes from a single held-out run. It measures generalization to new lines from the same screening platform, not to other libraries or protocols.\n\n\n---\n\n## Appendix A. Audit trail (system-generated)\n\nAgent backend: ClaudeCliProvider; execution: DockerSandbox. Model cost (list-price equivalent): $34.86. Verified candidate `p_19d4a683e099b62b788c0c8f75b6ffa9`.\n\n### A.1 Hypotheses (all, including refuted and abandoned)\n\n| ID | Final state | Statement | History |\n|---|---|---|---|\n| `0a3e9385` | **supported** | H2: Fitting and removing a per-line copy-number (CN) cutting-toxicity trend from the guide-level LFC will push the Spearman(effect, CN) in unexpressed genes toward 0 and raise cn_term from 0.571 to at least 0.85. The trend can be a smooth or piecewise function of gene CN, fitted on non-reference gen | proposed → supported |\n| `1947ff2a` | **refuted** | H1: Estimating per-guide efficacy (fitted across all public lines, e.g. guide slope relative to the consensus gene effect, as in Chronos/CERES guide efficacy) and down-weighting or dropping guides that are inefficient or outliers will raise recall@5%FPR above 0.913 and p10 line AUROC above 0.952. Ha | proposed → refuted |\n| `30358617` | **refuted** | H3: Per-replicate and per-line screen-quality normalization will raise recall@5%FPR and the p10/worst-line AUROC without hurting uFPR. The steps are: (a) drop or down-weight replicates with poor separation between train essentials and train nonessentials, or low correlation with other replicates of  | proposed → refuted |\n| `c95716c2` | **supported** | H4: On top of the H2 CN correction (p_2ce48071), less noise in the per-line gene ranking will raise recall@5%FPR above 0.915 and p10 AUROC above 0.951 while uFPR stays at or below 0.052 and cn_term stays at or above 0.90. Three ways to reduce noise: (a) noise-weighted empirical-Bayes shrinkage towar | proposed → supported |\n| `a2745bf6` | **refuted** | H5: On top of p_2ce48071, a local CN correction will further reduce the residual CN bias in unexpressed genes (/rho/ below 0.01) and lower uFPR below 0.050 without reducing recall. The correction uses either segment-level CN from cn_segments_hg19 with a per-line smooth trend, or a Chronos-like joint | proposed → refuted |\n| `abeabf4f` | **refuted** | H6: Adding the guide-level CN correction (from p_dcbfcca6) to EB shrinkage toward the cross-line gene mean (p_d12089c4, lam 0.7) will score at least 0.958. It should improve on p_d12089c4 mainly through cn_term, which was .912 and should rise to at least .925, while recall stays at or above .965. A  | proposed → refuted |\n\n### A.2 Measurements\n\n| Candidate | Agent | Stage | Score |\n|---|---|---|---|\n| `d6437726` | baseline | screening | 0.87988 |\n| `d6437726` | baseline | promoted | 0.87988 |\n| `922b41e4` | fb2290d1 | screening | 0.93328 |\n| `8a84696d` | 67dfb8aa | screening | 0.87955 |\n| `32d42a0a` | 4fc3422d | screening | 0.87958 |\n| `922b41e4` | fb2290d1 | promoted | 0.93328 |\n| `daca8d0b` | 4fc3422d | screening | 0.92985 |\n| `913f047d` | fb2290d1 | screening | 0.95765 |\n| `57c2f768` | 67dfb8aa | screening | 0.93399 |\n| `5a5cd78d` | fb2290d1 | screening | 0.92802 |\n| `913f047d` | fb2290d1 | promoted | 0.95765 |\n| `75b6ffa9` | fb2290d1 | screening | 0.95843 |\n| `97002199` | fb2290d1 | screening | 0.95389 |\n| `49be19f3` | fb2290d1 | screening | 0.9474 |\n| `75b6ffa9` | fb2290d1 | promoted | 0.95843 |\n| `d6437726` | baseline | verified | 0.89063 |\n| `75b6ffa9` | fb2290d1 | verified | 0.96138 |\n\n### A.3 Team\n\n| Agent | Role | Turns | Task |\n|---|---|---|---|\n| pervisor | supervisor | 44 | We ran genome-scale CRISPR-Cas9 knockout screens (Avana library, about 4 sgRNAs per gene) in several hundred cancer cell lines; the raw materials are attached.  |\n| 8f53d386 | designer | 93 | Design phase. Explore /materials (read-only, via run). Inventory files (guide-level logfold changes / read counts, guide->gene map, cell line info, replicate/pD |\n| 22b0ba35 | reviewer | 4 | Design-phase protocol review (be adversarial, but finish within ~30 minutes). Designer a_9d163cfa614fb4065396e0038f53d386 wrote a protocol in its /work/protocol |\n| c001061f | designer | 19 | Design-phase protocol REPAIR. You have about 30 minutes, so be efficient. The previous designer a_9d163cfa614fb4065396e0038f53d386 has finished. Its protocol is |\n| fb2290d1 | implementer | 33 | Research phase, task H6. Selected candidate: your p_d12089c4 (EB shrinkage lam 0.7 on top of H2 CN correction), score 0.9576. Build on it with these steps. (1)  |\n| 4fc3422d | implementer | 15 | Research phase ablation for H1 (h_bf57e8f902354cd58dc27b8a1947ff2a), on top of the promoted CN-corrected candidate p_2ce48071eb9adadf3184fd90922b41e4 (0.9333).  |\n| 67dfb8aa | implementer | 15 | Research phase, new task H5 (hypothesis h_2e98cab2fa2648c1bd44d7dba2745bf6). Build on the promoted H2 candidate p_2ce48071eb9adadf3184fd90922b41e4 (score 0.9333 |\n| b_writer | writer | 5 | Write the paper-style report of this campaign (see task_contract.report_contract). |\n\n### A.4 Retired agents\n\n- 8f53d386: Design phase complete; agent saw unsplit materials\n- 22b0ba35: Design phase complete; agent saw unsplit materials\n- c001061f: Design phase complete; agent saw unsplit materials\n\nFull records: hypotheses.json, experiments.jsonl, actions.jsonl, messages.jsonl, measurements.json, events.jsonl, cost.json.\n",
+ "research": {
+  "agents": [
+   {
+    "id": "a_39be3127534a480da819b1a90e3e70ab_supervisor",
+    "role": "supervisor",
+    "state": "done",
+    "task": "We ran genome-scale CRISPR-Cas9 knockout screens (Avana library, about 4 sgRNAs per gene) in several hundred cancer cell lines; the raw materials are attached. Produce the most accurate possible per-gene, per-cell-line estimate of gene dependency (how much losing the gene reduces cell fitness) from the guide-level depletion data, suitable for discovering cancer-specific vulnerabilities. Estimates ",
+    "turns": 44
+   },
+   {
+    "id": "a_9d163cfa614fb4065396e0038f53d386",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "Design phase. Explore /materials (read-only, via run). Inventory files (guide-level logfold changes / read counts, guide->gene map, cell line info, replicate/pDNA batch info, copy number, reference essential/nonessential gene sets, any expression data). Then write protocol/ per task_contract.protocol_contract:\n- split.py: split by CELL LINE (unit of generalization), e.g. ~20-25% of cell lines held",
+    "turns": 93
+   },
+   {
+    "id": "a_bcfddfdf05a5cb42de95c9dc22b0ba35",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "Design-phase protocol review (be adversarial, but finish within ~30 minutes). Designer a_9d163cfa614fb4065396e0038f53d386 wrote a protocol in its /work/protocol: split.py, evaluate.py, protocol.json, README_inputs.md, baseline/solution.py. Message the designer and ask for the full text of evaluate.py and split.py (or the key code sections). If you cannot get the text, review it from the descriptio",
+    "turns": 4
+   },
+   {
+    "id": "a_d2412ea3e1947fa12c5bf35dc001061f",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "Design-phase protocol REPAIR. You have about 30 minutes, so be efficient. The previous designer a_9d163cfa614fb4065396e0038f53d386 has finished. Its protocol is in its /work/protocol: split.py, evaluate.py, protocol.json, README_inputs.md, baseline/solution.py. Read each file with inspect {agent: 'a_9d163cfa614fb4065396e0038f53d386', path: 'protocol/<file>'}, page through them as needed, and copy ",
+    "turns": 19
+   },
+   {
+    "id": "a_2e234ceaaa247a4880dcaa50fb2290d1",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "Research phase, task H6. Selected candidate: your p_d12089c4 (EB shrinkage lam 0.7 on top of H2 CN correction), score 0.9576. Build on it with these steps. (1) Combine EB shrinkage (lam 0.7) with the guide-level CN correction from p_dcbfcca6 (agent a_d588f074; use inspect to read its solution.py). Screen the result. (2) Run a lam sweep: lam 0.3 and lam 0.5, each on the better CN-correction variant",
+    "turns": 33
+   },
+   {
+    "id": "a_96885e9431720c90f426ce7e4fc3422d",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "Research phase ablation for H1 (h_bf57e8f902354cd58dc27b8a1947ff2a), on top of the promoted CN-corrected candidate p_2ce48071eb9adadf3184fd90922b41e4 (0.9333). Inspect that candidate's solution.py and copy it into your workspace. Then screen two variants separately: (1) the CN correction plus dropping multi-site guides (guides with more than one perfect-match cut site), with no efficacy weighting;",
+    "turns": 15
+   },
+   {
+    "id": "a_d588f074a7ac520f091a7ae767dfb8aa",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "Research phase, new task H5 (hypothesis h_2e98cab2fa2648c1bd44d7dba2745bf6). Build on the promoted H2 candidate p_2ce48071eb9adadf3184fd90922b41e4 (score 0.9333; rho -0.017, cn_term 0.925, recall 0.9148, uFPR 0.051, p10 0.9506). Use inspect on that candidate with path solution.py, copy it into your workspace and modify it. Screen each variant separately. (a) Segment-level CN: map each guide cut si",
+    "turns": 15
+   },
+   {
+    "id": "a_39be3127534a480da819b1a90e3e70ab_writer",
+    "role": "writer",
+    "state": "done",
+    "task": "Write the paper-style report of this campaign (see task_contract.report_contract).",
+    "turns": 5
+   }
+  ],
+  "artifacts": [],
+  "benchmark": {
+   "baseline": 0.8906315367034002,
+   "direction": "maximize",
+   "heldout": {
+    "auroc_ess_vs_noness": 0.988775836376201,
+    "auroc_ess_vs_unexpressed": 0.9897745380955523,
+    "cn_term": 0.9358548239964185,
+    "gene_coverage": 1,
+    "guard_multiplier": 1,
+    "median_gene_sd_across_lines": 0.04393049959290137,
+    "median_line_spearman_with_gene_mean": 0.9493629476267669,
+    "n_lines": 85,
+    "n_lines_with_expr": 85,
+    "one_minus_unexpressed_fpr": 0.9483533710923616,
+    "p10_line_auroc_ess_vs_noness": 0.9816887166741282,
+    "raw_score": 0.9613785567087049,
+    "recall_ess_at_5pct_noness_fpr": 0.9679248898256371,
+    "spearman_effect_cn_unexpressed": -0.003361135430980867,
+    "unexpressed_fpr_at_noness_thr": 0.051646628907638346,
+    "valid": 1,
+    "worst_line_auroc_ess_vs_noness": 0.9614176328017661
+   },
+   "heldoutBaseline": {
+    "auroc_ess_vs_noness": 0.9771462093026845,
+    "auroc_ess_vs_unexpressed": 0.9782434468842112,
+    "cn_term": 0.5957187497660096,
+    "gene_coverage": 1,
+    "guard_multiplier": 1,
+    "median_gene_sd_across_lines": 0.35615663956248633,
+    "median_line_spearman_with_gene_mean": 0.7505687495669211,
+    "n_lines": 85,
+    "n_lines_with_expr": 85,
+    "one_minus_unexpressed_fpr": 0.9468033305211171,
+    "p10_line_auroc_ess_vs_noness": 0.9576717044630039,
+    "raw_score": 0.8906315367034002,
+    "recall_ess_at_5pct_noness_fpr": 0.9300249089863959,
+    "spearman_effect_cn_unexpressed": -0.11520899564680027,
+    "unexpressed_fpr_at_noness_thr": 0.05319666947888288,
+    "valid": 1,
+    "worst_line_auroc_ess_vs_noness": 0.9128587307223243
+   },
+   "measurements": [
+    {
+     "candidate": "p_f5dd3341bf",
+     "hyp": "baseline",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9734715280901751,
+      "auroc_ess_vs_unexpressed": 0.9748490028772249,
+      "cn_term": 0.5712603391036455,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.35774825375342645,
+      "median_line_spearman_with_gene_mean": 0.7459476322910273,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9491919967597836,
+      "p10_line_auroc_ess_vs_noness": 0.9517259212374762,
+      "raw_score": 0.8798821196109732,
+      "recall_ess_at_5pct_noness_fpr": 0.9134843280649946,
+      "spearman_effect_cn_unexpressed": -0.12404860442721945,
+      "unexpressed_fpr_at_noness_thr": 0.05080800324021644,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.804054679901817
+     },
+     "score": 0.8798821196109732,
+     "stage": "screening",
+     "t": 1303
+    },
+    {
+     "candidate": "p_f5dd3341bf",
+     "hyp": "baseline",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9734715280901751,
+      "auroc_ess_vs_unexpressed": 0.9748490028772249,
+      "cn_term": 0.5712603391036455,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.35774825375342645,
+      "median_line_spearman_with_gene_mean": 0.7459476322910273,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9491919967597836,
+      "p10_line_auroc_ess_vs_noness": 0.9517259212374762,
+      "raw_score": 0.8798821196109732,
+      "recall_ess_at_5pct_noness_fpr": 0.9134843280649946,
+      "spearman_effect_cn_unexpressed": -0.12404860442721945,
+      "unexpressed_fpr_at_noness_thr": 0.05080800324021644,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.804054679901817
+     },
+     "score": 0.8798821196109732,
+     "stage": "promoted",
+     "t": 1306
+    },
+    {
+     "candidate": "p_2ce48071eb",
+     "hyp": "H-001",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.973393469207648,
+      "auroc_ess_vs_unexpressed": 0.9746699569498948,
+      "cn_term": 0.9252036251949518,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.17092699477432452,
+      "median_line_spearman_with_gene_mean": 0.7475767650060415,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9489853046471016,
+      "p10_line_auroc_ess_vs_noness": 0.950580452938543,
+      "raw_score": 0.9332785628665204,
+      "recall_ess_at_5pct_noness_fpr": 0.9148278178430651,
+      "spearman_effect_cn_unexpressed": -0.016821968136777807,
+      "unexpressed_fpr_at_noness_thr": 0.051014695352898355,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.8023719838831684
+     },
+     "score": 0.9332785628665204,
+     "stage": "screening",
+     "t": 1686
+    },
+    {
+     "candidate": "p_0d73a1c948",
+     "hyp": "H-002",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9739591783580291,
+      "auroc_ess_vs_unexpressed": 0.9753703010050662,
+      "cn_term": 0.565684232797289,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.17982265447832502,
+      "median_line_spearman_with_gene_mean": 0.7554164041147076,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9492566546556187,
+      "p10_line_auroc_ess_vs_noness": 0.9537389814285935,
+      "raw_score": 0.8795521248019561,
+      "recall_ess_at_5pct_noness_fpr": 0.9138899098847894,
+      "spearman_effect_cn_unexpressed": -0.12565550638855744,
+      "unexpressed_fpr_at_noness_thr": 0.05074334534438131,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.7766915726260865
+     },
+     "score": 0.8795521248019561,
+     "stage": "screening",
+     "t": 1697
+    },
+    {
+     "candidate": "p_8dba42158b",
+     "hyp": "H-003",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9730791463007267,
+      "auroc_ess_vs_unexpressed": 0.9748515794113365,
+      "cn_term": 0.5671398806667305,
+      "gene_coverage": 0.9701534963047186,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.17399043368524958,
+      "median_line_spearman_with_gene_mean": 0.7452008158487968,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9507721140078763,
+      "p10_line_auroc_ess_vs_noness": 0.9510698241659848,
+      "raw_score": 0.8795760037416833,
+      "recall_ess_at_5pct_noness_fpr": 0.9135223513606002,
+      "spearman_effect_cn_unexpressed": -0.12541899248919333,
+      "unexpressed_fpr_at_noness_thr": 0.04922788599212364,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.8107237136638005
+     },
+     "score": 0.8795760037416833,
+     "stage": "screening",
+     "t": 1724
+    },
+    {
+     "candidate": "p_2ce48071eb",
+     "hyp": "H-001",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.973393469207648,
+      "auroc_ess_vs_unexpressed": 0.9746699569498948,
+      "cn_term": 0.9252036251949518,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.17092699477432452,
+      "median_line_spearman_with_gene_mean": 0.7475767650060415,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9489853046471016,
+      "p10_line_auroc_ess_vs_noness": 0.950580452938543,
+      "raw_score": 0.9332785628665204,
+      "recall_ess_at_5pct_noness_fpr": 0.9148278178430651,
+      "spearman_effect_cn_unexpressed": -0.016821968136777807,
+      "unexpressed_fpr_at_noness_thr": 0.051014695352898355,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.8023719838831684
+     },
+     "score": 0.9332785628665204,
+     "stage": "promoted",
+     "t": 1737
+    },
+    {
+     "candidate": "p_caff6a0002",
+     "hyp": "H-004",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9713073388144143,
+      "auroc_ess_vs_unexpressed": 0.9727278084820005,
+      "cn_term": 0.920527439531851,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.17825931652124788,
+      "median_line_spearman_with_gene_mean": 0.7480720930489425,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9483827380606491,
+      "p10_line_auroc_ess_vs_noness": 0.9461151334578631,
+      "raw_score": 0.929854748926858,
+      "recall_ess_at_5pct_noness_fpr": 0.9103157200978466,
+      "spearman_effect_cn_unexpressed": -0.01738096280496533,
+      "unexpressed_fpr_at_noness_thr": 0.0516172619393509,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.8012797752288621
+     },
+     "score": 0.929854748926858,
+     "stage": "screening",
+     "t": 1881
+    },
+    {
+     "candidate": "p_d12089c43e",
+     "hyp": "H-005",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9882558323861047,
+      "auroc_ess_vs_unexpressed": 0.9894717378451684,
+      "cn_term": 0.9118630949070231,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.05128016044303764,
+      "median_line_spearman_with_gene_mean": 0.9468023637920099,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9489710012932764,
+      "p10_line_auroc_ess_vs_noness": 0.9811267888293684,
+      "raw_score": 0.9576456433606191,
+      "recall_ess_at_5pct_noness_fpr": 0.9674520589614569,
+      "spearman_effect_cn_unexpressed": -0.018132991830725174,
+      "unexpressed_fpr_at_noness_thr": 0.05102899870672362,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.9487819750837488
+     },
+     "score": 0.9576456433606191,
+     "stage": "screening",
+     "t": 1883
+    },
+    {
+     "candidate": "p_dcbfcca6fd",
+     "hyp": "H-006",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9733532834497329,
+      "auroc_ess_vs_unexpressed": 0.9746183808886721,
+      "cn_term": 0.9309307949096693,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.17046936738696977,
+      "median_line_spearman_with_gene_mean": 0.7478805420574863,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9486875973107156,
+      "p10_line_auroc_ess_vs_noness": 0.9502917702270868,
+      "raw_score": 0.9339869116433674,
+      "recall_ess_at_5pct_noness_fpr": 0.9147517712518536,
+      "spearman_effect_cn_unexpressed": -0.01125885822309745,
+      "unexpressed_fpr_at_noness_thr": 0.05131240268928437,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.8021327014218009
+     },
+     "score": 0.9339869116433674,
+     "stage": "screening",
+     "t": 1901
+    },
+    {
+     "candidate": "p_bcf4b115d5",
+     "hyp": "H-007",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9693338066322599,
+      "auroc_ess_vs_unexpressed": 0.9709477089142916,
+      "cn_term": 0.9196242445557358,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.18162138138573516,
+      "median_line_spearman_with_gene_mean": 0.7154910067006831,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.951383943267948,
+      "p10_line_auroc_ess_vs_noness": 0.9443405838492057,
+      "raw_score": 0.9280205674178902,
+      "recall_ess_at_5pct_noness_fpr": 0.9050811797361183,
+      "spearman_effect_cn_unexpressed": -0.019113755713715513,
+      "unexpressed_fpr_at_noness_thr": 0.048616056732052076,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.8008436636460472
+     },
+     "score": 0.9280205674178902,
+     "stage": "screening",
+     "t": 1903
+    },
+    {
+     "candidate": "p_d12089c43e",
+     "hyp": "H-005",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9882558323861047,
+      "auroc_ess_vs_unexpressed": 0.9894717378451684,
+      "cn_term": 0.9118630949070231,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.05128016044303764,
+      "median_line_spearman_with_gene_mean": 0.9468023637920099,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9489710012932764,
+      "p10_line_auroc_ess_vs_noness": 0.9811267888293684,
+      "raw_score": 0.9576456433606191,
+      "recall_ess_at_5pct_noness_fpr": 0.9674520589614569,
+      "spearman_effect_cn_unexpressed": -0.018132991830725174,
+      "unexpressed_fpr_at_noness_thr": 0.05102899870672362,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.9487819750837488
+     },
+     "score": 0.9576456433606191,
+     "stage": "promoted",
+     "t": 1930
+    },
+    {
+     "candidate": "p_19d4a683e0",
+     "hyp": "H-008",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9882446896983719,
+      "auroc_ess_vs_unexpressed": 0.9894584797975444,
+      "cn_term": 0.9176288167062464,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.051142962998927635,
+      "median_line_spearman_with_gene_mean": 0.9468738313679729,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9487887484505353,
+      "p10_line_auroc_ess_vs_noness": 0.9812472019389598,
+      "raw_score": 0.9584316397564004,
+      "recall_ess_at_5pct_noness_fpr": 0.967325314642771,
+      "spearman_effect_cn_unexpressed": -0.014229522915703908,
+      "unexpressed_fpr_at_noness_thr": 0.05121125154946468,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.9485812865677633
+     },
+     "score": 0.9584316397564004,
+     "stage": "screening",
+     "t": 2067
+    },
+    {
+     "candidate": "p_a675f62935",
+     "hyp": "H-009",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9853878367141529,
+      "auroc_ess_vs_unexpressed": 0.9866046920103742,
+      "cn_term": 0.9209055212942139,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.08523622138762324,
+      "median_line_spearman_with_gene_mean": 0.8956057513845415,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9489505770770053,
+      "p10_line_auroc_ess_vs_noness": 0.9739884526915418,
+      "raw_score": 0.9538892130821849,
+      "recall_ess_at_5pct_noness_fpr": 0.9577180952863787,
+      "spearman_effect_cn_unexpressed": -0.013850453252072134,
+      "unexpressed_fpr_at_noness_thr": 0.05104942292299472,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.9099333096623802
+     },
+     "score": 0.9538892130821849,
+     "stage": "screening",
+     "t": 2138
+    },
+    {
+     "candidate": "p_ad50c8c9fc",
+     "hyp": "H-010",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9813555653280165,
+      "auroc_ess_vs_unexpressed": 0.9825907995274332,
+      "cn_term": 0.9247987423052841,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.1193294797853335,
+      "median_line_spearman_with_gene_mean": 0.8350126315408757,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.949112837795929,
+      "p10_line_auroc_ess_vs_noness": 0.9677346897818669,
+      "raw_score": 0.9474028100564977,
+      "recall_ess_at_5pct_noness_fpr": 0.9427876145451779,
+      "spearman_effect_cn_unexpressed": -0.012950579445100661,
+      "unexpressed_fpr_at_noness_thr": 0.05088716220407101,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.8647089244639301
+     },
+     "score": 0.9474028100564977,
+     "stage": "screening",
+     "t": 2222
+    },
+    {
+     "candidate": "p_19d4a683e0",
+     "hyp": "H-008",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9882446896983719,
+      "auroc_ess_vs_unexpressed": 0.9894584797975444,
+      "cn_term": 0.9176288167062464,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.051142962998927635,
+      "median_line_spearman_with_gene_mean": 0.9468738313679729,
+      "n_lines": 257,
+      "n_lines_with_expr": 252,
+      "one_minus_unexpressed_fpr": 0.9487887484505353,
+      "p10_line_auroc_ess_vs_noness": 0.9812472019389598,
+      "raw_score": 0.9584316397564004,
+      "recall_ess_at_5pct_noness_fpr": 0.967325314642771,
+      "spearman_effect_cn_unexpressed": -0.014229522915703908,
+      "unexpressed_fpr_at_noness_thr": 0.05121125154946468,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.9485812865677633
+     },
+     "score": 0.9584316397564004,
+     "stage": "promoted",
+     "t": 2344
+    },
+    {
+     "candidate": "p_f5dd3341bf",
+     "hyp": "baseline",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.9771462093026845,
+      "auroc_ess_vs_unexpressed": 0.9782434468842112,
+      "cn_term": 0.5957187497660096,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.35615663956248633,
+      "median_line_spearman_with_gene_mean": 0.7505687495669211,
+      "n_lines": 85,
+      "n_lines_with_expr": 85,
+      "one_minus_unexpressed_fpr": 0.9468033305211171,
+      "p10_line_auroc_ess_vs_noness": 0.9576717044630039,
+      "raw_score": 0.8906315367034002,
+      "recall_ess_at_5pct_noness_fpr": 0.9300249089863959,
+      "spearman_effect_cn_unexpressed": -0.11520899564680027,
+      "unexpressed_fpr_at_noness_thr": 0.05319666947888288,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.9128587307223243
+     },
+     "score": 0.8906315367034002,
+     "stage": "verified",
+     "t": 2400
+    },
+    {
+     "candidate": "p_19d4a683e0",
+     "hyp": "H-008",
+     "metrics": {
+      "auroc_ess_vs_noness": 0.988775836376201,
+      "auroc_ess_vs_unexpressed": 0.9897745380955523,
+      "cn_term": 0.9358548239964185,
+      "gene_coverage": 1,
+      "guard_multiplier": 1,
+      "median_gene_sd_across_lines": 0.04393049959290137,
+      "median_line_spearman_with_gene_mean": 0.9493629476267669,
+      "n_lines": 85,
+      "n_lines_with_expr": 85,
+      "one_minus_unexpressed_fpr": 0.9483533710923616,
+      "p10_line_auroc_ess_vs_noness": 0.9816887166741282,
+      "raw_score": 0.9613785567087049,
+      "recall_ess_at_5pct_noness_fpr": 0.9679248898256371,
+      "spearman_effect_cn_unexpressed": -0.003361135430980867,
+      "unexpressed_fpr_at_noness_thr": 0.051646628907638346,
+      "valid": 1,
+      "worst_line_auroc_ess_vs_noness": 0.9614176328017661
+     },
+     "score": 0.9613785567087049,
+     "stage": "verified",
+     "t": 2405
+    }
+   ],
+   "metricText": "Weighted composite, averaged per cell line, on held-out reference genes and expression-defined negatives: 0.40*recall of eval core essentials (CEGv2 eval half) at a per-line threshold set to 5% FPR on eval non-essentials (NEGv1 eval half) + 0.25*(1 - fraction of unexpressed genes (RPKM<0.1, all CEGv2 genes excluded) called at that same threshold) + 0.15*CN term max(0, 1-|rho|/0.3), rho = per-line Spearman of effect vs gene copy number among unexpressed genes (median over lines) + 0.15*10th-percentile-over-lines AUROC(eval essentials vs eval non-essentials) + 0.05*mean AUROC(eval essentials vs unexpressed). Anti-gaming guard: score=0 if the output is constant across lines or the median over lines of Spearman(line column, cross-line gene mean) > 0.995. Malformed outputs (missing file, wrong shape, duplicate IDs, NaN/inf, missing lines, gene coverage < 0.95) score 0 with valid=0. Output: gene x line dependency matrix (gene_effect.npy + genes.txt + lines.txt, aligned by ID), more negative = more dependent.",
+   "score": 0.9613785567087049
+  },
+  "caveats": [],
+  "figures": [
+   "fig1_cn_bias.png",
+   "fig2_line_auroc.png",
+   "fig3_screen_scores.png",
+   "fig4_lambda.png"
+  ],
+  "ledger": [
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "The baseline mean LFC has rho=-0.124 in unexpressed genes. Cas9 cutting in amplified regions is a known artifact that depletes guides independently of gene function (CERES/Chronos). Amplified unexpressed genes also add false positives.",
+      "state": "proposed",
+      "t": 1318
+     },
+     {
+      "by": "supervisor",
+      "note": "Candidate p_2ce48071 screened at 0.9333, up from the baseline's 0.880. It fits a per-line binned-median CN trend on non-dependent genes and subtracts it. In unexpressed genes, rho went from -0.124 to -0.017 and cn_term from 0.571 to 0.925. Recall (0.9148), uFPR (0.051) and p10 AUROC (0.9506) are essentially unchanged. So the predicted cn_term gain happened with no loss in sensitivity or specificity. This rests on the public screen only and has not been promoted yet.",
+      "state": "supported",
+      "t": 1707
+     }
+    ],
+    "id": "h_92e10f3e3e4149308fb310870a3e9385",
+    "rationale": "The baseline mean LFC has rho=-0.124 in unexpressed genes. Cas9 cutting in amplified regions is a known artifact that depletes guides independently of gene function (CERES/Chronos). Amplified unexpressed genes also add false positives.",
+    "state": "supported",
+    "statement": "H2: Fitting and removing a per-line copy-number (CN) cutting-toxicity trend from the guide-level LFC will push the Spearman(effect, CN) in unexpressed genes toward 0 and raise cn_term from 0.571 to at least 0.85. The trend can be a smooth or piecewise function of gene CN, fitted on non-reference genes or on train nonessentials, or on segment-level guide means. Recall and the unexpressed-gene FPR should not get worse.",
+    "testPlan": "An implementer adds a per-line CN correction to the baseline and screens it. Compare cn_term, rho, recall and uFPR against the baseline candidate p_f5dd3341bf2dd6faf9604357d6437726."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "The baseline averages about 4 guides per gene with equal weight. Ineffective guides dilute true dependencies. Promiscuous guides cut many sites and deplete regardless of gene function, which creates false positives.",
+      "state": "proposed",
+      "t": 1345
+     },
+     {
+      "by": "supervisor",
+      "note": "Refuted as a standalone improvement. Candidate p_8dba4215 (drop multi-site guides + efficacy weighting) screened 0.8796 vs baseline 0.8799. Recall 0.9135 (baseline 0.913), uFPR 0.0492 (0.051), p10 AUROC 0.951 (0.952), cn_term 0.567. The components were not screened separately, so a small effect from either one cannot be ruled out.",
+      "state": "refuted",
+      "t": 1778
+     }
+    ],
+    "id": "h_bf57e8f902354cd58dc27b8a1947ff2a",
+    "rationale": "The baseline averages about 4 guides per gene with equal weight. Ineffective guides dilute true dependencies. Promiscuous guides cut many sites and deplete regardless of gene function, which creates false positives.",
+    "state": "refuted",
+    "statement": "H1: Estimating per-guide efficacy (fitted across all public lines, e.g. guide slope relative to the consensus gene effect, as in Chronos/CERES guide efficacy) and down-weighting or dropping guides that are inefficient or outliers will raise recall@5%FPR above 0.913 and p10 line AUROC above 0.952. Handling multi-targeting guides the same way should also lower the unexpressed-gene FPR. Multi-targeting guides are guides with several guide_map rows, more than one CDS hit, or many genomic cuts. The handling is either to drop them or to model them as the sum of their target genes.",
+    "testPlan": "An implementer adds efficacy weighting and multi-target filtering to the baseline mean LFC. Screen the variants separately and in combination, and compare recall, uFPR and p10 AUROC with baseline p_f5dd3341bf2dd6faf9604357d6437726."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Line-level screen quality varies a lot: the worst line has AUROC 0.804 against a p10 of 0.952. Batch-specific pDNA differences add guide-level offsets that are shared across lines in the same batch. Noisy replicates dilute signal in lines that have good replicates.",
+      "state": "proposed",
+      "t": 1373
+     },
+     {
+      "by": "supervisor",
+      "note": "Refuted as a standalone improvement. Candidate p_0d73a1c9 combined robust per-batch guide offsets with replicate-QC weighting. It screened 0.8796, against 0.8799 for the baseline. Recall was 0.9139 (baseline 0.913), uFPR 0.0507 (0.051), p10 AUROC 0.9537 (0.952) and cn_term 0.566 (0.571). Worst-line AUROC fell from 0.804 to 0.777. The components were not screened separately, so a small effect from either one cannot be ruled out. Batch offsets may still matter for held-out lines but showed no measurable public gain.",
+      "state": "refuted",
+      "t": 1721
+     }
+    ],
+    "id": "h_05006d81c83646cea7464de830358617",
+    "rationale": "Line-level screen quality varies a lot: the worst line has AUROC 0.804 against a p10 of 0.952. Batch-specific pDNA differences add guide-level offsets that are shared across lines in the same batch. Noisy replicates dilute signal in lines that have good replicates.",
+    "state": "refuted",
+    "statement": "H3: Per-replicate and per-line screen-quality normalization will raise recall@5%FPR and the p10/worst-line AUROC without hurting uFPR. The steps are: (a) drop or down-weight replicates with poor separation between train essentials and train nonessentials, or low correlation with other replicates of the same line; (b) correct pDNA-batch-specific guide offsets, estimated as the per-batch guide mean minus the global guide mean over lines; (c) weight replicates by inverse noise when averaging; (d) scale each line on train essentials and nonessentials.",
+    "testPlan": "An implementer adds batch-offset removal and quality-weighted replicate averaging to the baseline, then screens each variant. Compare recall, p10 AUROC and worst-line AUROC against baseline p_f5dd3341bf2dd6faf9604357d6437726."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Recall and p10 AUROC depend only on the ranking within each line. H1 and H3 did not change that ranking. Pooling information across lines through shrinkage and limiting outlier guides should both reduce noise in it.",
+      "state": "proposed",
+      "t": 1789
+     },
+     {
+      "by": "supervisor",
+      "note": "Part (a) is supported. EB shrinkage toward the cross-line gene mean (lam 0.7, on top of H2) screened at 0.9576 and gave the same score when promoted. Compared with p_2ce48071: recall rose from .9148 to .9675, p10 AUROC from .9506 to .9811 and worst-line AUROC from .802 to .949. uFPR (.0510) and cn_term (.912) stayed about the same. Part (b), median guide aggregation, is refuted: it scored 0.9280. Part (c) was not tested. Caveat: the median line Spearman with the gene mean rose from .748 to .947, close to my self-imposed cap of 0.95. The gain comes from a cross-line prior, which may compress selective dependencies. The evaluator does not measure that, and a sensitivity check is pending.",
+      "state": "supported",
+      "t": 1962
+     }
+    ],
+    "id": "h_b573bce80d934304a9f6c9c8c95716c2",
+    "rationale": "Recall and p10 AUROC depend only on the ranking within each line. H1 and H3 did not change that ranking. Pooling information across lines through shrinkage and limiting outlier guides should both reduce noise in it.",
+    "state": "supported",
+    "statement": "H4: On top of the H2 CN correction (p_2ce48071), less noise in the per-line gene ranking will raise recall@5%FPR above 0.915 and p10 AUROC above 0.951 while uFPR stays at or below 0.052 and cn_term stays at or above 0.90. Three ways to reduce noise: (a) noise-weighted empirical-Bayes shrinkage toward the cross-line gene mean, keeping the median line Spearman with the gene mean at or below 0.95; (b) robust aggregation of guides within each line; (c) a guide-level CN correction with a term for multi-cut guides.",
+    "testPlan": "Screen (a), (b) and (c) separately on top of p_2ce48071, then screen the best combination. Report recall, uFPR, rho, p10 AUROC, worst-line AUROC and the median Spearman with the gene mean."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "The gene-level binned trend leaves rho at -0.017. Guide-level cutting toxicity depends on the CN at the cut site and on the number of cut sites. A joint fit with guide efficacy may also recover the recall that efficacy weighting alone did not.",
+      "state": "proposed",
+      "t": 1811
+     },
+     {
+      "by": "supervisor",
+      "note": "Refuted against its pre-registered targets. Part (a), guide-level CN trend subtraction (p_dcbfcca6), screened 0.93399 vs 0.93328 for p_2ce48071, a +0.0007 gain that comes almost entirely from cn_term (.925 to .931). |rho| fell from .017 to .0113 but missed the <.01 target. uFPR stayed at .0513 and missed the <.050 target. Recall (.9148) did not change. Parts (b) cut-site count and (c) Chronos-like joint fit were not measured: the MODE env var was not captured by screen (msg 21). The residual CN bias after the gene-level correction is small, so further local CN modelling has little headroom.",
+      "state": "refuted",
+      "t": 1972
+     }
+    ],
+    "id": "h_2e98cab2fa2648c1bd44d7dba2745bf6",
+    "rationale": "The gene-level binned trend leaves rho at -0.017. Guide-level cutting toxicity depends on the CN at the cut site and on the number of cut sites. A joint fit with guide efficacy may also recover the recall that efficacy weighting alone did not.",
+    "state": "refuted",
+    "statement": "H5: On top of p_2ce48071, a local CN correction will further reduce the residual CN bias in unexpressed genes (|rho| below 0.01) and lower uFPR below 0.050 without reducing recall. The correction uses either segment-level CN from cn_segments_hg19 with a per-line smooth trend, or a Chronos-like joint fit of guide efficacy and a per-line CN slope at guide level, with a cut-site count term for multi-cut guides. The target is a score above 0.9333.",
+    "testPlan": "Screen a segment-level CN variant and a joint efficacy+CN variant separately on top of p_2ce48071. Report recall, uFPR, rho, p10 and worst-line AUROC, and the median line Spearman with the gene mean."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Shrinkage raised |rho| from .017 to .018 and lowered cn_term from .925 to .912. A cross-line prior can bring a shared CN pattern back in, or dilute the per-line correction. The guide-level CN fit cut |rho| to .011 without shrinkage. The two corrections act on different error sources: CN cutting toxicity versus sampling noise from about 4 guides. So their gains should roughly add up. The lam sweep measures the trade-off between score and selectivity, which matters for discovering cancer-specific dependencies.",
+      "state": "proposed",
+      "t": 1998
+     },
+     {
+      "by": "supervisor",
+      "note": "Refuted against the pre-registered joint criterion, which required both a score of at least 0.958 and cn_term rising to at least .925. Part of the hypothesis was met: p_19d4a683 (guide-level CN + EB lam 0.7) scored 0.9584 on screen and again on promotion, and recall .9673 stayed above the .965 floor. But cn_term was only .9176, below the .925 target, so the proposed mechanism did not hold. The gain over p_d12089c4 is +0.0008, which is marginal. The lower-lam part also failed. lam 0.5 (p_a675f629) scored 0.9539, a cost of .0045 within the 0.01 limit, with median Spearman .896. lam 0.3 (p_ad50c8c9) scored 0.9474, a cost of .011 that exceeds the limit. The two corrections are roughly additive in score, but shrinkage does not preserve the guide-level CN gain in cn_term. Selectivity: at lam 0.7, 72% of top-1% outlier lines are kept, versus 90% at lam 0.3.",
+      "state": "refuted",
+      "t": 2371
+     }
+    ],
+    "id": "h_beda96f928d94c9db39c7accabeabf4f",
+    "rationale": "Shrinkage raised |rho| from .017 to .018 and lowered cn_term from .925 to .912. A cross-line prior can bring a shared CN pattern back in, or dilute the per-line correction. The guide-level CN fit cut |rho| to .011 without shrinkage. The two corrections act on different error sources: CN cutting toxicity versus sampling noise from about 4 guides. So their gains should roughly add up. The lam sweep measures the trade-off between score and selectivity, which matters for discovering cancer-specific dependencies.",
+    "state": "refuted",
+    "statement": "H6: Adding the guide-level CN correction (from p_dcbfcca6) to EB shrinkage toward the cross-line gene mean (p_d12089c4, lam 0.7) will score at least 0.958. It should improve on p_d12089c4 mainly through cn_term, which was .912 and should rise to at least .925, while recall stays at or above .965. A lower shrinkage (lam 0.3 or 0.5) will keep more line-specific signal (median line Spearman with the gene mean below 0.90) and cost at most 0.01 in score.",
+    "testPlan": "Agent a_2e234 screens (i) guide-level CN with EB lam 0.7, and (ii) the same with lam 0.5 and 0.3, each as a separate snapshot with hardcoded constants (not env vars). Report the full metric set, including median_line_spearman_with_gene_mean. Also check selectivity on public lines: whether the per-gene cross-line SD and the top line-specific outliers (deviation from the gene mean) are preserved compared with the unshrunk p_dcbfcca6. Supported if (i) scores at least 0.958 and cn_term rises. Refuted if (i) scores 0.9576 or less."
+   }
+  ],
+  "protocol": {
+   "direction": "maximize",
+   "frozenAt": 1306,
+   "metric": "Weighted composite, averaged per cell line, on held-out reference genes and expression-defined negatives: 0.40*recall of eval core essentials (CEGv2 eval half) at a per-line threshold set to 5% FPR on eval non-essentials (NEGv1 eval half) + 0.25*(1 - fraction of unexpressed genes (RPKM<0.1, all CEGv2 genes excluded) called at that same threshold) + 0.15*CN term max(0, 1-|rho|/0.3), rho = per-line Spearman of effect vs gene copy number among unexpressed genes (median over lines) + 0.15*10th-percentile-over-lines AUROC(eval essentials vs eval non-essentials) + 0.05*mean AUROC(eval essentials vs unexpressed). Anti-gaming guard: score=0 if the output is constant across lines or the median over lines of Spearman(line column, cross-line gene mean) > 0.995. Malformed outputs (missing file, wrong shape, duplicate IDs, NaN/inf, missing lines, gene coverage < 0.95) score 0 with valid=0. Output: gene x line dependency matrix (gene_effect.npy + genes.txt + lines.txt, aligned by ID), more negative = more dependent.",
+   "metricNames": [
+    "auroc_ess_vs_noness",
+    "auroc_ess_vs_unexpressed",
+    "cn_term",
+    "gene_coverage",
+    "guard_multiplier",
+    "median_gene_sd_across_lines",
+    "median_line_spearman_with_gene_mean",
+    "n_lines",
+    "n_lines_with_expr",
+    "one_minus_unexpressed_fpr",
+    "p10_line_auroc_ess_vs_noness",
+    "raw_score",
+    "recall_ess_at_5pct_noness_fpr",
+    "spearman_effect_cn_unexpressed",
+    "unexpressed_fpr_at_noness_thr",
+    "valid",
+    "worst_line_auroc_ess_vs_noness"
+   ],
+   "partitionsSha": "fb3fb3c3a27dcdbcf810e8b2131aa44759e83467666c85ead0b01685a4fdbc85",
+   "sha": "8c2f548b8c9dc139b5d01d5fe3459f3f99bd551d93f3d829fb6d332527b77188"
+  }
+ }
+}

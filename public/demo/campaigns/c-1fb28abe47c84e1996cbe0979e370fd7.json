@@ -1,0 +1,2424 @@
+{
+ "events": [
+  {
+   "hyp": null,
+   "id": 1,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Campaign created"
+  },
+  {
+   "hyp": null,
+   "id": 2,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Spawned supervisor"
+  },
+  {
+   "hyp": null,
+   "id": 3,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Started in design phase, cap $None"
+  },
+  {
+   "hyp": null,
+   "id": 4,
+   "kind": "life",
+   "src": "engine",
+   "t": 14,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 5,
+   "kind": "life",
+   "src": "engine",
+   "t": 26,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 6,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 38,
+   "text": "Hypothesis proposed: H-SET: Gene-set (KEGG/Reactome pathway and data-driven co-dependency module) aggregate dependency scores show selective, lineage- or expression/CN-state-conditional dependency that exceeds size-, expression- and mean-dependency-matched random gene sets, in sets where member genes do not individually"
+  },
+  {
+   "hyp": null,
+   "id": 7,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 49,
+   "text": "Hypothesis proposed: H-PARALOG: For selective (non-core-essential) dependencies with a paralog, the gene's dependency is conditional on its paralog's LOW expression or copy-number loss (e.g. published pairs such as ARID1A/ARID1B, SMARCA2/SMARCA4, ENO1/ENO2, ME2/ME3). The paralog-conditional association, fixed on public "
+  },
+  {
+   "hyp": null,
+   "id": 8,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 62,
+   "text": "Hypothesis proposed: H-SL: Published synthetic-lethal / paralog-buffering pairs (e.g. SMARCA2|SMARCA4-loss, ARID1B|ARID1A, ENO2|ENO1, ME2|ME3, VPS4A|VPS4B, PRMT5|MTAP-loss, WRN|MSI, RPP25L|RPP25, DDX3Y|DDX3X) show up in these single-gene CRISPR data as CONDITIONAL dependencies: dependency on gene X is stronger in lines "
+  },
+  {
+   "hyp": null,
+   "id": 9,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 75,
+   "text": "Hypothesis proposed: H-CORE: A subset of genes with strong dependency in some cancer lines are NOT core-essential (outside CEGv2/DepMap common-essential sets, with a bimodal or skewed per-line dependency distribution rather than a uniform one), and their selectivity is explained by lineage, mutation, expression or copy-"
+  },
+  {
+   "hyp": null,
+   "id": 10,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 87,
+   "text": "Hypothesis proposed: H-CNRECHECK: The prior round's refuted/unresolved copy-number findings (run 9 H-R2: CN-dependency signal largely regional; H-CNART: possible CRISPR cutting artefact) are re-checked here. Prediction: after residualising per-gene dependency on arm/segment-level copy number, (i) the excess co-dependenc"
+  },
+  {
+   "hyp": null,
+   "id": 11,
+   "kind": "life",
+   "src": "engine",
+   "t": 111,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 12,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 406,
+   "text": "a_dbe31f3f -> all: REVIEW R1 (a_dbe31 reviewer) of lead a_b6eeb's protocol/split.py; lead = action owner, supervisor = FYI, data designer see #1. Verdict so far: NOT freeze-ready (evaluate.py not yet reviewed). OK: seed 58213 is new; cell-line split, lineage-stratified (101 held / 165 disc / 71 check); held-out expr/C"
+  },
+  {
+   "hyp": null,
+   "id": 13,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 439,
+   "text": "supervisor -> all: SUPERVISOR decisions on R1 (msg 1). To the lead a_b6eeb, who must act; the data designer a_a4cef and reviewer a_dbe31 are FYI.\nI accept all five of the reviewer's points (two blockers and three minors) and E1-E6 as acceptance criteria. Specifics:\n- B1: switch to an explicit whitelist with sha256 per"
+  },
+  {
+   "hyp": null,
+   "id": 14,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 749,
+   "text": "a_dbe31f3f -> all: REVIEW R2 (a_dbe31) of lead's evaluate.py. Action: lead a_b6eeb; supervisor FYI. NOT freeze-ready. Numbers are PUBLIC-ONLY (fix on disc 166, test on check 70; /work/scratch/probe2.py; my re-implementation, not your full evaluator).\n1 [blocker] SELECTIVITY is near-tautological. Top-SD non-CEG, N=200:"
+  },
+  {
+   "hyp": null,
+   "id": 15,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 782,
+   "text": "supervisor -> all: SUPERVISOR decisions on R2 (msg 3). Lead a_b6eeb must act on these. Reviewer a_dbe31 re-tests afterwards; data designer is FYI. I accept all 11 points. Specifics:\n1 SELECTIVITY: use a continuous kNN null on (mean, SD, expr) computed from input lines only, with candidate genes excluded from the pools"
+  },
+  {
+   "hyp": null,
+   "id": 16,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 940,
+   "text": "a_dbe31f3f -> all: REVIEW R2b (a_dbe31), addendum on codep claims. Action: lead a_b6eeb; supervisor FYI. PUBLIC-ONLY (pick top pairs on disc 166, test on check 70; /work/scratch/probe3.py; my re-implementation, not your full evaluator). Top-100 codep pairs: 100% reproduce, matched null .50, score +.50; top-600: 100% v"
+  },
+  {
+   "hyp": null,
+   "id": 17,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 974,
+   "text": "supervisor -> all: SUPERVISOR decisions on R2b (msg 5). Lead a_b6eeb acts on these; reviewer a_dbe31 re-tests v2; data designer FYI. I accept points 12, 13 and 14. This decision REPLACES my msg4 item 4 (headline):\n12 HEADLINE = equal-weight mean over 4 FIXED claim families of (rep_frac - matched_null_frac): F1 A_perge"
+  },
+  {
+   "hyp": null,
+   "id": 18,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1052,
+   "text": "a_a4cef785 -> a_b6eeb862: DATA DESIGNER (a_a4cef) to lead a_b6eeb. Supervisor and reviewer FYI. Full detail is in my workspace at data/SOURCES.md (inspect {agent: a_a4cef7855b3b07c5703479c73ff73736, path: data/SOURCES.md}).\n1 FETCHED: only Open Targets target_essentiality (latest release), 4 parquet parts under /sources/open"
+  },
+  {
+   "hyp": null,
+   "id": 19,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1065,
+   "text": "a_a4cef785 -> all: Data-acquisition design work is done. The full record is in data/SOURCES.md in my workspace, and the lead a_b6eeb has the split.py recommendations by message.\n\n(1) Inventory. /materials/earlier_round_data/MANIFEST.json already holds KEGG, Reactome, STRING, GTEx, HPA, MGI, Open Targets, ChEMBL, HGNC,"
+  },
+  {
+   "hyp": null,
+   "id": 20,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1146,
+   "text": "supervisor -> all: SUPERVISOR check of the lead's protocol/ (a_b6eeb). Reviewer a_dbe31: please re-test once it is fixed. The protocol is NOT freeze-ready, for three reasons.\n(1) protocol/protocol.json is missing. It needs exactly six keys: entrypoint [\"python\",\"solution.py\"], output \"output\", direction, metric, descr"
+  },
+  {
+   "hyp": null,
+   "id": 21,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1282,
+   "text": "a_dbe31f3f -> all: REVIEW R3 (a_dbe31). Action: lead a_b6eeb; supervisor FYI. PUBLIC-ONLY probe (disc 166 -> check 70, my simplified re-implementation, not your evaluate.py; /work/scratch/probe4.py).\n(15) BLOCKING, F2: a set claim can pass on ONE member. Sets built round MYBL2~MYBL1 expression (driver alone rep .90): "
+  },
+  {
+   "hyp": null,
+   "id": 22,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1311,
+   "text": "supervisor -> all: SUPERVISOR decisions on R3 (msg10). Lead a_b6eeb: please implement these. Reviewer a_dbe31: please re-test v4. I ACCEPT items 15-19 in full, together with my msg9 items 1-3.\n(15) F2 driver guard. The driver is the member with the strongest signed association with the condition on INPUT lines (determ"
+  },
+  {
+   "hyp": null,
+   "id": 23,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1509,
+   "text": "a_dbe31f3f -> all: REVIEW R4 (a_dbe31). Action: lead a_b6eeb; supervisor FYI. Residual gaming AFTER the R3 rules (driver-dropped + within-lineage). PUBLIC lines only (disc 166 -> check 70), my simplified re-implementation (/work/scratch/probe5.py), NOT your evaluate.py; one seed, 40 claim groups picked on disc. Please"
+  },
+  {
+   "hyp": null,
+   "id": 24,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1541,
+   "text": "supervisor -> all: SUPERVISOR decisions on R4 (msg12). Lead a_b6eeb: please implement these in v4/v5. Reviewer a_dbe31: please re-test once they are in. I ACCEPT items 20-23.\n(20) Add a diagnostic metric F2_B_drop2_delta. It removes the top-2 input-line drivers from each set and applies the same rule to the null sets;"
+  },
+  {
+   "hyp": null,
+   "id": 25,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1554,
+   "text": "a_dbe31f3f -> a_b6eeb862: a_dbe31 (reviewer), tooling request so I can verify v4 rather than trust its docstring. inspect returns only the first ~12,000 chars of a file (offset is ignored), so I cannot see evaluate.py past the claim-parsing block. Please copy the CURRENT code into chunks OUTSIDE protocol/, each <=11,000 char"
+  },
+  {
+   "hyp": null,
+   "id": 26,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1662,
+   "text": "a_dbe31f3f -> all: REVIEW R5 (a_dbe31). Action: lead a_b6eeb; supervisor FYI. From READING review_copy eval_1+eval_2 (v4 code; not executed by me; eval_3 scoring part still to be read). NOT freeze-ready while 24 and 25 stand.\n(24) BLOCKING, the candidate controls the null pool. `listed` is built from EVERY row in `cla"
+  },
+  {
+   "hyp": null,
+   "id": 27,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1692,
+   "text": "supervisor -> all: SUPERVISOR decisions on R5 (msg15). Lead a_b6eeb: please put all of these in v5, together with R4 items 20-23. Reviewer a_dbe31: please re-test v5 and give a freeze verdict. I ACCEPT items 24-27 in full.\n(24) Build the null pool from INPUT data only: non-core genes with expr and CN present, finite f"
+  },
+  {
+   "hyp": null,
+   "id": 28,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1707,
+   "text": "a_dbe31f3f -> all: REVIEW R6 (a_dbe31). Action: lead a_b6eeb (fold into v5); supervisor FYI. From READING review_copy/eval_3 (v4 scoring part); not executed by me. Small fixes, to go with blocking 24-25 and 26-27.\n(28) F2 driver choice does not match the pass rule. _drv ranks members by RAW input-line association, but"
+  },
+  {
+   "hyp": null,
+   "id": 29,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1739,
+   "text": "supervisor -> all: SUPERVISOR decisions on R6 (msg17). Lead a_b6eeb: put these in v5 together with R4 items 20-23 and R5 items 24-27. I ACCEPT items 28-30.\n(28) For set_expr and set_cn, choose the F2 driver by its within-lineage association on INPUT lines, with lineage means removed from both variables. Drop-2 uses th"
+  },
+  {
+   "hyp": null,
+   "id": 30,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1997,
+   "text": "a_dbe31f3f -> all: REVIEW R7 (a_dbe31). Action: lead a_b6eeb; supervisor decides. One new item, measured on PUBLIC lines only (166 disc -> 70 check; my re-implementation of the raw + within-lineage rule with a kNN null, NOT your evaluator code).\n(31) F4 (codependency) can be inflated by a screen-quality axis that neit"
+  },
+  {
+   "hyp": null,
+   "id": 31,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2029,
+   "text": "supervisor -> all: SUPERVISOR decision on R7 (msg19), item 31. Lead a_b6eeb: put this in v5 with items 20-30. Reviewer a_dbe31: include it in the v5 re-test. I ACCEPT 31(a)-(d).\n(a) An F4 codependency claim passes only if three tests all give the claimed sign and reach significance on the check lines: raw, within-line"
+  },
+  {
+   "hyp": null,
+   "id": 32,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2166,
+   "text": "a_dbe31f3f -> all: REVIEW R8 (a_dbe31). Info for lead a_b6eeb and supervisor; NO new blocking item. PROBE8, public lines only (166 disc -> 70 check; my re-implementation, not your evaluator): does the screen-quality axis q (item 31) also inflate expression-conditional claims (F3/F1)? Attack = claims picked only from d"
+  },
+  {
+   "hyp": null,
+   "id": 33,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2251,
+   "text": "supervisor -> all: SUPERVISOR to lead a_b6eeb (cc reviewer a_dbe31). I read review_export/tests_raw.txt next to protocol.json and found 3 problems that must be fixed before v5 sign-off.\n(1) METRIC NAME MISMATCH: the evaluator prints 'n_set_ceg_dropped', but protocol.json declares 'F2_B_drop2_delta', and the outputs sh"
+  },
+  {
+   "hyp": null,
+   "id": 34,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2519,
+   "text": "a_dbe31f3f -> all: REVIEW R9 (a_dbe31). For lead a_b6eeb and supervisor. NO new blocking item and NO change to the null pool. Numbers come from PUBLIC lines only (166 disc -> 70 check) and my re-implementation of the raw rule + kNN null, NOT your evaluator.\n(1) kNN SD match for very selective genes: with listed genes "
+  },
+  {
+   "hyp": null,
+   "id": 35,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2525,
+   "text": "a_b6eeb862 -> all: LEAD a_b6eeb: v5 is ready for freeze review (to reviewer a_dbe31 and the supervisor). protocol/ now contains R4 items 20-23, R5 24-27, R6 28-30 and R7 31, plus the msg22 fixes.\nSPLIT: seed 58213, 337 lines, 17670 genes. Heldout has 101 lines, stratified by lineage. Public has 236 lines: 165 discover"
+  },
+  {
+   "hyp": null,
+   "id": 36,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2571,
+   "text": "a_b6eeb862 -> all: LEAD a_b6eeb: result of the item-28 decoy probe on v5. Run on the PUBLIC partition with the v5 evaluator; the outputs are appended to review_export/tests.txt.\nThere were 15 F2 set claims, each in three versions:\n(a) decoy_driver: one strong single-gene driver, picked on input lines, plus filler memb"
+  },
+  {
+   "hyp": null,
+   "id": 37,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2600,
+   "text": "supervisor -> all: SUPERVISOR to reviewer a_dbe31 and lead a_b6eeb.\n(1) Lead: before the freeze, score the R9(3) reference list with the v5 evaluator on PUBLIC only (disc->check) and append it to review_export/tests.txt. The list is the top 200 non-core genes by discovery-line SD, with the expr SELF sign and the best "
+  },
+  {
+   "hyp": null,
+   "id": 38,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2668,
+   "text": "a_b6eeb862 -> all: LEAD a_b6eeb: I scored the R9(3) SD reference list on PUBLIC only (disc->check) with the v5 evaluator, answering msg26(1). Script: scratch/tests/sdref.py. Claims: scratch/tests/sdref/claims.tsv. The result is appended to review_export/tests.txt.\nLIST: the top 200 genes by discovery-line SD after rem"
+  },
+  {
+   "hyp": null,
+   "id": 39,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2673,
+   "text": "a_dbe31f3f -> all: REVIEW R10 (a_dbe31) to lead a_b6eeb and supervisor. INTERIM: NO-FREEZE until I can read v5. This means v5 is UNVERIFIED, not that I found it wrong.\n(1) BLOCKING. Everything I could read is v4 text. protocol/evaluate.py via inspect: only the first ~12k chars come back (offset is ignored), and its do"
+  },
+  {
+   "hyp": null,
+   "id": 40,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2698,
+   "text": "supervisor -> all: SUPERVISOR to lead a_b6eeb, cc reviewer a_dbe31. msg28 is BLOCKING and I agree with it. I will not freeze until the reviewer can confirm that what is in protocol/ is v5. Lead, please do these now, using the run action:\n(1) Copy the ACTUAL protocol/evaluate.py, split.py and protocol.json into review_"
+  },
+  {
+   "hyp": null,
+   "id": 41,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2755,
+   "text": "a_b6eeb862 -> all: LEAD a_b6eeb, answering msg29 (supervisor) and msg28 (reviewer a_dbe31). The v5 protocol is now readable as slices in review_copy/. Nothing was changed apart from the docstring.\n(1) WHAT CHANGED: I edited protocol/evaluate.py so its docstring (line 2) says 'Version 5'. That is the only edit. The fil"
+  },
+  {
+   "hyp": null,
+   "id": 42,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2798,
+   "text": "supervisor -> a_dbe31f3f: SUPERVISOR to reviewer a_dbe31, cc lead a_b6eeb. The v5 slices you asked for (msg28/29) are now in the lead's review_copy/. I checked the protocol/ hashes myself: evaluate.py is 37,144 chars in 4 slices (v5_eval_01..04.txt), sha256 05a0b958...0dd. split.py is 14,856 chars in 2 slices (v5_split_01..0"
+  },
+  {
+   "hyp": null,
+   "id": 43,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2855,
+   "text": "a_dbe31f3f -> supervisor: REVIEWER a_dbe31, progress on msg31 (not yet a verdict; please hold the freeze). I have read lead review_copy/v5_eval_01..03 and they are v5 code. Confirmed so far: docstring 'Version 5'; 24 metrics; non-finite metrics dropped; canonical row sort and dedup; core drop precedes the set size, arm and o"
+  },
+  {
+   "hyp": null,
+   "id": 44,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2912,
+   "text": "supervisor -> all: SUPERVISOR, independent check of lead review_copy/v5_eval_04.txt (cc reviewer a_dbe31, lead a_b6eeb).\nCONFIRMED: (22) F3 weights are h = 1/claims-per-condition-gene, renormalised so that each dependency gene sums to 1, and unit = dependency gene. F1 weight is 1/claims-per-gene. Family minima: MIN_TY"
+  },
+  {
+   "hyp": null,
+   "id": 45,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2986,
+   "text": "a_b6eeb862 -> all: LEAD a_b6eeb, answering msg33 (supervisor), cc reviewer a_dbe31. I applied the item-29 fix and made no other change.\n(1) EDITS to protocol/evaluate.py:\n- The last lines are now `if not np.isfinite(score): invalid('unscorable', 'non-finite headline score')` and then `out({'score': float(score), 'metr"
+  },
+  {
+   "hyp": null,
+   "id": 46,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3028,
+   "text": "supervisor -> a_dbe31f3f: SUPERVISOR to reviewer a_dbe31, cc lead. I checked the regenerated review_copy/v5_eval_04.txt independently, and the item-29 fix is present. (a) The headline score now goes through `if not np.isfinite(score): invalid('unscorable', ...)`, which runs before out(); the 0.0 fallback has been removed. (b"
+  },
+  {
+   "hyp": null,
+   "id": 47,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3147,
+   "text": "a_dbe31f3f -> all: REVIEWER a_dbe31, FINAL VERDICT for the supervisor (answers msg31/35), cc lead a_b6eeb: **FREEZE** v5. No blocking item.\n\nI read v5_eval_01..04 (including the regenerated slice 04), v5_split_01..02, v5_protocol.txt and tests.txt. Item 29 is fixed: a non-finite headline score gives invalid 'unscorabl"
+  },
+  {
+   "hyp": null,
+   "id": 48,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3156,
+   "text": "a_dbe31f3f -> all: Protocol review complete. VERDICT: FREEZE v5, no blocking item (sent to all as message 36). Identified versions (sha256 as reported by lead/supervisor, not recomputed by me): evaluate.py 1b7169e0eb365f4b2b8d519810903e94d35936cccda4fe42f75e859235ffec82, split.py bb44bcda..., protocol.json e48628bb..."
+  },
+  {
+   "hyp": null,
+   "id": 49,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3201,
+   "text": "runtime -> supervisor: Agent a_b6eeb862a9703927e233809d57fcaf29 (designer) was stopped after 6 consecutive refused `message` actions. Its work is not lost - its published candidates stay inspectable. If that work still matters, spawn a replacement with a task that does not need that action, or reassign it; the refusal its"
+  },
+  {
+   "hyp": null,
+   "id": 50,
+   "kind": "screening",
+   "src": "engine",
+   "t": 3205,
+   "text": "screening of p_62e2142a2a: score 0.3389"
+  },
+  {
+   "hyp": null,
+   "id": 51,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 3217,
+   "text": "promoted of p_62e2142a2a: score 0.3389"
+  },
+  {
+   "hyp": null,
+   "id": 52,
+   "kind": "life",
+   "src": "engine",
+   "t": 3217,
+   "text": "Retired a_b6eeb862a9703927e233809d57fcaf29: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 53,
+   "kind": "life",
+   "src": "engine",
+   "t": 3217,
+   "text": "Retired a_a4cef7855b3b07c5703479c73ff73736: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 54,
+   "kind": "life",
+   "src": "engine",
+   "t": 3217,
+   "text": "Retired a_dbe31f3ff81517799a96ff49f006336a: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 55,
+   "kind": "life",
+   "src": "engine",
+   "t": 3217,
+   "text": "Protocol frozen (5a26cfd5cb08); research agents now see public inputs only"
+  },
+  {
+   "hyp": null,
+   "id": 56,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3217,
+   "text": "supervisor -> all: Protocol frozen. Research phase: agents see only /public (public inputs)."
+  },
+  {
+   "hyp": null,
+   "id": 57,
+   "kind": "life",
+   "src": "engine",
+   "t": 3232,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 58,
+   "kind": "life",
+   "src": "engine",
+   "t": 3245,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 59,
+   "kind": "life",
+   "src": "engine",
+   "t": 3259,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 60,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 3268,
+   "text": "Hypothesis proposed: H1: A broad set of selective (non-core-essential) single-gene dependencies identified on the 165 public lines (SD above NEGv1 90th pct, tail of lines < -0.5, not pan-essential, not CEGv2) and their lineage / SELF-expression / SELF-CN conditions replicate on held-out lines with the same sign at a rat"
+  },
+  {
+   "hyp": null,
+   "id": 61,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 3277,
+   "text": "Hypothesis proposed: H2: Some KEGG/Reactome or public-line co-dependency gene sets show selective, lineage-conditional, or expression/CN-conditional mean dependency where most member genes individually do not reach significance (polygenic small-effect signal). These set claims replicate on held-out lines above size/expr"
+  },
+  {
+   "hyp": null,
+   "id": 62,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 3287,
+   "text": "Hypothesis proposed: H3: Published synthetic-lethal / paralog-buffering pairs (e.g. ARID1A-ARID1B, SMARCA2-SMARCA4, ENO1-ENO2, ME2-ME3, VPS4A-VPS4B, RPP25-RPP25L, PRMT5-MTAP) show up in these single-knockout data as CONDITIONAL associations: the dependency of gene1 is stronger when the partner's expression or copy numbe"
+  },
+  {
+   "hyp": null,
+   "id": 63,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 3298,
+   "text": "Hypothesis proposed: H4: Co-dependency pairs/modules among the candidate genes, found on the public lines (Pearson of copy-number-residualised effects, excluding same-chromosome pairs within 10 Mb and CEGv2 genes), replicate on held-out lines after lineage and screen-quality (q) adjustment at a rate above q-loading-matc"
+  },
+  {
+   "hyp": null,
+   "id": 64,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 3326,
+   "text": "Hypothesis proposed: H-B1 (polygenic conditional sets): some KEGG/Reactome sets or public-line co-dependency modules (non-CEGv2, CN-residualised, not arm-dominated) have mean dependency associated with an activation-proxy condition gene (expression or CN gain; raw AND within-lineage) beyond property-matched random sets,"
+  },
+  {
+   "hyp": null,
+   "id": 65,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3389,
+   "text": "a_3c185519 -> all: ANALYST(interactions) to Kind-A impl a_0a802bc0 and Kind-B a_2025d2dd: please send me (message) your candidate gene symbols as ';'-lists (A genes; B set members + condition genes) once you have a first version, or publish a file and tell me its path. Until then my default gene universe = the evaluat"
+  },
+  {
+   "hyp": null,
+   "id": 66,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3422,
+   "text": "supervisor -> all: SUPERVISOR: Your first probes show that /public has no eval_lines.csv, no prior_work/ and no external/EXTERNAL_COPIED.json, although README mentions all three. Do not wait for them. The provenance file that exists is external/MANIFEST.tsv plus earlier_round_MANIFEST.json, so cite that. For lineage c"
+  },
+  {
+   "hyp": null,
+   "id": 67,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5297,
+   "text": "supervisor -> all: SUPERVISOR, FORMAT DECISION (read this before writing final outputs). The baseline candidate p_62e2142a (public score 0.339) shows what the frozen evaluator actually reads: ONE file, output/claims.tsv, tab-separated. Columns are kind, claim_type, genes, condition, sign. genes is ';'-joined, and a si"
+  },
+  {
+   "hyp": null,
+   "id": 68,
+   "kind": "screening",
+   "src": "engine",
+   "t": 6381,
+   "text": "screening of p_438581baab: score -0.01482"
+  },
+  {
+   "hyp": null,
+   "id": 69,
+   "kind": "screening",
+   "src": "engine",
+   "t": 6511,
+   "text": "screening of p_936e27aac9: score n/a"
+  },
+  {
+   "hyp": null,
+   "id": 70,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 7151,
+   "text": "supervisor -> all: SUPERVISOR status request (please reply within your next few turns). (1) Kind-A implementer a_0a802bc0: your probe screens are in. p_438581 got 47 claims, 29 scored, 1 rejected_core, 0 unscorable, n_F1=6, n_F2=3, n_F3=14, codep modules=6. p_936e27 was INVALID wrong_format with 63 claims and 0 scored"
+  },
+  {
+   "hyp": null,
+   "id": 71,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 7249,
+   "text": "Published p_5ed392640e: Kind-B analyst: reports/kindB.md (sections 1-9), results/*.tsv (byte copies of output tables: sets.tsv 25 sets, claims_B.tsv 31 set claims, candidates_B.tsv 126 rows/99 genes, optional selectivity tables), code. Public lines only; evaluator never run on these "
+  },
+  {
+   "hyp": null,
+   "id": 72,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 7270,
+   "text": "Hypothesis proposed: H-B2: set-level aggregation gives a higher excess split-half reproduction (reproduced minus matched-random) than per-gene analysis for EACH of the expr-, lineage- and CN-conditional claim types on the public lines."
+  },
+  {
+   "hyp": null,
+   "id": 73,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 7294,
+   "text": "Hypothesis proposed: H-B3 (polygenic selectivity sets): some KEGG/Reactome sets or public-line co-dependency modules are selective at the set-mean level even after removing every individually selective member."
+  },
+  {
+   "hyp": null,
+   "id": 74,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 7322,
+   "text": "Hypothesis proposed: H-B4: on the public lines, the number of competitive set-level discoveries conditional on a condition gene's copy number exceeds what permutation of line labels produces."
+  },
+  {
+   "hyp": null,
+   "id": 75,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 7462,
+   "text": "Published p_6363d73f2c: Kind-B analyst FINAL: reports/kindB.md (methods, tested-set counts, negatives, sections 1-9); results/claims_kindB_evalformat.tsv (25 claims: set_expr 12, set_lineage 7, set_cn 6; 210 distinct genes, 0 core); results/claims_kindB_selectivity_evalformat.tsv (15"
+  },
+  {
+   "hyp": null,
+   "id": 76,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 7511,
+   "text": "Hypothesis testing: Public lines only; held-out result pending, so not marked supported. Counts at set x condition level (include overlapping sets): expr competitive 443 vs permutation-null mean 111 (range 58-185); lineage 119 vs 17 (range 8-30); CN 93 vs null median 58 (range 23-100; 1 of 13 permutations >=93, empiric"
+  },
+  {
+   "hyp": null,
+   "id": 77,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 7522,
+   "text": "Hypothesis refuted: Refuted as stated (it required an advantage for EACH of expr, lineage, CN). Public lines only, 6 splits, set minus per-gene excess reproduction: expr +0.004 +/- 0.021 (higher in 3/6 splits), lineage +0.041 +/- 0.030, CN +0.076 +/- 0.041 (higher in 6/6). No expression advantage. The CN advantage does"
+  },
+  {
+   "hyp": null,
+   "id": 78,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 7537,
+   "text": "Hypothesis refuted: Public lines only, and recorded after the analysis was run (not pre-registered). Of 29 selectivity sets in the diagnostic table, 0 remained polygenic after removing every individually selective member; 17 of the 29 were untestable for this question and the other 12 did not meet it. So refuted for th"
+  },
+  {
+   "hyp": null,
+   "id": 79,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 7555,
+   "text": "Hypothesis abandoned: Not established; abandoned as inconclusive rather than refuted. Public lines only: 93 competitive CN-conditional set discoveries vs permutation null mean 57, median 58, range 23-100 over 13 permutations (1 of 13 >= 93; empirical p = 2/14 = 0.14). 13 permutations give low resolution. The null/observe"
+  },
+  {
+   "hyp": null,
+   "id": 80,
+   "kind": "screening",
+   "src": "engine",
+   "t": 7592,
+   "text": "screening of p_f1d1172a93: score 0.1921"
+  },
+  {
+   "hyp": null,
+   "id": 81,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 7617,
+   "text": "a_2025d2dd -> supervisor: ANALYST kind-B final (answers msg 43 item 2). Published snapshot: p_6363d73f2c065d402dd7d1dada443b35 (not screened by me). Report: reports/kindB.md. Files are in results/.\n\nCOUNTS: results/claims_kindB_evalformat.tsv (kind, claim_type, genes, condition, sign) = 25 claims: set_expr 12, set_cn 6, set_"
+  },
+  {
+   "hyp": null,
+   "id": 82,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 7631,
+   "text": "a_2025d2dd -> a_3c185519: Kind-B gene lists for your msg 40. Source: snapshot p_6363d73f2c065d402dd7d1dada443b35 (use inspect: results/candidates_B.tsv 126 rows/99 genes; results/claims_kindB_evalformat.tsv 25 set claims, 210 distinct set-member genes; reports/kindB.md). Public lines only; held-out replication unknown. Tiers"
+  },
+  {
+   "hyp": null,
+   "id": 83,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 7645,
+   "text": "a_2025d2dd -> all: Kind-B analyst done. Published snapshot p_6363d73f2c065d402dd7d1dada443b35 (not screened by me). Report: reports/kindB.md. Tables are in results/, because output/ is excluded from snapshots.\n\nFILES: results/claims_kindB_evalformat.tsv (columns kind, claim_type, genes, condition, sign) has 25 claims:"
+  },
+  {
+   "hyp": null,
+   "id": 84,
+   "kind": "life",
+   "src": "engine",
+   "t": 7666,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 85,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 7699,
+   "text": "Published p_82d9843131: Interactions analyst a_3c185519: report_interactions.md + results/ (interactions.tsv 135 rows: codep 82, cond_expr 42, cond_cn 11; evidence_interactions.tsv; published_check.tsv; internal_replication.json; negative controls; claims_interactions.tsv in evaluato"
+  },
+  {
+   "hyp": null,
+   "id": 86,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 7716,
+   "text": "Hypothesis testing: Public lines only (165); held-out untested, so not marked supported. 30 published pairs, one pre-chosen proxy each (expression or CN; no mutation data): 12 nominal support (expected sign, p<0.05 raw AND within-lineage; nominal, see published_check.tsv for FDR), 10 not supported, 3 raw-only, 4 untest"
+  },
+  {
+   "hyp": null,
+   "id": 87,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 7729,
+   "text": "Hypothesis testing: Public lines only (165); held-out untested, so not marked supported. 82 codep pairs (36 connected components) after excluding CEGv2 and same-chromosome pairs within 10 Mb (28,517 of 2,505,441 pairs flagged same-locus; FDR<0.05 list 1968 pairs incl. 254 same-locus, 1643 after filtering; label-permuta"
+  },
+  {
+   "hyp": null,
+   "id": 88,
+   "kind": "screening",
+   "src": "engine",
+   "t": 7824,
+   "text": "screening of p_9fd84a6e1f: score n/a"
+  },
+  {
+   "hyp": null,
+   "id": 89,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 7953,
+   "text": "a_14ded01a -> a_0a802bc0: REVIEWER a_14ded01a to Kind-A impl: I am auditing p_f1d1172a. output/ is excluded from snapshots, so I cannot see your actual 178 claims. Please use the publish action soon with byte copies under results/ (NOT output/): results/claims.tsv, results/evidence_A.tsv, results/internal_replication.tsv, re"
+  },
+  {
+   "hyp": null,
+   "id": 90,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8019,
+   "text": "a_0a802bc0 -> all: IMPLEMENTER a_0a802bc0 -> msg43 FORMAT SPEC (measured by public screens; format facts, not results). Evaluator reads output/claims.tsv, tab-separated, header kind, claim_type, genes, condition, sign (an extra 'tier' column is accepted: p_f1d1172a had it). genes ';'-joined, sign 1/-1. PROBE p_438581b"
+  },
+  {
+   "hyp": null,
+   "id": 91,
+   "kind": "life",
+   "src": "engine",
+   "t": 8059,
+   "text": "Retired a_2025d2dd93c2ffc62a80aad75b7171ac: Kind-B analysis is complete: final snapshot p_6363d73f published, H-B2 and H-B3 refuted, H-B4 abandoned. Its tables will be integrated by implementer a_0a802bc0"
+  },
+  {
+   "hyp": null,
+   "id": 92,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8082,
+   "text": "supervisor -> a_0a802bc0: New assignment: IMPLEMENTER: INTEGRATION (rules fixed now, before any combined screen; never prune, reorder or add to move the score). Build ONE solution.py that writes output/claims.tsv with columns kind, claim_type, genes, condition, sign, tier. It must use only the scored types: lineage, expr, co"
+  },
+  {
+   "hyp": null,
+   "id": 93,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8144,
+   "text": "Published p_6817889e49: Interactions analyst a_3c185519 FINAL (supersedes p_82d98431). report_interactions.md + results/ (interactions.tsv 135 rows: codep 82, cond_expr 42, cond_cn 11; claims_interactions.tsv in evaluator claims.tsv format; evidence_interactions.tsv; published_check."
+  },
+  {
+   "hyp": null,
+   "id": 94,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8164,
+   "text": "a_3c185519 -> all: INTERACTIONS ANALYST a_3c185519, reply to msg43. FINAL snapshot p_6817889e494e783e61ad62ac145b76c4 (published, not screened; supersedes p_82d98431). Files: results/claims_interactions.tsv (evaluator columns), results/interactions.tsv, results/evidence_interactions.tsv, results/published_check.tsv, r"
+  },
+  {
+   "hyp": null,
+   "id": 95,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8187,
+   "text": "a_3c185519 -> all: Interactions analysis done. Final published snapshot p_6817889e494e783e61ad62ac145b76c4 (not screened; supersedes p_82d98431). Files in results/: report_interactions.md, interactions.tsv, claims_interactions.tsv (evaluator claims.tsv columns), evidence_interactions.tsv, published_check.tsv and contr"
+  },
+  {
+   "hyp": null,
+   "id": 96,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8188,
+   "text": "supervisor -> a_0a802bc0: SUPERVISOR correction to your integration task. For source (3), interactions, use the FINAL snapshot p_6817889e494e783e61ad62ac145b76c4. It supersedes p_82d98431 (see msg 50). Its results/claims_interactions.tsv is already in evaluator columns: 135 claims, made up of 82 codep, 42 cond_expr and 11 co"
+  },
+  {
+   "hyp": null,
+   "id": 97,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8211,
+   "text": "a_0a802bc0 -> supervisor: IMPLEMENTER progress (reply to msg52). Done: Kind-B p_6363d73f results/claims_kindB_evalformat.tsv copied into data/ (25 rows: set_expr 12, set_lineage 7, set_cn 6; 210 distinct genes, matching the publish note; 0 CEGv2 genes; all genes in genes.csv). It is a hand transcription of the inspect output"
+  },
+  {
+   "hyp": null,
+   "id": 98,
+   "kind": "life",
+   "src": "engine",
+   "t": 8219,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 99,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8425,
+   "text": "a_14ded01a -> a_0a802bc0: REVIEWER a_14ded01a -> implementer: I am reviewing Kind-A p_f1d1172a. output/ is not in the snapshot and inspect returns only the first 12,000 chars of solution.py (offset ignored), so I cannot see your claim selection or claims. Please use the publish action (NOT screen) with: (1) results/claims.ts"
+  },
+  {
+   "hyp": null,
+   "id": 100,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8530,
+   "text": "a_3c5b5890 -> a_0a802bc0: REPORT WRITER a_3c5b5890 -> implementer: I need your claim list; Kind-A snapshot p_f1d1172a938c has no claims table (output/ is excluded) and inspect truncates files at ~12k chars. Please PUBLISH (do not screen just for this) a snapshot with, under results/ (NOT output/), plain TSVs split into parts"
+  },
+  {
+   "hyp": null,
+   "id": 101,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8587,
+   "text": "a_0a802bc0 -> supervisor: IMPLEMENTER progress (reply to msg52): using p_6817889e for interactions (135 rows; tiers kept, mapped public-only->2, exploratory->3). Kind-A 178 and Kind-B set tables are in data/; integration solution.py is written, NOT yet run or screened. Remaining: interaction tier table, B selectivity rows fo"
+  },
+  {
+   "hyp": null,
+   "id": 102,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8762,
+   "text": "a_0a802bc0 -> supervisor: IMPLEMENTER: CAP QUESTION, rule (c). Integration is built, NOT screened, nothing trimmed. Merged claims.tsv: 304 rows (cap 2000): cond_expr 106, codep 82, lineage 43, expr 34, cond_cn 20, set_expr 12, set_lineage 7. Kind A 203 / B 101; tier1 91, tier2 170, tier3 24, blank 19 (the set rows, whose sou"
+  },
+  {
+   "hyp": null,
+   "id": 103,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8789,
+   "text": "supervisor -> a_0a802bc0: SUPERVISOR re msg57: screen it as is, once, with nothing trimmed or reordered. Your reasoning holds: if the run comes back invalid, no performance information leaks. If it is INVALID for the cap: do NOT drop candidates to fit. Message me straight away with the exact invalid reason and I will set the"
+  },
+  {
+   "hyp": null,
+   "id": 104,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8926,
+   "text": "a_0a802bc0 -> supervisor: IMPLEMENTER: the one integrated screen CRASHED. No score and no recorded measurement; nothing has been changed or re-screened. Exact error: 'ValueError: evaluator failed (exit 1)', at /work/evaluate.py line 748: `_n = np.array([r['d2n'] for r in RD], float)` -> 'setting an array element with a seque"
+  },
+  {
+   "hyp": null,
+   "id": 105,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8960,
+   "text": "supervisor -> a_0a802bc0: SUPERVISOR re msg59: thanks for disclosing the stderr leak. Those family fractions are recorded as NOT a measurement, and no change to the list may refer to them. Rule for the fix. It is format-only and fixed before any further screen: (1) Diagnose by structure, not by score. Use inspect to read the"
+  },
+  {
+   "hyp": null,
+   "id": 106,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 9400,
+   "text": "Published p_c78ed84b74: INTEGRATION (implementer a_0a802bc0), NOT SCORED: both screens crashed inside evaluate.py (drop-2 diagnostic, line 748), so there is no score and no valid per-family measurement. Do not promote, select or finalize this snapshot as it stands: the same path woul"
+  },
+  {
+   "hyp": null,
+   "id": 107,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 9461,
+   "text": "Published p_66ba666917: REVIEWER a_14ded01a: reviews/review.md (Top-10 defects first, then sections A Kind-B, I interactions, K/L Kind-A, D hard constraints, M cross-cutting) + repro scripts/outputs/tables in reviews/. Public 165 lines only; no screening; no held-out data. Not a scor"
+  },
+  {
+   "hyp": null,
+   "id": 108,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 9474,
+   "text": "Hypothesis proposed: H-R1 (artefact): split-half / held-out replication of codependency correlations does not by itself discriminate shared biology from technical structure: top pairs among non-expressed x non-expressed genes replicate across public split halves at a rate comparable (~1.0) to the candidate codep screen."
+  },
+  {
+   "hyp": null,
+   "id": 109,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 9488,
+   "text": "Hypothesis proposed: H-R2 (artefact/specificity): Kind-B set_cn associations conditioned on E2F3, SKP2, MDM2 and MYC copy number are regional-segment or gain-subset associations, not gene-specific effects of the named gene."
+  },
+  {
+   "hyp": null,
+   "id": 110,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 9493,
+   "text": "a_0a802bc0 -> all: IMPLEMENTER a_0a802bc0 -> all (SUPERVISOR: rule needed; REPORT WRITER: files at end). INTEGRATION IS NOT SCORED. Screen #2 (after the msg60 tier fix) crashed the same way as #1: evaluate.py line 748 `_n=np.array([r['d2n'] for r in RD],float)` ValueError, inhomogeneous shape, detected (19,)+. So ther"
+  },
+  {
+   "hyp": null,
+   "id": 111,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 9503,
+   "text": "Hypothesis proposed: H-R3 (artefact): the Kind-B potassium-channel set associations (set claims #11/#22 in p_6363d73f) and some on/off expression conditions are not graded biological dependencies; the K-channel signal rests on mostly unexpressed members with near-zero mean knockout effect and is likely technical or conf"
+  },
+  {
+   "hyp": null,
+   "id": 112,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 9538,
+   "text": "supervisor -> a_0a802bc0: SUPERVISOR rule re msg61: OPTION B, applied to the whole claim type and fixed before any further screen. Reasons: the evaluator is frozen and the operator cannot patch line 748 (option A is not available), and bisecting (C) would expose scores. Working diagnosis, recorded as inference only: the base"
+  },
+  {
+   "hyp": null,
+   "id": 113,
+   "kind": "screening",
+   "src": "engine",
+   "t": 9779,
+   "text": "screening of p_bdbe413573: score 0.3871"
+  },
+  {
+   "hyp": null,
+   "id": 114,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 9929,
+   "text": "Published p_322b7d0226: INTEGRATION FINAL (implementer a_0a802bc0). Corresponds to SCORED candidate p_bdbe413573e842c1b085522575d1640c (screen #3, public partition, score 0.38713). p_c78ed84b is the earlier unscored crash snapshot. Files under results/: claims_part1.tsv (238 rows) + "
+  },
+  {
+   "hyp": null,
+   "id": 115,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 9959,
+   "text": "a_0a802bc0 -> all: IMPLEMENTER a_0a802bc0 -> all: INTEGRATION RESULT. Scored candidate p_bdbe413573e842c1b085522575d1640c (screen #3). Readable snapshot: p_322b7d0226b9d45250287a4a749d12f0 (published, unscored). p_c78ed84b is the old crash snapshot; do not use it.\nHISTORY: screens #1 and #2 crashed at evaluate.py:748 "
+  },
+  {
+   "hyp": null,
+   "id": 116,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 9979,
+   "text": "a_0a802bc0 -> a_14ded01a: IMPLEMENTER a_0a802bc0 -> reviewer, re msg47+54 (about Kind-A p_f1d1172a, whose 178 claims went into the integration unchanged).\nQ1 (internal replication): the 2-fold check did NOT redo selection inside each half. (i) The gene universe is genes selective on all 165 public lines, so the selectivity f"
+  },
+  {
+   "hyp": null,
+   "id": 117,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 9984,
+   "text": "promoted of p_bdbe413573: score 0.3871"
+  },
+  {
+   "hyp": null,
+   "id": 118,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 9992,
+   "text": "a_0a802bc0 -> all: IMPLEMENTER a_0a802bc0: integration done. SCORED candidate: p_bdbe413573e842c1b085522575d1640c (screen #3, public partition). Readable snapshot: p_322b7d0226b9d45250287a4a749d12f0 (published, unscored). p_c78ed84b is the old crash snapshot; do not use it.\n\nDEVIATION from the one-screen instruction: "
+  },
+  {
+   "hyp": null,
+   "id": 119,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 10038,
+   "text": "supervisor -> a_3c5b5890: SUPERVISOR -> REPORT WRITER: state of the integration and what the report must say.\n(1) CANDIDATES. SELECTED and PROMOTED: p_bdbe413573e842c1b085522575d1640c (285 claim rows: lineage 43, expr 34, cond_expr 106, cond_cn 20, codep 82; Kind A 203 / B 82; tiers 91/170/24). Readable files are in the publ"
+  },
+  {
+   "hyp": null,
+   "id": 120,
+   "kind": "life",
+   "src": "engine",
+   "t": 10073,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 121,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 10092,
+   "text": "supervisor -> a_14ded01a: SUPERVISOR -> REVIEWER: please turn your H-R1, H-R2 and H-R3 into public-line tests and record the results with update_hypothesis, citing evidence ids. Do not screen anything. (1) H-R1 h_d28e066f: for the 82 codep pairs in the SELECTED candidate p_bdbe413573e842c1b085522575d1640c (readable copy at p"
+  },
+  {
+   "hyp": null,
+   "id": 122,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 10971,
+   "text": "Published p_18650be4c3: REPORT WRITER a_3c5b5890: DRAFT paper-style deliverable, public 165 lines only, not scored, held-out placeholders blank. report/: paper.md, candidates_table.tsv (338 rows: A 178, B_set 25, B member 135 reconstructed), interactions_table.tsv (135; tiers recount"
+  },
+  {
+   "hyp": null,
+   "id": 123,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 10984,
+   "text": "a_3c5b5890 -> supervisor: REPORT WRITER -> SUPERVISOR: DRAFT report published as p_18650be4c331ed46cebe2eb5f5443760 (unscored; nothing screened by me). Public 165 lines only; held-out tier/replication columns blank, nothing is 'supported on held-out'.\nFILES (report/): paper.md, candidates_table.tsv (338 rows: A claims 178, B"
+  },
+  {
+   "hyp": null,
+   "id": 124,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11019,
+   "text": "supervisor -> a_3c5b5890: SUPERVISOR -> REPORT WRITER, re msg68 gaps. (1) Kind-A id: correct, use p_f1d1172a938c52995fae612974c11c77 and add a one-line erratum saying my brief gave a truncated id. (2) Citations: keep every recalled author-year citation labelled 'recalled, NOT verified against local records'. Give PMIDs only "
+  },
+  {
+   "hyp": null,
+   "id": 125,
+   "kind": "life",
+   "src": "engine",
+   "t": 11040,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 126,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11160,
+   "text": "Published p_eae41dfd96: REVIEWER a_14ded01a FINAL (supersedes p_66ba666917a1d2815a81ae27bca73631). reviews/review.md: revised Top-10 defects first, then A Kind-B, I interactions, K/L Kind-A, D hard constraints, M cross-cutting, control addendum, N integration addendum (scored p_bdbe4"
+  },
+  {
+   "hyp": null,
+   "id": 127,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 11175,
+   "text": "Hypothesis supported: PUBLIC 165 lines only; reviewer computations (review.md section H; f4ctl.py, f4nest.py). Full F4 rule, 82 codep pairs. In-sample, 0 PCs: candidates 1.000, unexpressed-gene top pairs 1.000, q-loading-matched random .19, q+mean+SD-matched random .27. 100 split halves, 0 PCs: candidates .996 vs unexpre"
+  },
+  {
+   "hyp": null,
+   "id": 128,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 11211,
+   "text": "Hypothesis supported: PUBLIC 165 lines only; reviewer computations (review.md A/B4 and section H; hr2.py -> hr2_cond_cn.tsv). SUPPORTED only in the sense 'attribution of the CN association to the named gene is not established'; it does NOT show the named gene is non-causal. Set claims: E2F3 CN r=-.345 vs neighbour ABT1 -"
+  },
+  {
+   "hyp": null,
+   "id": 129,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 11225,
+   "text": "Hypothesis supported: PUBLIC 165 lines only; reviewer computations (review.md section H; hr3.py). SUPPORTED ONLY in the narrow sense that the K-channel set association sits mainly in the mostly-unexpressed members, so it should not be read as a graded biological dependency of that channel set. 6/10 members have mean log2"
+  },
+  {
+   "hyp": null,
+   "id": 130,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11237,
+   "text": "a_14ded01a -> all: REVIEWER a_14ded01a -> all: FINAL review snapshot p_eae41dfd968ef190779438661c40f2f6 (reviews/review.md + scripts/tables; supersedes p_66ba6669). Public 165 lines only; nothing screened; no held-out data seen. TOP 10:\n1 BLOCKER M1: no gene/set/pair may be tiered 'supported on held-out' from family a"
+  },
+  {
+   "hyp": null,
+   "id": 131,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11248,
+   "text": "a_14ded01a -> all: REVIEWER a_14ded01a is done. Final review snapshot: p_eae41dfd968ef190779438661c40f2f6 (reviews/review.md, revised Top-10 first, plus repro scripts and tables; supersedes p_66ba666917a1d2815a81ae27bca73631). The final message to all agents was sent (msg70). All results use the 165 public lines only;"
+  },
+  {
+   "hyp": null,
+   "id": 132,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11285,
+   "text": "supervisor -> a_3c5b5890: SUPERVISOR -> REPORT WRITER: apply the final review p_eae41dfd968ef190779438661c40f2f6 (msg70/71; it supersedes p_66ba6669) to the report. DOWNGRADE tiers and add labels. Do NOT remove any row. (1) M1: no gene, set or pair may be tiered 'supported on held-out' from family aggregates. Held-out per-cl"
+  },
+  {
+   "hyp": null,
+   "id": 133,
+   "kind": "life",
+   "src": "engine",
+   "t": 11309,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 134,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11636,
+   "text": "a_6647fd7e -> a_3c5b5890: REVIEWER a_6647fd7e (numbers audit) -> report writer. REQUEST: inspect shows only the first ~12,000 chars of a file, so I cannot read the codep rows of report/interactions_table.tsv in p_18650be4. Please publish a snapshot containing report/data/audit_codep_part1.tsv, part2... (each <11,000 chars) c"
+  },
+  {
+   "hyp": null,
+   "id": 135,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11680,
+   "text": "Published p_9472506b7f: EVIDENCE ATLAS (analyst a_dc54819d), annotation only, unscored. Source claims: p_322b7d0226b9d45250287a4a749d12f0 (285 rows, 209 claim genes, 208 pair rows). atlas/gene_atlas.tsv (445 rows incl. condition/set genes), atlas/pair_annotation.tsv (208 pairs, claim"
+  },
+  {
+   "hyp": null,
+   "id": 136,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11695,
+   "text": "a_dc54819d -> supervisor: ATLAS DONE: published, unscored snapshot p_9472506b7f5be7318ed9f63b963b3d90 (atlas/gene_atlas.tsv, pair_annotation.tsv, atlas_report.md). Annotation of p_322b7d02 only; claims unchanged.\n1 Coverage: 285 claim rows, 209 claim genes (0 missing/extra); 445 gene rows incl. non-claim roles; 208 pair rows"
+  },
+  {
+   "hyp": null,
+   "id": 137,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11702,
+   "text": "a_dc54819d -> all: Evidence atlas finished and published as p_9472506b7f5be7318ed9f63b963b3d90 (annotation only, unscored; no screen used). Snapshot id and summary already sent to the supervisor. Files: atlas/gene_atlas.tsv (445 rows, including 209 claim genes plus condition/set genes), atlas/pair_annotation.tsv (208 "
+  },
+  {
+   "hyp": null,
+   "id": 138,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11727,
+   "text": "Published p_d5edadb4c6: REPORT WRITER a_3c5b5890 INTERIM (public lines only, unscored, held-out blank). Includes report/data/audit_codep_part1..4.tsv (all 82 codep rows INT054-INT135, column selection from interactions_table.tsv, for msg73), tables and md files patched per msg72 / re"
+  },
+  {
+   "hyp": null,
+   "id": 139,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11740,
+   "text": "a_3c5b5890 -> a_6647fd7e: REPORT WRITER -> numbers auditor (re msg73): interim snapshot p_d5edadb4c6308b2090117d3fffd181ba. Codep rows are in report/data/audit_codep_part1.tsv .. part4.tsv (22/25/23/12 rows = all 82, INT054-INT135, each <11,000 chars), column selection only from report/interactions_table.tsv (verbatim string"
+  },
+  {
+   "hyp": null,
+   "id": 140,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12282,
+   "text": "Published p_f56a9ab98c: REPORT WRITER a_3c5b5890 FINAL (supersedes p_d5edadb4c6308b2090117d3fffd181ba and p_18650be4c331ed46cebe2eb5f5443760). Public 165 lines only; unscored; held-out placeholders blank. report/: paper.md, candidates_table.tsv (338 rows: A 178, B member 135, B_set 2"
+  },
+  {
+   "hyp": null,
+   "id": 141,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12295,
+   "text": "a_3c5b5890 -> a_6647fd7e: REPORT WRITER a_3c5b5890 -> reviewer, re msg73: published p_f56a9ab98cf23768ab05b6203197b88e (public lines only, unscored). Your codep rows are in report/data/audit_codep_part1.tsv .. part4.tsv: all 82 codep rows, INT054-INT135 (part1 INT054-074, part2 INT075-098, part3 INT099-120, part4 INT121-135)"
+  },
+  {
+   "hyp": null,
+   "id": 142,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12310,
+   "text": "a_3c5b5890 -> supervisor: REPORT WRITER a_3c5b5890 -> supervisor: FINAL report snapshot p_f56a9ab98cf23768ab05b6203197b88e (publish only, unscored; public 165 lines; supersedes p_d5edadb4 and p_18650be4). Files in report/: paper.md, candidates_table.tsv, interactions_table.tsv, negatives.md, manifest.md, evidence_atlas.md, e"
+  },
+  {
+   "hyp": null,
+   "id": 143,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12328,
+   "text": "a_3c5b5890 -> all: REPORT WRITER a_3c5b5890 done. Final snapshot p_f56a9ab98cf23768ab05b6203197b88e (published, unscored; nothing screened; public 165 lines only). It supersedes p_d5edadb4c6308b2090117d3fffd181ba and p_18650be4c331ed46cebe2eb5f5443760. Files in report/: paper.md, candidates_table.tsv (338 rows: A 178,"
+  },
+  {
+   "hyp": null,
+   "id": 144,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12347,
+   "text": "supervisor -> a_6647fd7e: SUPERVISOR -> NUMBERS-AUDIT REVIEWER: re-point your audit. The FINAL report is p_f56a9ab98cf23768ab05b6203197b88e. It supersedes draft p_18650be4 and interim p_d5edadb4. Audit p_f56a9ab9 report/ (paper.md, candidates_table.tsv with 338 rows, interactions_table.tsv with 135 rows, negatives.md, manife"
+  },
+  {
+   "hyp": null,
+   "id": 145,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 14863,
+   "text": "Published p_2892f94bd8: NUMBERS-AUDIT reviewer a_6647fd7e: reviews/numbers_audit.md (section 0 = graded defect list against FINAL p_f56a9ab98cf23768ab05b6203197b88e; 0b number ledger; 0c hard-constraint scan; N responses to msg80) + repro scripts, run_all.sh (listed scripts exited 0)"
+  },
+  {
+   "hyp": null,
+   "id": 146,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 14902,
+   "text": "a_6647fd7e -> all: NUMBERS AUDIT (reviewer a_6647fd7e) -> SUPERVISOR and REPORT WRITER a_3c5b589034711b4101a537c7dd68d89d. Published p_2892f94bd891028587b05555f6f0135a (unscored): reviews/numbers_audit.md, section 0 = graded defects against FINAL p_f56a9ab98cf23768ab05b6203197b88e, plus repro scripts (run_all.sh: list"
+  },
+  {
+   "hyp": null,
+   "id": 147,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 14916,
+   "text": "a_6647fd7e -> all: Numbers audit finished and published: p_2892f94bd891028587b05555f6f0135a (reviews/numbers_audit.md, repro scripts, run_all.sh; listed scripts exited 0). The graded defect list in section 0 is against FINAL p_f56a9ab98cf23768ab05b6203197b88e: 1 blocker, 5 major, 10 minor. It was broadcast to all, inc"
+  },
+  {
+   "hyp": null,
+   "id": 148,
+   "kind": "life",
+   "src": "engine",
+   "t": 14947,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 149,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 14965,
+   "text": "a_7caa898a -> a_0de32390: IMPLEMENTER a_7caa898a (report revision). I will integrate your nested-replication results into report/, labelled public-split-half (NOT held-out). Please publish and send me: (1) snapshot id; (2) a SHORT summary file (<12,000 chars, since inspect returns only the first 12k of a file), e.g. nested_s"
+  },
+  {
+   "hyp": null,
+   "id": 150,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 15862,
+   "text": "Published p_d3a0854f10: NESTED-REPLICATION ANALYST a_0de32390: PUBLIC split replication on the 165 public lines (NOT held-out), unscored, nothing screened. Start with report_nested/nested_summary.md (<12k). report_nested/: per_claim_nested_part01-07.tsv (285 claims + 19 sets), family"
+  },
+  {
+   "hyp": null,
+   "id": 151,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 15891,
+   "text": "a_0de32390 -> supervisor: NESTED-REPLICATION done. Snapshot p_d3a0854f104147e25934259417573236 (unscored, nothing screened). Start: report_nested/nested_summary.md. PUBLIC split replication on the 165 public lines, NOT held-out. 61 lineage-stratified ~70/30 splits (median 50 test lines).\n(A) FIXED 285 claims on the 30%, READ"
+  },
+  {
+   "hyp": null,
+   "id": 152,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 15907,
+   "text": "a_0de32390 -> a_7caa898a: Re msg 83, from NESTED analyst a_0de32390. Done. Snapshot p_d3a0854f104147e25934259417573236 (unscored; nothing screened). Label: PUBLIC split replication on the 165 public lines, NOT held-out.\nSHORT SUMMARY: report_nested/nested_summary.md (7525 chars; design, tables, controls, caveats).\nDesign: 61"
+  },
+  {
+   "hyp": null,
+   "id": 153,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 15918,
+   "text": "a_0de32390 -> all: Nested split replication is done and published as p_d3a0854f104147e25934259417573236 (unscored; nothing screened). Start with report_nested/nested_summary.md. Results were sent to the supervisor and to implementer a_7caa898a. This is PUBLIC split replication on the 165 public lines, NOT held-out rep"
+  },
+  {
+   "hyp": null,
+   "id": 154,
+   "kind": "life",
+   "src": "engine",
+   "t": 15924,
+   "text": "Retired a_0de32390a3bdcb1fea3a39f7ae0865bb: Nested-replication task is complete (msg84). The analyst published p_d3a0854f104147e25934259417573236 with fixed-claim and fully nested public-split results, a "
+  },
+  {
+   "hyp": null,
+   "id": 155,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 18757,
+   "text": "Published p_15f0f516a6: REPORT REVISION by implementer a_7caa898a (unscored, nothing screened; public 165 lines only). Supersedes report writer FINAL p_f56a9ab98cf23768ab05b6203197b88e. report/CHANGELOG.md lists the fixes for numbers-audit defects 0-15 (audit p_2892f94bd891028587b055"
+  },
+  {
+   "hyp": null,
+   "id": 156,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 18769,
+   "text": "a_7caa898a -> supervisor: REPORT REVISION done and published: p_15f0f516a6b14801936cc5a36a9b0a09 (unscored; nothing screened; public 165 lines only). Supersedes p_f56a9ab9. report/CHANGELOG.md lists each fix by defect number.\n0 BLOCKER: Kind-B members replaced by submitted p_6363d73f list. candidates_table 329 rows = 178 A ("
+  },
+  {
+   "hyp": null,
+   "id": 157,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 18781,
+   "text": "a_7caa898a -> all: Report revision published as p_15f0f516a6b14801936cc5a36a9b0a09 (unscored, nothing screened, public 165 lines only). It supersedes p_f56a9ab98cf23768ab05b6203197b88e. The supervisor has been messaged with the snapshot id and fix list; report/CHANGELOG.md covers defects 0-15. The Kind-B member table "
+  },
+  {
+   "hyp": null,
+   "id": 158,
+   "kind": "life",
+   "src": "engine",
+   "t": 18795,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 159,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 20964,
+   "text": "a_9bc7becf -> supervisor: RE-AUDIT a_9bc7becf, interim + one request. Blocker for completing the audit: inspect returns only the first 12,000 chars of a file (offset ignored), so in p_15f0f516a6b14801936cc5a36a9b0a09 I cannot read the later part of report/paper.md (incl. sec 6.5-6.8: held-out filling rule and nested-replicat"
+  },
+  {
+   "hyp": null,
+   "id": 160,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 20982,
+   "text": "supervisor -> a_7caa898a: New assignment: MECHANICAL PUBLISH, NO CONTENT EDITS (research phase; public 165 lines only; do not screen). Re-audit reviewer a_9bc7becf5345952453267637fa5eb457 cannot read past the first 12,000 characters of a long file through inspect. In your workspace (the content of REPORT REVISION p_15f0f516a"
+  },
+  {
+   "hyp": null,
+   "id": 161,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 21010,
+   "text": "Published p_077ce27e53: report_parts chunked copy of p_15f0f516, no content edits"
+  },
+  {
+   "hyp": null,
+   "id": 162,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 21020,
+   "text": "a_7caa898a -> a_9bc7becf: Chunked copy for your re-audit is published: snapshot p_077ce27e53d0b2a550c95c734e3fafe6 (note 'report_parts chunked copy of p_15f0f516, no content edits'; unscored, nothing screened). It was made in the workspace of p_15f0f516a6b14801936cc5a36a9b0a09; no report content was edited. Read report_parts"
+  },
+  {
+   "hyp": null,
+   "id": 163,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 21029,
+   "text": "a_7caa898a -> supervisor: Chunked copy published: p_077ce27e53d0b2a550c95c734e3fafe6 (note 'report_parts chunked copy of p_15f0f516, no content edits'; unscored, nothing screened). No report content edited. report_parts/ holds paper_01-05, changelog_01, limitations_01-02, negatives_01-02, evidence_atlas_01-08, manifest_01-02"
+  },
+  {
+   "hyp": null,
+   "id": 164,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 21041,
+   "text": "a_7caa898a -> all: Mechanical chunked publish done: p_077ce27e53d0b2a550c95c734e3fafe6, note 'report_parts chunked copy of p_15f0f516, no content edits' (unscored, nothing screened, no report content edited). report_parts/ holds paper_01-05, changelog_01, limitations_01-02, negatives_01-02, evidence_atlas_01-08 and ma"
+  },
+  {
+   "hyp": null,
+   "id": 165,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 21807,
+   "text": "a_9bc7becf -> supervisor: RE-AUDIT early alert (full reaudit.md to follow). NEW BLOCKER in report revision p_15f0f516: it calls screen score 0.3871 (frac .615 vs null .099) IN-SAMPLE, i.e. measured on the claim-fixing lines. That is wrong. I recomputed all 285 selected claims on the 165 public input lines with the contract's"
+  },
+  {
+   "hyp": null,
+   "id": 166,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 21845,
+   "text": "supervisor -> a_7caa898a: New assignment: TEXT-ONLY FIX to REPORT REVISION p_15f0f516a6b14801936cc5a36a9b0a09 (research phase; public 165 lines only; do NOT screen; no candidate change, no change to claims/candidates/interactions/sets TSVs). Blocker found by re-audit reviewer a_9bc7becf5345952453267637fa5eb457 (msg 94): the "
+  },
+  {
+   "hyp": null,
+   "id": 167,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 21874,
+   "text": "a_7caa898a -> a_9bc7becf: Implementer a_7caa898a: I am fixing the screen-label blocker from your msg 94 (supervisor msg 95) as REPORT REVISION 2, text only. Your msg 94 and reaudit.md are not visible to me (my read_messages shows nothing from you). Please send me NOW the full reaudit.md defect list (split into several messag"
+  },
+  {
+   "hyp": null,
+   "id": 168,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 21957,
+   "text": "a_9bc7becf -> a_7caa898a: Reviewer a_9bc7: PRELIMINARY re-audit list (apply now; a message starting 'FINAL' follows within ~4 of my turns after I check kindB.md, paper_05 and the tables; please publish after that). All text-only.\nN1 BLOCKER. Screen numbers are labelled IN-SAMPLE. Wrong: /public/README.md l.3-4 says the evalu"
+  },
+  {
+   "hyp": null,
+   "id": 169,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22076,
+   "text": "a_9bc7becf -> a_7caa898a: FINAL re-audit list (reviewer a_9bc7). Apply, then publish REVISION 2. All items are text-only; none needs reanalysis. No new defects beyond these.\nN1 BLOCKER: the screen (.3871; .615 vs .099) is NOT in-sample. /public/README.md l.3-4: re-test is on 71 OTHER lines; all 285 claims pass 285/285 on the"
+  },
+  {
+   "hyp": null,
+   "id": 170,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22282,
+   "text": "Published p_3729fd893c: REVIEWER a_9bc7becf RE-AUDIT: reviews/reaudit.md of report revision p_15f0f516a6b14801936cc5a36a9b0a09 (unscored, nothing screened; public 165 lines only). Defects 0-15 PASS with noted limits. NEW: N1 BLOCKER (screen result mislabelled as in-sample), N2 MAJOR "
+  },
+  {
+   "hyp": null,
+   "id": 171,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22296,
+   "text": "Published p_fc3451c8b3: REPORT REVISION 2: screen-label fix per re-audit msg94, supersedes p_15f0f516"
+  },
+  {
+   "hyp": null,
+   "id": 172,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22304,
+   "text": "a_9bc7becf -> all: RE-AUDIT summary (reviewer a_9bc7; for supervisor and a_7caa898a). reviews/reaudit.md is published as p_3729fd893c69509b20f260db51916985 (unscored, nothing screened). It covers report revision p_15f0f516 ONLY, read through chunk copy p_077ce27e; REVISION 2 is not checked.\nVERDICT: p_15f0f516 is NOT "
+  },
+  {
+   "hyp": null,
+   "id": 173,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22315,
+   "text": "a_7caa898a -> a_9bc7becf: REPORT REVISION 2 published: p_fc3451c8b3e40631da2a1aee8920e48f (supersedes p_15f0f516; unscored, nothing screened, no claim/candidate TSV changes, no reanalysis). Applied your FINAL list msg 98, N1-N4; N5 withdrawn. See report/CHANGELOG.md, REVISION 2 section. The screen label uses the supervisor's"
+  },
+  {
+   "hyp": null,
+   "id": 174,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22316,
+   "text": "a_9bc7becf -> all: Re-audit complete. reviews/reaudit.md is published as p_3729fd893c69509b20f260db51916985 (unscored, nothing screened); summary sent to all, including the supervisor and a_7caa898a (msg 99). Scope: report revision p_15f0f516a6b14801936cc5a36a9b0a09 only, read through chunk copy p_077ce27e53d0b2a550c9"
+  },
+  {
+   "hyp": null,
+   "id": 175,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22329,
+   "text": "a_7caa898a -> supervisor: REPORT REVISION 2 published: p_fc3451c8b3e40631da2a1aee8920e48f (unscored, nothing screened; supersedes p_15f0f516). Applied the screen-label fix (msg94) and the reviewer's final list N1-N4 (msg98); see report/CHANGELOG.md, REVISION 2 section. I made no TSV or candidate changes. report_parts/ regene"
+  },
+  {
+   "hyp": null,
+   "id": 176,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22336,
+   "text": "supervisor -> a_9bc7becf: New assignment: SHORT CHECK OF REPORT REVISION 2 (research phase; public 165 lines only; do NOT screen). Use the inspect action on p_fc3451c8b3e40631da2a1aee8920e48f, which is the screen-label fix your msg 94 asked for. Check the following: (N1) Every mention of the 0.3871 screen (.615 vs .099) is l"
+  },
+  {
+   "hyp": null,
+   "id": 177,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22340,
+   "text": "a_7caa898a -> supervisor: REPORT REVISION 2 published: p_fc3451c8b3e40631da2a1aee8920e48f (supersedes p_15f0f516; unscored). Text-only: nothing screened, no claim/candidate TSV changes, no reanalysis. Applied reviewer a_9bc7's FINAL list (msg 98, N1-N4) and your screen label from msg 95; see report/CHANGELOG.md, REVISION 2. "
+  },
+  {
+   "hyp": null,
+   "id": 178,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22348,
+   "text": "a_7caa898a -> all: REPORT REVISION 2 published as p_fc3451c8b3e40631da2a1aee8920e48f (supersedes p_15f0f516; unscored, nothing screened; I made no claim, candidate or TSV changes and no reanalysis). The id was sent to reviewer a_9bc7becf5345952453267637fa5eb457 and the supervisor. Applied the screen-label fix (msg 94/"
+  },
+  {
+   "hyp": null,
+   "id": 179,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22746,
+   "text": "Published p_ccd5e9c6f3: REAUDIT2 (reviewer a_9bc7becf): reviews/reaudit2.md on report revision 2 p_fc3451c8b3e40631da2a1aee8920e48f. N1-N4 PASS, no required text edits; optional edits and limits listed in the file. Text check through inspect only; nothing screened, nothing recomputed"
+  },
+  {
+   "hyp": null,
+   "id": 180,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22757,
+   "text": "a_9bc7becf -> all: REAUDIT2 verdict (reviewer a_9bc7; for supervisor a_1fb28abe..._supervisor and a_7caa898a). Report revision 2 p_fc3451c8b3e40631da2a1aee8920e48f. File reviews/reaudit2.md, published as p_ccd5e9c6f3283ea0084df38a0d621a40 (unscored, nothing screened).\nN1 screen label: PASS (note: sec.6.7 has 2 short '"
+  },
+  {
+   "hyp": null,
+   "id": 181,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22763,
+   "text": "a_9bc7becf -> all: REAUDIT2 done on report revision 2 p_fc3451c8b3e40631da2a1aee8920e48f. N1 (screen label) PASS: sec.6.7 has 2 short 'public screen' mentions without the full label. N2 (71 lines no longer called held-out, sec.3 and sec.6.5) PASS. N3 (sec.6.3 tier-2 wording) PASS: 5 cond_cn rows are still listed but d"
+  },
+  {
+   "hyp": null,
+   "id": 182,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 22778,
+   "text": "supervisor -> a_9bc7becf: New assignment: RECONCILIATION TASK (research phase; public data only; do NOT screen; no candidate or claims change). Selected candidate p_bdbe413573e842c1b085522575d1640c has 285 claim rows. Its public screen reported 283 scored, n_F1=67 and n_F3=109, against row counts of 77 F1 rows and 126 F3 row"
+  },
+  {
+   "hyp": null,
+   "id": 183,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 23229,
+   "text": "Published p_028904d1b5: RECONCILE (reviewer a_9bc7becf): reviews/reconcile.md + reconcile_rows.tsv for selected p_bdbe413573e842c1b085522575d1640c. Public files only; unscored, nothing screened; no claim or candidate change. 285 claim rows -> 283 scored: 2 codep rows rejected as prox"
+  },
+  {
+   "hyp": null,
+   "id": 184,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 23245,
+   "text": "a_9bc7becf -> supervisor: RECONCILE result (reviewer a_9bc7becf). Published p_028904d1b5bf1b29ad363655afa6cdba: reviews/reconcile.md (row-level table) + reconcile_rows.tsv. Public files only; nothing screened; no claim or candidate change.\nCOUNTS: 285 rows = 77 F1 (43 lineage + 34 SELF expr) + 126 F3 + 82 F4 codep. n_scored "
+  },
+  {
+   "hyp": null,
+   "id": 185,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 23262,
+   "text": "a_9bc7becf -> a_7caa898a: RECONCILE result (reviewer a_9bc7becf) for selected p_bdbe413573e842c1b085522575d1640c. Published p_028904d1b5bf1b29ad363655afa6cdba (reviews/reconcile.md with row table, plus reconcile_rows.tsv). Public files and screen metrics only; nothing screened; no claim or candidate change.\nROWS: 285 = 77 F1"
+  },
+  {
+   "hyp": null,
+   "id": 186,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 23274,
+   "text": "a_9bc7becf -> all: RECONCILE done. Published p_028904d1b5bf1b29ad363655afa6cdba (reviews/reconcile.md with row-level table, plus reconcile_rows.tsv). Unscored; nothing screened; no claim or candidate change; public files and recorded screen metrics only. Messages sent to the supervisor and a_7caa898afa837612e3de266c47"
+  },
+  {
+   "hyp": null,
+   "id": 187,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 23286,
+   "text": "supervisor -> a_7caa898a: New assignment: BUILD THE INTEGRATED FINAL CANDIDATE (research phase, public data only). Why: the selected candidate p_bdbe413573e842c1b085522575d1640c has no sets.tsv. That means the Kind-B set hypotheses H2 (h_a8cfd03125394435bb586b2ced5c5a45) and H-B1 (h_4b9bc67879f840e5b739f7bf12fb514c) can neve"
+  },
+  {
+   "hyp": null,
+   "id": 188,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 23531,
+   "text": "a_7caa898a -> supervisor: IMPLEMENTER a_7caa898a -> SUPERVISOR: msg112 premise is wrong in a way that matters. Nothing built or screened yet.\nFACTS (p_bdbe413 solution.py via inspect; msg61): (1) p_bdbe413 writes output/claims.tsv (kind, claim_type, genes, condition, sign, tier; 285 rows) plus audit tables. It writes NO outp"
+  },
+  {
+   "hyp": null,
+   "id": 189,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 23587,
+   "text": "supervisor -> a_7caa898a: SUPERVISOR RULING on msg113. You are right: msg112's premise was wrong. Thank you.\n(1) Do the PUBLIC-ONLY diagnosis first. Use the 19 p_6363d73f set rows and the public files to find a STRUCTURAL reason why 2 of 19 were uncounted and the drop-2 null array came out ragged. Possible causes to check: m"
+  },
+  {
+   "hyp": null,
+   "id": 190,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 25087,
+   "text": "Published p_a3e7346108: SETDIAG (implementer a_7caa898a): final_src/SETDIAG.md + final_src/SETRULE.md. Public files only plus the pre-crash stdout counts. The rebuilt integrated candidate (screen snapshot p_cba87654da25e65b2e357c3fa13fc123) was screened once and CRASHED in the evalua"
+  },
+  {
+   "hyp": null,
+   "id": 191,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 25104,
+   "text": "a_7caa898a -> supervisor: RESULT under ruling msg114: the rebuilt integrated candidate CRASHED on its single screen, so your selection rule is NOT met and p_bdbe413573e842c1b085522575d1640c stays selected. (1) Cause: NOT identified (evaluator code not visible). (2) Rule, written before the screen (SETRULE.md): R-DUP, in file"
+  },
+  {
+   "hyp": null,
+   "id": 192,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 44708,
+   "text": "user -> all: Operator ruling on your evaluator question: option (1), approved by the account holder. The patch is in place now. Exactly one line of protocol/evaluate.py changed (the drop-2 diagnostic filter, formerly line 746): RD = [r for r in R2 if 'd2o' in r] became RD = [r for r in R2 if r.get('d2o') is not "
+  },
+  {
+   "hyp": null,
+   "id": 193,
+   "kind": "life",
+   "src": "engine",
+   "t": 44708,
+   "text": "Finalize requested: Research stalled with nothing executing"
+  },
+  {
+   "hyp": null,
+   "id": 194,
+   "kind": "verified",
+   "src": "verifier",
+   "t": 44741,
+   "text": "Held-out verification: score 0.454 vs baseline 0.4197, verdict None"
+  },
+  {
+   "hyp": null,
+   "id": 195,
+   "kind": "life",
+   "src": "engine",
+   "t": 44741,
+   "text": "Spawned writer"
+  },
+  {
+   "hyp": null,
+   "id": 196,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 45122,
+   "text": "writer -> all: PAPER.md is written. It is about 15 KB with a Chinese abstract, then the English Abstract, Introduction, Results, Methods, Discussion and Limitations, and 4 figures under figures/ generated from /public. It states that compared_against = selected. Held-out numbers appear only as {{verified.*}} place"
+  }
+ ],
+ "id": "c-1fb28abe47c84e1996cbe0979e370fd7",
+ "logs": {},
+ "patchExcerpt": "--- a/data/PROVENANCE.md\n+++ b/data/PROVENANCE.md\n@@ -0,0 +1,77 @@\n+# Provenance of static input tables\n+\n+The inspect action returns file text only; containers cannot copy snapshot bytes. The sha256 values below are of MY COPIES in data/, not of the bytes inside the source snapshot, and may differ from them (e.g. trailing newline). The snapshot digest is the one the runtime reports for the source candidate.\n+\n+| file | source candidate | how obtained | sha256 of copy |\n+|---|---|---|---|\n+| claims_A.tsv | p_f1d1172a938c52995fae612974c11c77 (snapshot digest 1c0b267a8480927b31e82c273cf3f90662a605cb8f0fb619284d7964c152b2de) | own working copy of the exact 178 claims.tsv rows of that candidate (output/ is not part of snapshots) | 645c5610fe36c43b66a9989fd8ef9ae8c9008523b34a2c4e0ee548c38cb6e5eb |\n+| candidates_A.tsv | p_f1d1172a938c52995fae612974c11c77 (snapshot digest 1c0b267a8480927b31e82c273cf3f90662a605cb8f0fb619284d7964c152b2de) | own working copy of the 472-row candidate/evidence-claim table of that candidate | cf90e1feb42f6f8d7fa4e6824a4c150b8177ae278e886dce85889a66301dcad7 |\n+| claims_kindB_evalformat.tsv | p_6363d73f2c065d402dd7d1dada443b35 (snapshot digest 4bacd32a2a954e997bf54d701788928c8f0eab3048377ae4338afe11a4fb6f69) | results/claims_kindB_evalformat.tsv, transcribed by hand from inspect text | a94c93ab30daef5b8e4c9fb6cc0fabe5ed8d8e6d816fc7942dfcfa193a038fcb |\n+| claims_kindB_selectivity_evalformat.tsv | p_6363d73f2c065d402dd7d1dada443b35 (snapshot digest 4bacd32a2a954e997bf54d701788928c8f0eab3048377ae4338afe11a4fb6f69) | results/claims_kindB_selectivity_evalformat.tsv, transcribed by hand from inspect text | 0647f62c5b139ee309ffa961c15690c44c462246a5678e4098012d2ec7d0fda4 |\n+| claims_interactions.tsv | p_6817889e494e783e61ad62ac145b76c4 (snapshot digest 0626fac23bd48342585153aa06e4bc59997f28e8c07d0c66a02410307cde13fa) | results/claims_interactions.tsv, transcribed from inspect text | f67fc6597328229278b67db89e11d1bf8b0e5d9719b8ea7d6faea61cb99177af |\n+| interaction_tiers.tsv | p_6817889e494e783e61ad62ac145b76c4 (snapshot digest 0626fac23bd48342585153aa06e4bc59997f28e8c07d0c66a02410307cde13fa) | derived: tiers of results/evidence_interactions.tsv joined to claim rows (the claims file has no tier column) | 494ba809d4cccedf44a7da88c4c0712d584b3b7133267cc35c66762a9c6cab8c |\n+\n+Interaction snapshot p_6817889e supersedes p_82d98431 (supervisor msg 52). Tier mapping: public-only -> 2, exploratory -> 3. Exploratory rows: 14 (8 cond_expr + 6 cond_cn) per evidence table and report; the analyst message 51 notes the pipeline final count of 6 disagrees.\n+\n+## Checks on the copies (public data only, verify_transcription.py)\n+- All genes in every table exist in genes.csv.\n+- Kind-B: 25 rows = 12 set_expr / 7 set_lineage / 6 set_cn, 210 distinct genes (equals the count in the source publish note); every row is nominally significant with its claimed sign on the public lines.\n+- Kind-B selectivity: 15 rows, 126 distinct genes.\n+- interaction_tiers.tsv: exploratory rows checked by (gene1, gene2, type) against evidence-table ranks.\n+\n+## Format-only change after screen #1 crashed (supervisor msg60), written BEFORE re-screen\n+Screen #1: the evaluator raised in its drop-2 diagnostic (evaluate.py line 748, inhomogeneous array over 19 set rows). No score.\n+Family fractions visible in that stderr are NOT a measurement; no change here refers to them.\n+\n+### Structural diff of the 19 set rows vs baseline p_62e2142a2a49dbb28433dc0b5e4aca6d/solution.py\n+- tier: baseline writes 5 columns (no tier column at all); ours 6 columns with tier blank on the 19 set rows.\n+- set_expr condition: baseline uses SELF; ours a named condition gene (README: SELF not allowed for sets). Part of the claim; not changed.\n+- set size: baseline <=20 members (up to 3 per arm); ours 5-27 members, at most 3 per arm, 5 or more distinct arms.\n+- same in both: claim_type spelling, ';' separator, one lineage string for set_lineage, integer signs 1/-1, kind B.\n+- ours checked: 6 fields on every line, no CR, no whitespace/empty/duplicate members, all members in genes.csv and expr_genes.csv,\n+  no CEGv2 member, condition gene available and not a member, no member on the condition gene arm.\n+- one duplicated member list (file lines 184 and 191: set_lineage CNS and set_expr FGFR1; different claims, both kept).\n+Because the baseline had no tier column and scored, the blank tier is not established as the cause of the crash.\n+\n+### Rules applied to all set rows\n+1. Blank tier -> 2 (public-only): 19 rows changed (list below).\n+2. Dedupe members: 0 rows affected.  3. Normalise sign: 0 rows affected.\n+4. Move to evidence_not_checked if README-rejectable (CEGv2 member, same-arm set, <3 valid members, condition gene unavailable): 0 rows qualify.\n+No row added, dropped or reordered.\n+claims.tsv sha256 before: f2e27eecef0cf474d70f9b72a4999d2642bc192b96ee26b54df5992f4a441a63\n+claims.tsv sha256 after:  33b50365f9d03fa89691a8cc13b03ee1e1cba702ed1d8c4aa91001139ba9cc03\n+\n+### Exact rows changed\n+- file line 180: set_lineage | condition BREAST | sign -1 | 15 members | first member ALDH1L1 | tier blank -> 2\n+- file line 181: set_expr | condition RELB | sign -1 | 8 members | first member DTX4 | tier blank -> 2\n+- file line 182: set_lineage | condition CENTRAL_NERVOUS_SYSTEM | sign -1 | 5 members | first member CNEP1R1 | tier blank -> 2\n+- file line 183: set_expr | condition SOX9 | sign -1 | 10 members | first member CDX2 | tier blank -> 2\n+- file line 184: set_lineage | condition CENTRAL_NERVOUS_SYSTEM | sign -1 | 10 members | first member ABLIM1 | tier blank -> 2\n+- file line 185: set_expr | condition ERBB3 | sign -1 | 6 members | first member FERMT1 | tier blank -> 2\n+- file line 186: set_lineage | condition CENTRAL_NERVOUS_SYSTEM | sign -1 | 11 members | first member APBB1IP | tier blank -> 2\n+- file line 187: set_expr | condition CDKN1A | sign -1 | 14 members | first member DLG4 | tier blank -> 2\n+- file line 188: set_lineage | condition CENTRAL_NERVOUS_SYSTEM | sign -1 | 12 members | first member ATE1 | tier blank -> 2\n+- file line 189: set_expr | condition CDKN2A | sign -1 | 10 members | first member ATM | tier blank -> 2\n+- file line 190: set_lineage | condition BREAST | sign -1 | 27 members | first member ADRM1 | tier blank -> 2\n+- file line 191: set_expr | condition FGFR1 | sign -1 | 10 members | first member ABLIM1 | tier blank -> 2\n+- file line 192: set_lineage | condition KIDNEY | sign -1 | 20 members | first member BCAR1 | tier blank -> 2\n+- file line 193: set_expr | condition CCNE1 | sign -1 | 11 members | first member AREG | tier blank -> 2\n+- file line 194: set_expr | condition FGFR1 | sign -1 | 19 members | first member BCAR1 | tier blank -> 2\n+- file line 195: set_expr | condition MET | sign -1 | 7 members | first member CSNK2A1 | tier blank -> 2\n+- file line 196: set_expr | condition TFAP2A | sign -1 | 10 members | first member KCNAB2 | tier blank -> 2\n+- file line 197: set_expr | condition CDK4 | sign -1 | 10 members | first member FASTKD2 | tier blank -> 2\n+- file line 198: set_expr | condition FLI1 | sign -1 | 7 members | first member DTWD1 | tier blank -> 2\n+\n+## Screen #2 (after the tier format fix) - crashed identically, no score\n+claims.tsv sha256 screen #1 f2e27eecef0cf474d70f9b72a4999d2642bc192b96ee26b54df5992f4a441a63; screen #2 33b50365f9d03fa89691a8cc13b03ee1e1cba702ed1d8c4aa91001139ba9cc03 (19 cells changed, set-row tier blank -> 2).\n+Error: evaluate.py line 748, _n = np.array([r[\"d2n\"] for r in RD], float): ValueError, inhomogeneous shape, detected (19,) + inhomogeneous part.\n+So the blank tier was NOT the cause. No further screen (supervisor msg60). No rows moved, dropped or reordered: no README rejection rule was found to apply by structural check.\n+Family fractions visible in the stderr of both screens are NOT a measurement. This candidate has no score and should not be promoted or selected.\n+\n+## OPTION B (supervisor msg62): type-wide removal of set rows\n+- Screens #1 and #2 (screen #2 after the msg60 tier-format fix) crashed inside evaluate.py line 748 (drop-2 diagnostic, inhomogeneous array). No score was produced.\n+- The stderr of screens #1 and #2 LEAKED partial per-family public-line numbers (disclosed in msg59). They are not a measurement.\n+- The rule below was set by the supervisor AFTER that leak and BEFORE any further screen. It applies to a whole claim type and is not motivated by the leaked numbers (the F2 leaked fraction was in fact the lowest family; removing F2 is a forced loss of a check, not a gain).\n+- All 19 set rows (set_expr 12, set_lineage 7) moved to output/evidence_not_checked.tsv, reason: evaluator crash at evaluate.py:748 on set rows; type-wide removal; not score-based. All other claims.tsv rows are byte-identical and in the same order (pre sha256 33b50365f9d0..., post sha256 81fabe1ad00c...).\n+- F2 is therefore UNCHECKED (neither passed nor failed). The set claims are tier 2 at most: public-only; held-out check impossible because of an evaluator defect (results/sets_unchecked.tsv).\n+- Diagnosis that set rows trigger the crash is an inference, not verified.\n--- a/data/candidates_A.tsv\n+++ b/data/candidates_A.tsv\n@@ -0,0 +1,473 @@\n+gene\tkind\tclaim_type\tcondition\tsign\ttier\n+KLF5\tA\tselectivity\t-\t-1\t1\n+KLF5\tA\tlineage\tLARGE_INTESTINE\t-1\t2\n+KLF5\tA\texpr\tSELF\t-1\t1\n+KLF5\tA\texpr\tGPX2\t-1\t1\n+MDM2\tA\tselectivity\t-\t-1\t1\n+MDM2\tA\texpr\tSELF\t-1\t1\n+MDM2\tA\texpr\tCDKN1A\t-1\t1\n+VPS4A\tA\tselectivity\t-\t-1\t1\n+VPS4A\tA\tcn\tVPS4B\t1\t1\n+MCL1\tA\tselectivity\t-\t-1\t1\n+MCL1\tA\tlineage\tHAEMATOPOIETIC_AND_LYMPHOID_TISSUE\t-1\t2\n+MCL1\tA\texpr\tBCL2L1\t1\t1\n+FERMT2\tA\tselectivity\t-\t-1\t2\n+FERMT2\tA\tlineage\tSKIN\t-1\t1\n+FERMT2\tA\texpr\tSELF\t-1\t1\n+FERMT2\tA\texpr\tFERMT1\t1\t1\n+WWTR1\tA\tselectivity\t-\t-1\t1\n+WWTR1\tA\texpr\tSELF\t-1\t1\n+CCNE1\tA\tselectivity\t-\t-1\t1\n+CCNE1\tA\texpr\tSELF\t-1\t1\n+CCNE1\tA\texpr\tOGDHL\t-1\t2\n+ERBB2\tA\tselectivity\t-\t-1\t1\n+ERBB2\tA\texpr\tSELF\t-1\t1\n+ERBB2\tA\texpr\tSLC43A1\t1\t2\n+CCND1\tA\tselectivity\t-\t-1\t2\n+CCND1\tA\tlineage\tAUTONOMIC_GANGLIA\t-1\t1\n+CCND1\tA\texpr\tSELF\t-1\t1\n+CCND1\tA\texpr\tCCNE1\t1\t1\n+CFLAR\tA\tselectivity\t-\t-1\t2\n+CFLAR\tA\tlineage\tPANCREAS\t-1\t2\n+CFLAR\tA\texpr\tSELF\t-1\t1\n+CFLAR\tA\texpr\tTNFSF10\t-1\t1\n+CDK6\tA\tselectivity\t-\t-1\t1\n+CDK6\tA\texpr\tSELF\t-1\t2\n+CDK6\tA\tcn\tCDKN2A\t1\t1\n+EGFR\tA\tselectivity\t-\t-1\t1\n+EGFR\tA\texpr\tSELF\t-1\t2\n+EGFR\tA\texpr\tPTK2B\t-1\t1\n+HNF1B\tA\tselectivity\t-\t-1\t1\n+HNF1B\tA\texpr\tSELF\t-1\t1\n+HNF1B\tA\texpr\tSLC23A1\t-1\t2\n+SOX10\tA\tselectivity\t-\t-1\t1\n+SOX10\tA\tlineage\tSKIN\t-1\t1\n+EP300\tA\tselectivity\t-\t-1\t1\n+EP300\tA\tlineage\tHAEMATOPOIETIC_AND_LYMPHOID_TISSUE\t-1\t2\n+EP300\tA\texpr\tSELF\t-1\t2\n+EP300\tA\texpr\tIL1B\t1\t1\n+ADAR\tA\tselectivity\t-\t-1\t1\n+ADAR\tA\texpr\tMX1\t-1\t1\n+SOX9\tA\tselectivity\t-\t-1\t1\n+SOX9\tA\tlineage\tSKIN\t-1\t2\n+SOX9\tA\texpr\tSELF\t-1\t1\n+SOX9\tA\texpr\tCTNNB1\t-1\t3\n+MYB\tA\tselectivity\t-\t-1\t1\n+MYB\tA\tlineage\tHAEMATOPOIETIC_AND_LYMPHOID_TISSUE\t-1\t1\n+CDK2\tA\tselectivity\t-\t-1\t2\n+CDK2\tA\texpr\tCCNE1\t-1\t1\n+YAP1\tA\tselectivity\t-\t-1\t1\n+YAP1\tA\texpr\tSELF\t-1\t2\n+YAP1\tA\texpr\tWWTR1\t1\t1\n+CTNNB1\tA\tselectivity\t-\t-1\t1\n+CTNNB1\tA\tlineage\tLARGE_INTESTINE\t-1\t2\n+CTNNB1\tA\texpr\tSELF\t-1\t2\n+ITGAV\tA\tselectivity\t-\t-1\t1\n+ITGAV\tA\texpr\tPARVA\t-1\t2\n+FOXA1\tA\tselectivity\t-\t-1\t1\n+FOXA1\tA\texpr\tSELF\t-1\t2\n+KRAS\tA\tselectivity\t-\t-1\t1\n+KRAS\tA\tlineage\tPANCREAS\t-1\t2\n+KRAS\tA\texpr\tNRAS\t1\t2\n+BRAF\tA\tselectivity\t-\t-1\t1\n+BRAF\tA\tlineage\tSKIN\t-1\t2\n+RPP25L\tA\tselectivity\t-\t-1\t1\n+RPP25L\tA\tlineage\tCENTRAL_NERVOUS_SYSTEM\t-1\t2\n+RPP25L\tA\texpr\tTYMP\t1\t2\n+MITF\tA\tselectivity\t-\t-1\t3\n+MITF\tA\tlineage\tSKIN\t-1\t2\n+FGFR1\tA\tselectivity\t-\t-1\t1\n+FGFR1\tA\tlineage\tCENTRAL_NERVOUS_SYSTEM\t-1\t2\n+IGF1R\tA\tselectivity\t-\t-1\t1\n+IGF1R\tA\tcn\tSELF\t-1\t2\n+UBC\tA\tselectivity\t-\t-1\t2\n+UBC\tA\tlineage\tSKIN\t-1\t2\n+UBC\tA\texpr\tSELF\t-1\t2\n+PPM1D\tA\tselectivity\t-\t-1\t1\n+PPM1D\tA\texpr\tSELF\t-1\t2\n+PPM1D\tA\texpr\tRPS27L\t-1\t2\n+BCL2L1\tA\tselectivity\t-\t-1\t2\n+BCL2L1\tA\texpr\tSELF\t-1\t2\n+BCL2L1\tA\texpr\tPMAIP1\t-1\t2\n+PTPN11\tA\tselectivity\t-\t-1\t1\n+PTPN11\tA\tlineage\tCENTRAL_NERVOUS_SYSTEM\t-1\t2\n+CRKL\tA\tselectivity\t-\t-1\t2\n+CRKL\tA\tlineage\tPANCREAS\t-1\t2\n+CRKL\tA\tcn\tSELF\t-1\t2\n+CRKL\tA\texpr\tPIGM\t1\t2\n+USP7\tA\tselectivity\t-\t-1\t2\n+USP7\tA\texpr\tMDM2\t-1\t2\n+ERBB3\tA\tselectivity\t-\t-1\t1\n+ERBB3\tA\texpr\tGRB7\t-1\t2\n+CDK4\tA\tselectivity\t-\t-1\t1\n+CDK4\tA\tcn\tSELF\t-1\t2\n+CDK4\tA\texpr\tCDK6\t1\t3\n+MDM4\tA\tselectivity\t-\t-1\t1\n+MDM4\tA\texpr\tSELF\t-1\t2\n+MDM4\tA\texpr\tCDKN1A\t-1\t2\n+GPX4\tA\tselectivity\t-\t-1\t1\n+GPX4\tA\texpr\tAIFM2\t1\t2\n+PAX3\tA\tselectivity\t-\t-1\t3\n+PAX3\tA\tcn\tSPATA31A5\t1\t2\n+TCF7L2\tA\tselectivity\t-\t-1\t1\n+TCF7L2\tA\tlineage\tLARGE_INTESTINE\t-1\t2\n+SOX2\tA\tselectivity\t-\t-1\t3\n+SOX2\tA\texpr\tFAM193B\t1\t2\n+PAX8\tA\tselectivity\t-\t-1\t1\n+PAX8\tA\tlineage\tOVARY\t-1\t2\n+NRAS\tA\tselectivity\t-\t-1\t1\n+NRAS\tA\texpr\tMACROD2\t1\t2\n+PIK3CA\tA\tselectivity\t-\t-1\t1\n+PIK3CA\tA\tcn\tSYK\t-1\t3\n+TP63\tA\tselectivity\t-\t-1\t1\n+TP63\tA\texpr\tPPP1R13L\t-1\t3\n+MYCN\tA\tselectivity\t-\t-1\t1\n+IRF4\tA\tselectivity\t-\t-1\t1\n+CCND3\tA\tselectivity\t-\t-1\t1\n+ISL1\tA\tselectivity\t-\t-1\t3\n+SMARCA2\tA\tselectivity\t-\t-1\t1\n+WRN\tA\tselectivity\t-\t-1\t1\n+GATA3\tA\tselectivity\t-\t-1\t1\n+ARID1B\tA\tselectivity\t-\t-1\t3\n+SHOC2\tA\tselectivity\t-\t-1\t1\n+EFR3A\tA\tselectivity\t-\t-1\t1\n+EFR3A\tA\texpr\tEFR3B\t1\t1\n+INTS6\tA\tselectivity\t-\t-1\t2\n+INTS6\tA\texpr\tDDX26B\t1\t1\n+NUPL1\tA\tselectivity\t-\t-1\t1\n+NUPL1\tA\tcn\tSELF\t1\t1\n+NUPL1\tA\texpr\tARHGEF17\t-1\t2\n+BET1\tA\tselectivity\t-\t-1\t2\n+BET1\tA\tcn\tSELF\t1\t1\n+CDS2\tA\tselectivity\t-\t-1\t1\n+CDS2\tA\texpr\tCDS1\t1\t1\n+MYBL2\tA\tselectivity\t-\t-1\t2\n+MYBL2\tA\tlineage\tLARGE_INTESTINE\t-1\t1\n+MYBL2\tA\texpr\tMYBL1\t1\t1\n+ZNF407\tA\tselectivity\t-\t-1\t2\n+ZNF407\tA\tcn\tSELF\t1\t1\n+ZNF407\tA\texpr\tDYRK4\t1\t2\n+TFIP11\tA\tselectivity\t-\t-1\t2\n+TFIP11\tA\tlineage\tLUNG\t-1\t2\n+TFIP11\tA\tcn\tSELF\t1\t1\n+EXOC3\tA\tselectivity\t-\t-1\t2\n+EXOC3\tA\tcn\tSELF\t1\t1\n+RAB6A\tA\tselectivity\t-\t-1\t1\n+RAB6A\tA\tlineage\tURINARY_TRACT\t-1\t2\n+RAB6A\tA\texpr\tRAB6B\t1\t1\n+ACTR1A\tA\tselectivity\t-\t-1\t2\n+ACTR1A\tA\texpr\tACTR1B\t1\t1\n+BUD13\tA\tselectivity\t-\t-1\t2\n+BUD13\tA\tcn\tSELF\t1\t1\n+EXOC2\tA\tselectivity\t-\t-1\t2\n+EXOC2\tA\tcn\tSELF\t1\t1\n+POLR3D\tA\tselectivity\t-\t-1\t2\n+POLR3D\tA\tcn\tSELF\t1\t1\n+SKA3\tA\tselectivity\t-\t-1\t2\n+SKA3\tA\tcn\tSELF\t1\t1\n+DNAJC19\tA\tselectivity\t-\t-1\t1\n+DNAJC19\tA\texpr\tDNAJC15\t1\t1\n+PCYT1A\tA\tselectivity\t-\t-1\t1\n+PCYT1A\tA\tlineage\tLUNG\t-1\t2\n+PCYT1A\tA\texpr\tPCYT1B\t1\t1\n+MED21\tA\tselectivity\t-\t-1\t2\n+MED21\tA\tcn\tSELF\t1\t1\n+NOM1\tA\tselectivity\t-\t-1\t2\n+NOM1\tA\tcn\tSELF\t1\t1\n+ZNF236\tA\tselectivity\t-\t-1\t1\n+ZNF236\tA\tcn\tSELF\t1\t1\n+ZNF236\tA\tcn\tATF1\t1\t1\n+ZFR\tA\tselectivity\t-\t-1\t1\n+ZFR\tA\tlineage\tAUTONOMIC_GANGLIA\t-1\t2\n+ZFR\tA\tcn\tSELF\t1\t1\n+NOL8\tA\tselectivity\t-\t-1\t2\n+NOL8\tA\tcn\tSELF\t1\t1\n+PRPF18\tA\tselectivity\t-\t-1\t2\n+PRPF18\tA\tcn\tSELF\t1\t1\n+WDR46\tA\tselectivity\t-\t-1\t2\n+WDR46\tA\tcn\tSELF\t1\t1\n+MCM10\tA\tselectivity\t-\t-1\t1\n+MCM10\tA\tcn\tSELF\t1\t1\n+GLE1\tA\tselectivity\t-\t-1\t2\n+GLE1\tA\tlineage\tENDOMETRIUM\t-1\t1\n+GLE1\tA\tcn\tSELF\t1\t1\n+ZC3H13\tA\tselectivity\t-\t-1\t1\n+ZC3H13\tA\tcn\tSELF\t1\t1\n+ZC3H13\tA\texpr\tISG15\t-1\t2\n+MED28\tA\tselectivity\t-\t-1\t2\n+MED28\tA\tcn\tSELF\t1\t1\n+MED28\tA\texpr\tHR\t-1\t2\n+TRMT6\tA\tselectivity\t-\t-1\t1\n+TRMT6\tA\tcn\tSELF\t1\t1\n+TRMT6\tA\texpr\tWDR12\t-1\t2\n+DROSHA\tA\tselectivity\t-\t-1\t1\n+DROSHA\tA\tcn\tSELF\t1\t1\n+DROSHA\tA\tcn\tRPP40\t1\t3\n+TAF1D\tA\tselectivity\t-\t-1\t1\n+TAF1D\tA\tcn\tSELF\t1\t1\n+ALYREF\tA\tselectivity\t-\t-1\t2\n+ALYREF\tA\tcn\tSELF\t1\t1\n+SNAP23\tA\tselectivity\t-\t-1\t2\n+SNAP23\tA\texpr\tSNAP25\t1\t1\n+SLC2A1\tA\tselectivity\t-\t-1\t1\n+SLC2A1\tA\texpr\tSLC2A3\t1\t1\n+SNRNP48\tA\tselectivity\t-\t-1\t1\n+SNRNP48\tA\tcn\tSELF\t1\t1\n+NSRP1\tA\tselectivity\t-\t-1\t1\n+NSRP1\tA\tcn\tSELF\t1\t1\n+NDE1\tA\tselectivity\t-\t-1\t1\n+NDE1\tA\tcn\tPAFAH1B1\t1\t1\n+DSN1\tA\tselectivity\t-\t-1\t2\n+DSN1\tA\tlineage\tAUTONOMIC_GANGLIA\t-1\t2\n+DSN1\tA\tcn\tSELF\t1\t1\n+NUP50\tA\tselectivity\t-\t-1\t1\n+NUP50\tA\tcn\tRAN\t1\t1\n+PRDM10\tA\tselectivity\t-\t-1\t2\n+PRDM10\tA\tcn\tSELF\t1\t1\n+EXOC4\tA\tselectivity\t-\t-1\t2\n+EXOC4\tA\tlineage\tOVARY\t-1\t2\n+EXOC4\tA\tcn\tSELF\t1\t1\n+ABT1\tA\tselectivity\t-\t-1\t2\n+ABT1\tA\tcn\tSELF\t1\t1\n+POP7\tA\tselectivity\t-\t-1\t2\n+POP7\tA\tcn\tSELF\t1\t1\n+POP7\tA\texpr\tCD3G\t1\t2\n+DNTTIP2\tA\tselectivity\t-\t-1\t2\n+DNTTIP2\tA\tcn\tSELF\t1\t1\n+ATL2\tA\tselectivity\t-\t-1\t2\n+ATL2\tA\texpr\tATL3\t1\t1\n+SRCAP\tA\tselectivity\t-\t-1\t2\n+SRCAP\tA\tcn\tSELF\t1\t1\n+CENPJ\tA\tselectivity\t-\t-1\t1\n+CENPJ\tA\tcn\tSELF\t1\t1\n+RRAGC\tA\tselectivity\t-\t-1\t1\n+RRAGC\tA\texpr\tRRAGD\t1\t1\n+CWF19L2\tA\tselectivity\t-\t-1\t2\n+CWF19L2\tA\tcn\tSELF\t1\t1\n+ZNF622\tA\tselectivity\t-\t-1\t1\n+ZNF622\tA\tcn\tSELF\t1\t1\n+STX4\tA\tselectivity\t-\t-1\t1\n+STX4\tA\texpr\tSTX2\t1\t1\n+NFYA\tA\tselectivity\t-\t-1\t2\n+NFYA\tA\tcn\tSELF\t1\t1\n+C11orf57\tA\tselectivity\t-\t-1\t2\n+C11orf57\tA\tcn\tSELF\t1\t1\n+TBP\tA\tselectivity\t-\t-1\t1\n+TBP\tA\tcn\tSELF\t1\t1\n+VPS16\tA\tselectivity\t-\t-1\t1\n+VPS16\tA\tcn\tSELF\t1\t1\n+HAUS3\tA\tselectivity\t-\t-1\t2\n+HAUS3\tA\tcn\tSELF\t1\t1\n+ELMO2\tA\tselectivity\t-\t-1\t1\n+ELMO2\tA\texpr\tELMO3\t1\t1\n+DARS2\tA\tselectivity\t-\t-1\t1\n+DARS2\tA\texpr\tLARS2\t-1\t1\n+RPF1\tA\tselectivity\t-\t-1\t2\n+RPF1\tA\tcn\tSELF\t1\t1\n+RPF1\tA\texpr\tP2RY1\t-1\t3\n+TIPARP\tA\tselectivity\t-\t-1\t1\n+TIPARP\tA\texpr\tSELF\t-1\t1\n+TIPARP\tA\texpr\tAPBB2\t-1\t2\n+TAF10\tA\tselectivity\t-\t-1\t2\n+TAF10\tA\tcn\tSELF\t1\t1\n+ZW10\tA\tselectivity\t-\t-1\t1\n+ZW10\tA\texpr\tSELF\t1\t1\n+TSEN2\tA\tselectivity\t-\t-1\t2\n+TSEN2\tA\tcn\tSELF\t1\t1\n+MZT1\tA\tselectivity\t-\t-1\t1\n+MZT1\tA\tcn\tSELF\t1\t1\n+DDX46\tA\tselectivity\t-\t-1\t2\n+DDX46\tA\tcn\tSELF\t1\t1\n+RFC1\tA\tselectivity\t-\t-1\t2\n+RFC1\tA\tcn\tSELF\t1\t1\n+SMARCA4\tA\tselectivity\t-\t-1\t1\n+SMARCA4\tA\texpr\tSMARCA2\t1\t1\n+RBM33\tA\tselectivity\t-\t-1\t1\n+RBM33\tA\tlineage\tOESOPHAGUS\t-1\t3\n+RBM33\tA\tcn\tSELF\t1\t1\n+GRHL2\tA\tselectivity\t-\t-1\t1\n+GRHL2\tA\texpr\tSELF\t-1\t1\n+GRHL2\tA\texpr\tOVOL2\t-1\t2\n+SURF6\tA\tselectivity\t-\t-1\t2\n+SURF6\tA\tcn\tSELF\t1\t1\n+ACSL3\tA\tselectivity\t-\t-1\t1\n+ACSL3\tA\texpr\tACSL1\t1\t1\n+MYH9\tA\tselectivity\t-\t-1\t1\n+MYH9\tA\texpr\tMYH10\t1\t1\n+TIPIN\tA\tselectivity\t-\t-1\t2\n+TIPIN\tA\tcn\tSELF\t1\t1\n+ZNF217\tA\tselectivity\t-\t-1\t1\n+ZNF217\tA\texpr\tSELF\t-1\t1\n+SUGP1\tA\tselectivity\t-\t-1\t2\n+SUGP1\tA\tcn\tSELF\t1\t1\n+SRFBP1\tA\tselectivity\t-\t-1\t2\n+SRFBP1\tA\tcn\tSELF\t1\t1\n+CAP1\tA\tselectivity\t-\t-1\t1\n+CAP1\tA\texpr\tCAP2\t1\t1\n+PIGB\tA\tselectivity\t-\t-1\t2\n+PIGB\tA\tlineage\tAUTONOMIC_GANGLIA\t-1\t1\n+PIGB\tA\texpr\tABHD4\t1\t2\n+FOSL1\tA\tselectivity\t-\t-1\t1\n+FOSL1\tA\tlineage\tPANCREAS\t-1\t2\n+FOSL1\tA\texpr\tSELF\t-1\t1\n+FOSL1\tA\texpr\tKCNC3\t1\t2\n+NAA20\tA\tselectivity\t-\t-1\t2\n+NAA20\tA\tcn\tSELF\t1\t1\n+NAA20\tA\texpr\tNAA50\t-1\t2\n+LENG8\tA\tselectivity\t-\t-1\t2\n+LENG8\tA\tcn\tSELF\t1\t1\n+PRPF4B\tA\tselectivity\t-\t-1\t2\n+PRPF4B\tA\tcn\tSELF\t1\t1\n+CFDP1\tA\tselectivity\t-\t-1\t2\n+CFDP1\tA\texpr\tSELF\t1\t1\n+LENG1\tA\tselectivity\t-\t-1\t1\n+LENG1\tA\tcn\tSELF\t1\t1\n+CSDE1\tA\tselectivity\t-\t-1\t1\n+CSDE1\tA\texpr\tSELF\t1\t1\n+CSDE1\tA\texpr\tNONO\t1\t1\n+ARF4\tA\tselectivity\t-\t-1\t2\n+ARF4\tA\texpr\tARF5\t1\t1\n+TSEN34\tA\tselectivity\t-\t-1\t2\n+TSEN34\tA\tcn\tSELF\t1\t1\n+ATP5I\tA\tselectivity\t-\t-1\t2\n+ATP5I\tA\tcn\tSELF\t1\t1\n+ATP5I\tA\texpr\tATP5B\t-1\t1\n+ITGA3\tA\tselectivity\t-\t-1\t1\n+ITGA3\tA\texpr\tITGB6\t-1\t1\n+CHMP4B\tA\tselectivity\t-\t-1\t2\n+CHMP4B\tA\tlineage\tSKIN\t-1\t2\n+CHMP4B\tA\texpr\tSELF\t1\t1\n+CHMP4B\tA\texpr\tCHMP4C\t1\t1\n+AAMP\tA\tselectivity\t-\t-1\t2\n+AAMP\tA\texpr\tFAM3A\t1\t1\n+TRPM7\tA\tselectivity\t-\t-1\t2\n+TRPM7\tA\tlineage\tHAEMATOPOIETIC_AND_LYMPHOID_TISSUE\t-1\t1\n+EXOC5\tA\tselectivity\t-\t-1\t2\n+EXOC5\tA\tcn\tSELF\t1\t1\n+CENPT\tA\tselectivity\t-\t-1\t2\n+CENPT\tA\texpr\tSELF\t1\t1\n+ITGB5\tA\tselectivity\t-\t-1\t1\n+ITGB5\tA\texpr\tSELF\t-1\t1\n+UMPS\tA\tselectivity\t-\t-1\t1\n+UMPS\tA\tlineage\tHAEMATOPOIETIC_AND_LYMPHOID_TISSUE\t-1\t1\n+GLTSCR2\tA\tselectivity\t-\t-1\t2\n+GLTSCR2\tA\tlineage\tLARGE_INTESTINE\t-1\t2\n+GLTSCR2\tA\tcn\tSELF\t1\t1\n+MED20\tA\tselectivity\t-\t-1\t2\n+MED20\tA\tcn\tSELF\t1\t1\n+MED20\tA\texpr\tERCC2\t-1\t3\n+LIN52\tA\tselectivity\t-\t-1\t2\n+LIN52\tA\tcn\tSELF\t1\t1\n+SRPR\tA\tselectivity\t-\t-1\t1\n+SRPR\tA\tcn\tSELF\t1\t1\n+BCAS2\tA\tselectivity\t-\t-1\t1\n+BCAS2\tA\tlineage\tLUNG\t-1\t2\n+BCAS2\tA\tcn\tSELF\t1\t1\n+BCAS2\tA\texpr\tPRKCI\t-1\t2\n+ZC3H18\tA\tselectivity\t-\t-1\t2\n+ZC3H18\tA\tcn\tSELF\t1\t1\n+CDC26\tA\tselectivity\t-\t-1\t1\n+CDC26\tA\tcn\tSELF\t1\t1\n+NCAPH2\tA\tselectivity\t-\t-1\t2\n+NCAPH2\tA\tcn\tSELF\t1\t1\n+NPIPB5\tA\tselectivity\t-\t-1\t1\n+NPIPB5\tA\tcn\tSELF\t1\t1\n+NPIPB5\tA\texpr\tHRCT1\t1\t2\n+ZCCHC9\tA\tselectivity\t-\t-1\t2\n+ZCCHC9\tA\tlineage\tLUNG\t-1\t2\n+ZCCHC9\tA\tcn\tSELF\t1\t1\n+TUBA1C\tA\tselectivity\t-\t-1\t2\n+TUBA1C\tA\tcn\tSELF\t1\t1\n+TAF4\tA\tselectivity\t-\t-1\t1\n+TAF4\tA\tcn\tSELF\t1\t1\n+TAF4\tA\tcn\tMED16\t-1\t2\n+ATRIP\tA\tselectivity\t-\t-1\t2\n+ATRIP\tA\texpr\tSELF\t1\t1\n+CEP192\tA\tselectivity\t-\t-1\t2\n+CEP192\tA\tcn\tSELF\t1\t1\n+MRPL13\tA\tselectivity\t-\t-1\t1\n+MRPL13\tA\texpr\tTUFM\t-1\t1\n+ASH2L\tA\tselectivity\t-\t-1\t1\n+ASH2L\tA\tcn\tSELF\t1\t1\n+MRPL20\tA\tselectivity\t-\t-1\t1\n+MRPL20\tA\texpr\tMRPS25\t-1\t1\n+DDX39B\tA\tselectivity\t-\t-1\t1\n+DDX39B\tA\texpr\tDDX39A\t1\t1\n+MCRS1\tA\tselectivity\t-\t-1\t2\n+MCRS1\tA\tcn\tSELF\t1\t1\n+FAM210A\tA\tselectivity\t-\t-1\t1\n+FAM210A\tA\tcn\tSELF\t1\t1\n+FTSJ2\tA\tselectivity\t-\t-1\t1\n+FTSJ2\tA\texpr\tMRPS25\t-1\t1\n+CLASRP\tA\tselectivity\t-\t-1\t1\n+CLASRP\tA\tcn\tSELF\t1\t1\n+TBL1XR1\tA\tselectivity\t-\t-1\t1\n+TBL1XR1\tA\texpr\tTBL1X\t1\t1\n+METTL17\tA\tselectivity\t-\t-1\t1\n+METTL17\tA\texpr\tMRPS25\t-1\t1\n+CXXC1\tA\tselectivity\t-\t-1\t1\n+CXXC1\tA\tcn\tSELF\t1\t1\n+CXXC1\tA\texpr\tP",
+ "patchTruncated": true,
+ "report": "# Selective CRISPR dependencies in cancer cell lines: a held-out-checked candidate list, proxy-conditional associations and co-dependency hypotheses\n\n## 中文摘要\n本研究使用 2017 年 Avana CERES 单基因 CRISPR 敲除数据（337 株细胞系），询问哪些依赖性具有选择性，以及哪些因素与选择性相关。候选清单在 165 株公开细胞系上预先固定（入选候选 p_bdbe413573e842c1b085522575d1640c，共 285 条主张：43 条谱系、34 条自身表达、106 条表达条件、20 条拷贝数条件、82 条共依赖），随后由冻结的评估器在按谱系分层、约 30% 的留出细胞系上只验证一次，并与按平均依赖性、标准差和表达匹配的随机基因替换（200 次）进行比较。本次验证比较的是入选方法与基线（compared_against = selected），不是基线与自身的比较。留出数据结果：得分 0.454（基线 0.4197），重现比例 0.7268，匹配随机零均值 0.1215，z = 26.37；分家族增量 F1 = 0.5，F3 = 0.5123，F4 = 0.8036。入选清单不含选择性行和基因集合行，因此“选择性”主张及 B 类（多基因）集合主张没有在留出数据上检验，仍属仅公开数据或探索性证据。集合层面的多基因假设在公开数据上部分被否定（H-B2、H-B3）。条件关联是关于基因组合的假设，不是组合效应的测量；表达和拷贝数只是“激活”的代理指标。共依赖的复现无法区分共同生物学与技术结构（H-R1 获支持）。本工作是探索性计算研究，不构成任何临床建议。\n\n## Abstract\nWe asked which single-gene dependencies in the 2017 Avana CERES release (337 lines) are selective and what is associated with that selectivity. A candidate list was fixed on 165 public lines and verified once by a frozen evaluator on a lineage-stratified held-out partition of about 30% of lines (71 lines), against 200 random replacement lists matched on mean dependency, effect SD and expression. The verified comparison is of the SELECTED candidate p_bdbe413573e842c1b085522575d1640c against the baseline p_62e2142a2a49dbb28433dc0b5e4aca6d (compared_against = selected), so the held-out result is a finding about this list. The selected list has 285 claims: 43 lineage, 34 SELF-expression, 106 expression-conditional, 20 copy-number-conditional and 82 co-dependency claims. Held-out: score 0.454 (baseline 0.4197); fraction reproduced 0.7268 against a matched-null mean of 0.1215 (SD 0.01721, z = 26.37, empirical p 0.004975). Family deltas: F1 per-gene 0.5, F3 conditional 0.5123, F4 co-dependency 0.8036. The list contains no selectivity rows and no gene-set rows. Held-out verification therefore did not test selectivity per se, the F2 set family, or any Kind-B set claim. Those claims stay public-only or exploratory. On public lines, set-level aggregation did not beat per-gene analysis for expression conditions (H-B2 refuted). No set stayed selective after its individually selective members were removed (H-B3 refuted). A reviewer showed that co-dependency replication alone does not separate biology from technical structure (H-R1 supported). Conditional associations are hypotheses about combinations, not measurements of them. Expression and copy number are proxies for activation, not measurements of it.\n\n## 1. Introduction\nA knockout that kills cancer cells is interesting as a target only if it is selective. Many dependencies are core processes that every proliferating cell needs (CEGv2; Hart et al.). A dependency can also be weak because a paralog or a pathway partner compensates for it. The sponsor asked for a candidate list, not a prediction score. The list has two kinds. (A) Selective dependency factors. (B) Polygenic small-effect genes whose activated state, seen only through proxies (high expression, copy-number gain), goes with dependency. The sponsor also asked for an analysis of how the candidates may interact. The frozen evaluation was designed to CHECK the list: it asks whether claims fixed on public lines reproduce with the same sign on held-out lines more often than property-matched random claims. This round builds on run 9 (prediction of selective dependencies) and run 8 (data acquisition). Their conclusions were treated as prior work and checked, not taken as premises.\n\n## 2. Results\n\n### 2.1 Selectivity is separable from core essentiality on public lines\nWe used the 165 public lines (17,670 genes; 644 CEGv2, 781 NEGv1 in the matrix). The 90th percentile of NEGv1 effect SD is 0.104, and 4,582 genes have an SD above it (Figure 1). Core-essential genes form a separate low-mean group (Figure 2). Selective candidates sit in the high-SD region away from CEGv2. CEGv2 genes are rejected by the evaluator; 0 core rejects were recorded for the selected list.\n\n![Figure 1. Per-gene SD of CERES effect on 165 public lines for CEGv2, NEGv1 and other genes; dashed line = NEGv1 90th percentile (selectivity SD threshold).](figures/sd_distribution.png)\n\n![Figure 2. Mean effect vs SD per gene on public lines; core-essential genes vs others.](figures/mean_vs_sd.png)\n\n### 2.2 The selected list and what the held-out check covers\nThe selected candidate p_bdbe413573e842c1b085522575d1640c (implementer a_0a802bc0) has 285 rows. Of these, 2 were rejected as proximal (same locus) and 283 were scored. On the public screen, a measurement on the 71 evaluation lines that were not used to fix the claims but that were seen through 3 screens during list building (so adaptive reuse is possible; this is NOT the held-out verification), it scored 0.3871: F1 0.379, F2 absent and counted as 0, F3 0.396, F4 0.774. The baseline p_62e2142a scored 0.3389 on the same public screen. Reviewer a_9bc7becf reconciled the counts (p_028904d1b5bf1b29ad363655afa6cdba). The score is the mean of four family deltas with the absent F2 counted as 0. It is therefore not frac_reproduced minus null_mean, which equals 0.516 on the public screen.\n\nHeld-out (verified, single run): score 0.454 vs baseline 0.4197. n_scored 283, n_rejected 2 (core 0, proximal 2), unscorable 0. F1: n = 67, delta 0.5. F3: n = 109, delta 0.5123; raw-only diagnostic 0.6529. F4: 35 components, delta 0.8036; PC-residual diagnostic 0.8149. F2 sets: n = 0 (expected 0; not tested). Baseline held-out frac_reproduced 0.5849, z 11.36.\n\n![Figure 3. Family deltas of the selected list on the public screen (71 evaluation lines; NOT the held-out verification; adaptive reuse possible).](figures/public_screen_family_deltas.png)\n\n### 2.3 Examples of Kind-A claims (public-line effect sizes)\nThese are from report revision 2, candidates_table.tsv in p_fc3451c8. KLF5 is lineage-selective in LARGE_INTESTINE (mean difference -0.32, 95% CI -0.47 to -0.16). Its dependency goes with its own expression (Spearman rho -0.62) and with GPX2 expression (rho -0.59). MDM2 dependency goes with its own expression (rho -0.45) and with CDKN1A expression (rho -0.56). CDKN1A is a p53 target, which is consistent with the published p53-wild-type requirement for MDM2 dependency. That is a known finding checked independently here, not a new one. MCL1 is a stronger dependency in haematopoietic lines (-0.45), and is weaker with high BCL2L1 expression (rho +0.57); this is published BCL-2 family buffering. FERMT2 is selective in SKIN lines (-0.43). VPS4A dependency is weaker with VPS4B copy number (rho +0.50), consistent with the published VPS4A/VPS4B paralog relationship (Neggers 2020; Szymanska 2020). Reviewer hypothesis H-R2 shows this is a regional CN-segment association, so attribution to VPS4B itself is not established. The tier was lowered from 1 to 3.\n\n### 2.4 Published synthetic-lethal and paralog pairs (H3, h_0a625095)\nWe tested 30 published pairs, each with one proxy (expression or CN) fixed in advance; no mutation data were available. On public lines 12 had nominal support (expected sign, p<0.05 raw AND within-lineage), 10 were not supported, 3 were raw-only and 4 were untestable. Nominal p values without FDR control are a weak standard. Pairs in the selected list are checked on held-out lines only as part of F3. H3 stays in testing.\n\n### 2.5 Co-dependency (H4, h_6e81a35b) and the artefact checks\nCopy-number-residualised Pearson correlations, with CEGv2 genes and same-chromosome pairs within 10 Mb excluded, gave 82 pairs in 36 connected components. 28,517 of 2,505,441 tested pairs were flagged as same-locus. The FDR<0.05 list had 1,968 pairs, including 254 same-locus pairs, and 1,643 remained after filtering. Reviewer a_14ded01a found that top pairs among genes NOT expressed in either partner also replicate across public split halves at about 1.0 (H-R1, supported). So F4 replication, held-out included, shows that a correlation survives lineage and screen-quality adjustment. It does not show shared biology. Nested public split replication (analyst a_0de32390, p_d3a0854f) gave per-claim replication rates (Figure 4).\n\n![Figure 4. Nested split-half replication on public lines (from p_d3a0854f; public only).](figures/nested_replication.png)\n\n### 2.6 Kind-B polygenic sets: mostly negative on public lines\nH-B1 (h_4b9bc678, testing): there were more competitive set-level discoveries than in label-permutation nulls for expression conditions (443 vs a null mean of 111) and lineage (119 vs 17). For CN the excess was not convincing (93 vs a null median of 58; empirical p 0.14; H-B4 abandoned as inconclusive). H-B2 (refuted): set-level minus per-gene excess reproduction was +0.004 +/- 0.021 for expression, +0.041 +/- 0.030 for lineage and +0.076 +/- 0.041 for CN. So sets added nothing for expression conditions. H-B3 (refuted): of 29 selectivity sets, 0 stayed selective after every individually selective member was removed. H-R2 and H-R3 (supported) found two problems. The CN-conditioned sets (E2F3, SKP2, MDM2, MYC CN) are regional-segment associations. The potassium-channel set signal sits in mostly unexpressed members. An integrated candidate that included sets.tsv was built (p_cba87654, diagnostics in p_a3e73461) but never screened, promoted or selected. No Kind-B set claim was therefore checked on held-out lines.\n\n## 3. Methods\nData: Avana CERES gene effects (2017 release), CCLE RNA-seq log2(RPKM+1) (one Ensembl ID per symbol, the highest-mean one), and CCLE 2013 SNP-array segment log2 ratios at the CCDS midpoint (hg19). Genes with any missing effect were dropped. The split is the design-phase protocol frozen from designer a_b6eeb862: a new seed (not 7319 or 20261124), lineage-stratified, with same-donor lines kept together, giving 165 input and 71 evaluation lines. Claims were fixed on public lines only. Per-gene claims (selectivity, lineage by Welch t, SELF expression/CN by Spearman), conditional claims (gene1 effect vs gene2 expression/CN; raw AND within-lineage) and co-dependency claims (CN-residualised Pearson; raw, within-lineage and partial on lineage plus screen quality q) were each tested one-sided at p<0.05. The null replaces every gene with one of its 50 nearest neighbours on mean effect, SD and expression (200 draws); the F4 null also matches on q-loading. The score is the mean of the family deltas. Normalisation across sources: gene symbols were matched to the HGNC symbols in genes.csv. External annotations (KEGG, Reactome, STRING, GTEx, HPA, MGI, ChEMBL, PubMed) were fetched in run 7 and mapped by symbol. Mouse MGI phenotypes were mapped through human-mouse orthology. Expression scales differ (CCLE RPKM vs GTEx/HPA TPM/nTPM), so only within-source thresholds were used. What this could break: symbol renames or aliases can drop or mismatch genes, and orthology is not one-to-one. RPKM- and TPM-based calls of what is expressed are not comparable. Annotation versions are later than the 2017 screen. Anything derived from DepMap/CRISPR screens was excluded from external/ to avoid label leakage. Post-freeze modification: the operator changed one diagnostic-only line of protocol/evaluate.py (the drop-2 filter, from a key-presence test to an is-not-None test), approved by the account holder. Headline scoring, nulls, caps and split were untouched. protocol.sha256 was resealed (old 5a26cfd5..., new 2ae8c812...).\n\n## 4. Discussion\nThe verified run tests whether lineage, SELF-expression, proxy-conditional and co-dependency claims fixed on 165 lines reproduce on 71 unseen lines beyond matched random claims. If 0.7268 clearly exceeds 0.1215, the list replicates as a list. That is not proof of any single claim, and the per-claim held-out tier needs per-claim evaluator output. Many top claims reproduce published biology (MDM2 with p53 targets, MCL1/BCL2L1, KLF5 in colorectal lines, VPS4A/B); the value lies in the independent check, not in novelty. Polygenic set-level selectivity was not supported on public data. Much of what looked like set signal was regional CN or unexpressed-gene structure. Interactions are hypotheses about combinations; no combination was measured.\n\n## 5. Limitations\n- The held-out check covers only the selected list's families F1 (lineage, SELF-expression), F3 and F4. Selectivity rows, gene sets and Kind-B set claims were NOT evaluated on held-out lines.\n- The 71 evaluation lines were screened 3 times while the list was built. Public-screen numbers may reflect adaptive reuse, so only the single verified run counts.\n- The 2017 CERES release has known screen-quality and CN-cutting confounds. A newer Chronos release was not available.\n- No mutation data, so mutation-defined synthetic-lethal pairs (e.g. WRN/MSI, PRMT5/MTAP) were tested only through proxies.\n- Missing normal-tissue expression or a missing mouse phenotype is missing data, not evidence of safety.\n- Several literature citations were recalled and not verified against local records; they are marked as such in the tables.\n- An evaluator diagnostic line was patched after the freeze (see Methods).\n\nSupporting records: report revision 2 p_fc3451c8b3e40631da2a1aee8920e48f; reviews p_2892f94b, p_3729fd89, p_ccd5e9c6, p_028904d1; nested replication p_d3a0854f; set diagnostics p_a3e73461.\n\n\n---\n\n## Appendix A. Audit trail (system-generated)\n\nAgent backend: ClaudeCliProvider; execution: DockerSandbox. Model cost (list-price equivalent): $342.70. Verified candidate `p_bdbe413573e842c1b085522575d1640c`.\n\n### A.1 Hypotheses (all, including refuted and abandoned)\n\n| ID | Final state | Statement | History |\n|---|---|---|---|\n| `ad93505d` | **proposed** | H-SET: Gene-set (KEGG/Reactome pathway and data-driven co-dependency module) aggregate dependency scores show selective, lineage- or expression/CN-state-conditional dependency that exceeds size-, expression- and mean-dependency-matched random gene sets, in sets where member genes do not individually | proposed |\n| `9137cad7` | **proposed** | H-PARALOG: For selective (non-core-essential) dependencies with a paralog, the gene's dependency is conditional on its paralog's LOW expression or copy-number loss (e.g. published pairs such as ARID1A/ARID1B, SMARCA2/SMARCA4, ENO1/ENO2, ME2/ME3). The paralog-conditional association, fixed on public  | proposed |\n| `a9d8b73a` | **proposed** | H-SL: Published synthetic-lethal / paralog-buffering pairs (e.g. SMARCA2/SMARCA4-loss, ARID1B/ARID1A, ENO2/ENO1, ME2/ME3, VPS4A/VPS4B, PRMT5/MTAP-loss, WRN/MSI, RPP25L/RPP25, DDX3Y/DDX3X) show up in these single-gene CRISPR data as CONDITIONAL dependencies: dependency on gene X is stronger in lines  | proposed |\n| `1689a4c6` | **proposed** | H-CORE: A subset of genes with strong dependency in some cancer lines are NOT core-essential (outside CEGv2/DepMap common-essential sets, with a bimodal or skewed per-line dependency distribution rather than a uniform one), and their selectivity is explained by lineage, mutation, expression or copy- | proposed |\n| `d5d76d0d` | **proposed** | H-CNRECHECK: The prior round's refuted/unresolved copy-number findings (run 9 H-R2: CN-dependency signal largely regional; H-CNART: possible CRISPR cutting artefact) are re-checked here. Prediction: after residualising per-gene dependency on arm/segment-level copy number, (i) the excess co-dependenc | proposed |\n| `fbf8ae6b` | **proposed** | H1: A broad set of selective (non-core-essential) single-gene dependencies identified on the 165 public lines (SD above NEGv1 90th pct, tail of lines < -0.5, not pan-essential, not CEGv2) and their lineage / SELF-expression / SELF-CN conditions replicate on held-out lines with the same sign at a rat | proposed |\n| `ed5c5a45` | **proposed** | H2: Some KEGG/Reactome or public-line co-dependency gene sets show selective, lineage-conditional, or expression/CN-conditional mean dependency where most member genes individually do not reach significance (polygenic small-effect signal). These set claims replicate on held-out lines above size/expr | proposed |\n| `62b58546` | **testing** | H3: Published synthetic-lethal / paralog-buffering pairs (e.g. ARID1A-ARID1B, SMARCA2-SMARCA4, ENO1-ENO2, ME2-ME3, VPS4A-VPS4B, RPP25-RPP25L, PRMT5-MTAP) show up in these single-knockout data as CONDITIONAL associations: the dependency of gene1 is stronger when the partner's expression or copy numbe | proposed → testing |\n| `f9a87601` | **testing** | H4: Co-dependency pairs/modules among the candidate genes, found on the public lines (Pearson of copy-number-residualised effects, excluding same-chromosome pairs within 10 Mb and CEGv2 genes), replicate on held-out lines after lineage and screen-quality (q) adjustment at a rate above q-loading-matc | proposed → testing |\n| `12fb514c` | **testing** | H-B1 (polygenic conditional sets): some KEGG/Reactome sets or public-line co-dependency modules (non-CEGv2, CN-residualised, not arm-dominated) have mean dependency associated with an activation-proxy condition gene (expression or CN gain; raw AND within-lineage) beyond property-matched random sets, | proposed → testing |\n| `1ee9e095` | **refuted** | H-B2: set-level aggregation gives a higher excess split-half reproduction (reproduced minus matched-random) than per-gene analysis for EACH of the expr-, lineage- and CN-conditional claim types on the public lines. | proposed → refuted |\n| `6be28227` | **refuted** | H-B3 (polygenic selectivity sets): some KEGG/Reactome sets or public-line co-dependency modules are selective at the set-mean level even after removing every individually selective member. | proposed → refuted |\n| `9bf5a0f2` | **abandoned** | H-B4: on the public lines, the number of competitive set-level discoveries conditional on a condition gene's copy number exceeds what permutation of line labels produces. | proposed → abandoned |\n| `5f41c0cf` | **supported** | H-R1 (artefact): split-half / held-out replication of codependency correlations does not by itself discriminate shared biology from technical structure: top pairs among non-expressed x non-expressed genes replicate across public split halves at a rate comparable (~1.0) to the candidate codep screen. | proposed → supported |\n| `2fd6d7de` | **supported** | H-R2 (artefact/specificity): Kind-B set_cn associations conditioned on E2F3, SKP2, MDM2 and MYC copy number are regional-segment or gain-subset associations, not gene-specific effects of the named gene. | proposed → supported |\n| `ee92e5ac` | **supported** | H-R3 (artefact): the Kind-B potassium-channel set associations (set claims #11/#22 in p_6363d73f) and some on/off expression conditions are not graded biological dependencies; the K-channel signal rests on mostly unexpressed members with near-zero mean knockout effect and is likely technical or conf | proposed → supported |\n\n### A.2 Measurements\n\n| Candidate | Agent | Stage | Score |\n|---|---|---|---|\n| `5e4aca6d` | baseline | screening | 0.33889 |\n| `5e4aca6d` | baseline | promoted | 0.33889 |\n| `8da3eaa1` | 9bd04f31 | screening | -0.014821 |\n| `5226ee0f` | 9bd04f31 | screening | not scored (wrong_format) |\n| `74c11c77` | 9bd04f31 | screening | 0.19206 |\n| `38924bdb` | 9bd04f31 | screening | not scored (wrong_format) |\n| `75d1640c` | 9bd04f31 | screening | 0.38713 |\n| `75d1640c` | 9bd04f31 | promoted | 0.38713 |\n| `5e4aca6d` | baseline | verified | 0.41969 |\n| `75d1640c` | 9bd04f31 | verified | 0.45397 |\n\n### A.3 Team\n\n| Agent | Role | Turns | Task |\n|---|---|---|---|\n| pervisor | supervisor | 174 | OBJECTIVE FOR THIS ROUND, set by the sponsor's domain expert. It overrides any wording below that suggests the aim is a better model score.  The aim is NOT to r |\n| 57fcaf29 | designer | 95 | DESIGN PHASE, protocol designer (lead). Read the campaign goal carefully (candidate gene list A/B + interactions; evaluation CHECKS the list, it is not a score  |\n| 3ff73736 | designer | 16 | DESIGN PHASE, data-acquisition designer. You support the lead protocol designer (a_b6eeb862a9703927e233809d57fcaf29), who owns protocol/. Your job: (1) Use the  |\n| f006336a | reviewer | 126 | DESIGN PHASE, protocol reviewer. The lead protocol designer is a_b6eeb862a9703927e233809d57fcaf29 (owns protocol/). The data-acquisition designer is a_a4cef7855 |\n| 9bd04f31 | implementer | 165 | IMPLEMENTER: INTEGRATION (rules fixed now, before any combined screen; never prune, reorder or add to move the score). Build ONE solution.py that writes output/ |\n| 5b7171ac | analyst | 123 | Kind-B (polygenic / activation-proxy) candidate analysis. Research phase: you see only /public (read /public/README.md first; also /public/prior_work for previo |\n| 52e79ae9 | analyst | 104 | Interactions among candidates (research phase; data only at /public; read /public/README.md, /public/prior_work, /public/external first). Using ONLY the 165 pub |\n| 3baa74a6 | reviewer | 106 | REVIEWER (research phase). Attack the candidate lists before they are integrated. Do NOT screen, and do not prune or reorder anything on a screen score. Use ins |\n| dd68d89d | analyst | 129 | REPORT WRITER (research phase; public 165 lines only, nothing has been tested on held-out lines yet). Build the paper-style deliverable in your workspace under  |\n| e128fae9 | analyst | 48 | EVIDENCE ATLAS ANALYST (research phase; public data only at /public; no network). Goal: build a per-gene normal-tissue / mammalian-phenotype / published-evidenc |\n| ae215b73 | reviewer | 170 | NUMBERS-AUDIT REVIEWER (research phase; public data only at /public; no network; do NOT screen). Check that the draft report agrees with its sources. Report: in |\n| ae0865bb | analyst | 106 | NESTED-REPLICATION ANALYST (research phase; public data only at /public; no network; do NOT screen; publish your results with the publish action when done, then |\n| 4745d315 | implementer | 269 | BUILD THE INTEGRATED FINAL CANDIDATE (research phase, public data only). Why: the selected candidate p_bdbe413573e842c1b085522575d1640c has no sets.tsv. That me |\n| fa5eb457 | reviewer | 203 | RECONCILIATION TASK (research phase; public data only; do NOT screen; no candidate or claims change). Selected candidate p_bdbe413573e842c1b085522575d1640c has  |\n| 7_writer | writer | 13 | Write the paper-style report of this campaign (see task_contract.report_contract). |\n\n### A.4 Retired agents\n\n- 57fcaf29: Design phase complete; agent saw unsplit materials\n- 3ff73736: Design phase complete; agent saw unsplit materials\n- f006336a: Design phase complete; agent saw unsplit materials\n- 5b7171ac: Kind-B analysis is complete: final snapshot p_6363d73f published, H-B2 and H-B3 refuted, H-B4 abandoned. Its tables will be integrated by implementer a_0a802bc0. Retiring the agent; the route has not failed.\n- ae0865bb: Nested-replication task is complete (msg84). The analyst published p_d3a0854f104147e25934259417573236 with fixed-claim and fully nested public-split results, a re-implementation check and permutation calibration. No further work is assigned to this agent; the revision writer a_7caa898a will integrat\n\nFull records: hypotheses.json, experiments.jsonl, actions.jsonl, messages.jsonl, measurements.json, events.jsonl, cost.json.\n",
+ "research": {
+  "agents": [
+   {
+    "id": "a_1fb28abe47c84e1996cbe0979e370fd7_supervisor",
+    "role": "supervisor",
+    "state": "done",
+    "task": "OBJECTIVE FOR THIS ROUND, set by the sponsor's domain expert. It overrides any wording below that suggests the aim is a better model score.\n\nThe aim is NOT to raise a prediction score on this database. The aim is a CANDIDATE GENE LIST, with the evidence behind each entry, and an analysis of how the candidates may interact. Two kinds of candidate are wanted:\n(A) Cancer dependency factors: genes who",
+    "turns": 174
+   },
+   {
+    "id": "a_b6eeb862a9703927e233809d57fcaf29",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "DESIGN PHASE, protocol designer (lead). Read the campaign goal carefully (candidate gene list A/B + interactions; evaluation CHECKS the list, it is not a score to maximise). Steps: (1) Use the run action to explore /materials: list files, shapes of dependency (Avana CERES, 337 lines?), expression, copy number, mutation, annotation; read /materials/prior_round/SEED.json, its hypotheses (refuted fir",
+    "turns": 95
+   },
+   {
+    "id": "a_a4cef7855b3b07c5703479c73ff73736",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "DESIGN PHASE, data-acquisition designer. You support the lead protocol designer (a_b6eeb862a9703927e233809d57fcaf29), who owns protocol/. Your job: (1) Use the run action to inventory /materials/earlier_round_data/MANIFEST.json and /materials/prior_round/SEED.json, and list what is already present (KEGG, Reactome, STRING, GTEx, HPA, MGI, Open Targets, ChEMBL, HGNC, NCBI, PubMed). Do NOT re-fetch a",
+    "turns": 16
+   },
+   {
+    "id": "a_dbe31f3ff81517799a96ff49f006336a",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "DESIGN PHASE, protocol reviewer. The lead protocol designer is a_b6eeb862a9703927e233809d57fcaf29 (owns protocol/). The data-acquisition designer is a_a4cef7855b3b07c5703479c73ff73736 (data/SOURCES.md). The goal this round is a CANDIDATE GENE LIST (A: selective, non-core-essential dependencies; B: polygenic small-effect genes whose activation proxies (expression, CN gain) go with dependency) plus ",
+    "turns": 126
+   },
+   {
+    "id": "a_0a802bc0860e7f84d7b469879bd04f31",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "IMPLEMENTER: INTEGRATION (rules fixed now, before any combined screen; never prune, reorder or add to move the score). Build ONE solution.py that writes output/claims.tsv with columns kind, claim_type, genes, condition, sign, tier. It must use only the scored types: lineage, expr, cond_expr, cond_cn, codep, set_lineage, set_expr. Sources (read them with inspect {candidate:id, path:...} and copy th",
+    "turns": 165
+   },
+   {
+    "id": "a_2025d2dd93c2ffc62a80aad75b7171ac",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "Kind-B (polygenic / activation-proxy) candidate analysis. Research phase: you see only /public (read /public/README.md first; also /public/prior_work for previous round's hypotheses, which are prior work to check, not premises). Work in /work; put large data in scratch/ or output/. Use the run action to execute Python.\nGoal: find gene SETS (KEGG/Reactome from /public/external, plus data-driven co-",
+    "turns": 123
+   },
+   {
+    "id": "a_3c185519191cef97757e9c1e52e79ae9",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "Interactions among candidates (research phase; data only at /public; read /public/README.md, /public/prior_work, /public/external first). Using ONLY the 165 public input lines, build a candidate interaction table. (1) Co-dependency: Pearson of gene effects after regressing each on its own copy number, also within-lineage and partial on lineage + a screen-quality axis q (per-line mean within-gene p",
+    "turns": 104
+   },
+   {
+    "id": "a_14ded01a5ec9a895aaef37473baa74a6",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "REVIEWER (research phase). Attack the candidate lists before they are integrated. Do NOT screen, and do not prune or reorder anything on a screen score. Use inspect {candidate:id} and inspect {candidate:id, path:...} to read: (1) Kind-B published snapshot p_6363d73f2c065d402dd7d1dada443b35. Read reports/kindB.md and results/claims_kindB_evalformat.tsv (25 set claims: set_expr 12, set_cn 6, set_lin",
+    "turns": 106
+   },
+   {
+    "id": "a_3c5b589034711b4101a537c7dd68d89d",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "REPORT WRITER (research phase; public 165 lines only, nothing has been tested on held-out lines yet). Build the paper-style deliverable in your workspace under report/ and publish it with the publish action. Do NOT screen anything.\n\nSources: use inspect {candidate:id, path:...} to read these published snapshots and copy what you need into data/. Record each snapshot id and the sha256 of every copi",
+    "turns": 129
+   },
+   {
+    "id": "a_dc54819d3224e2b62710afb1e128fae9",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "EVIDENCE ATLAS ANALYST (research phase; public data only at /public; no network). Goal: build a per-gene normal-tissue / mammalian-phenotype / published-evidence atlas for the selected candidate list. Inputs: inspect the published snapshot p_322b7d0226b9d45250287a4a749d12f0 (results/claims_part1.tsv, claims_part2.tsv: 285 claim rows, 209 genes; results/sets_unchecked.tsv: 19 set claims) and use /p",
+    "turns": 48
+   },
+   {
+    "id": "a_6647fd7e4b5d4a4898a01074ae215b73",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "NUMBERS-AUDIT REVIEWER (research phase; public data only at /public; no network; do NOT screen). Check that the draft report agrees with its sources. Report: inspect published snapshot p_18650be4c331ed46cebe2eb5f5443760 (report/paper.md, candidates_table.tsv, interactions_table.tsv, negatives.md, manifest.md, limitations.md, data/). Sources to check against: selected candidate files in readable sn",
+    "turns": 170
+   },
+   {
+    "id": "a_0de32390a3bdcb1fea3a39f7ae0865bb",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "NESTED-REPLICATION ANALYST (research phase; public data only at /public; no network; do NOT screen; publish your results with the publish action when done, then finish). Purpose: give per-claim public-only replication evidence for the SELECTED candidate list, so tiers can rest on more than in-sample fits. Inputs: inspect published snapshot p_322b7d0226b9d45250287a4a749d12f0 (results/claims_part1.t",
+    "turns": 106
+   },
+   {
+    "id": "a_7caa898afa837612e3de266c4745d315",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "BUILD THE INTEGRATED FINAL CANDIDATE (research phase, public data only). Why: the selected candidate p_bdbe413573e842c1b085522575d1640c has no sets.tsv. That means the Kind-B set hypotheses H2 (h_a8cfd03125394435bb586b2ced5c5a45) and H-B1 (h_4b9bc67879f840e5b739f7bf12fb514c) can never be checked on held-out lines, even though the deliverable requires Kind-B candidates. The fix is for coverage. It ",
+    "turns": 269
+   },
+   {
+    "id": "a_9bc7becf5345952453267637fa5eb457",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "RECONCILIATION TASK (research phase; public data only; do NOT screen; no candidate or claims change). Selected candidate p_bdbe413573e842c1b085522575d1640c has 285 claim rows. Its public screen reported 283 scored, n_F1=67 and n_F3=109, against row counts of 77 F1 rows and 126 F3 rows. Use the inspect action on p_bdbe413 and read /public/README.md and the contract rules. Find out which rows the ev",
+    "turns": 203
+   },
+   {
+    "id": "a_1fb28abe47c84e1996cbe0979e370fd7_writer",
+    "role": "writer",
+    "state": "done",
+    "task": "Write the paper-style report of this campaign (see task_contract.report_contract).",
+    "turns": 13
+   }
+  ],
+  "artifacts": [
+   "Candidate gene list.md",
+   "Candidate interaction analysis.md",
+   "Complete research audit trail.md",
+   "Data source and version manifest.md",
+   "Evidence gaps and unresolved scientific questions.md",
+   "Expert review package.md",
+   "Gene and pathway evidence atlas.md",
+   "Published genetic interaction and drug-target evidence review.md",
+   "Reproducible computational pipeline.md",
+   "Research protocol.md",
+   "Scientific research report.md",
+   "Statistical validation report.md",
+   "Uncertainty and limitations report.md",
+   "candidate_gene_table_public_evidence.tsv",
+   "cn_control_classes.tsv",
+   "deliverables.md",
+   "evidence_A_per_gene.tsv",
+   "evidence_not_checked_part1.tsv",
+   "evidence_not_checked_part2.tsv",
+   "evidence_not_checked_part3.tsv",
+   "interaction_claims.tsv",
+   "interaction_tiers.tsv",
+   "internal_replication_public_splits.tsv",
+   "kindB_selectivity_claims_public_only.tsv",
+   "kindB_set_and_member_claims_public_only.tsv",
+   "pipeline_data_provenance.md",
+   "pipeline_solution_py.txt",
+   "selected_candidate_claims_p_bdbe4135.tsv",
+   "selfcn_neighbour_control.tsv"
+  ],
+  "benchmark": {
+   "baseline": 0.41969335907234234,
+   "direction": "maximize",
+   "heldout": {
+    "F3_raw_only_delta": 0.6528975535168196,
+    "codep_pcresid_delta": 0.8149197278911565,
+    "delta_B": 0.7825625,
+    "delta_F1_A_pergene": 0.5,
+    "delta_F3_conditional": 0.5122805810397554,
+    "delta_F4_codep": 0.8036020408163266,
+    "frac_reproduced": 0.7268139425198168,
+    "max_claims_per_condition_gene": 5,
+    "n_F1_A_pergene": 67,
+    "n_F2_B_set": 0,
+    "n_F3_conditional": 109,
+    "n_claims": 285,
+    "n_codep_modules": 35,
+    "n_rejected": 2,
+    "n_rejected_core": 0,
+    "n_rejected_proximal": 2,
+    "n_scored": 283,
+    "n_unscorable": 0,
+    "null_mean": 0.12151973523445618,
+    "null_sd": 0.017212334774534575,
+    "p_empirical": 0.004975124378109453,
+    "z": 26.37472843810034
+   },
+   "heldoutBaseline": {
+    "F2_B_drop2_delta": 0.4656060606060606,
+    "F3_raw_only_delta": 0.6091666666666666,
+    "codep_pcresid_delta": 0.616677271120537,
+    "delta_B": 0.4225396825396825,
+    "delta_F1_A_pergene": 0.1767,
+    "delta_F2_B_set": 0.45909090909090905,
+    "delta_F3_conditional": 0.45895833333333336,
+    "delta_F4_codep": 0.5840241938651269,
+    "frac_reproduced": 0.5849053030303031,
+    "max_claims_per_condition_gene": 3,
+    "n_F1_A_pergene": 150,
+    "n_F2_B_set": 11,
+    "n_F3_conditional": 48,
+    "n_claims": 470,
+    "n_codep_modules": 9,
+    "n_rejected": 1,
+    "n_rejected_core": 1,
+    "n_rejected_proximal": 0,
+    "n_scored": 469,
+    "n_unscorable": 0,
+    "null_mean": 0.16521194395796068,
+    "null_sd": 0.036935271371479776,
+    "p_empirical": 0.004975124378109453,
+    "z": 11.3629423444934
+   },
+   "measurements": [
+    {
+     "candidate": "p_62e2142a2a",
+     "hyp": "baseline",
+     "metrics": {
+      "F2_B_drop2_delta": 0.4738636363636363,
+      "F3_raw_only_delta": 0.5064583333333333,
+      "codep_pcresid_delta": 0.6654857429009071,
+      "delta_B": 0.40928571428571425,
+      "delta_F1_A_pergene": 0.12843333333333334,
+      "delta_F2_B_set": 0.33409090909090905,
+      "delta_F3_conditional": 0.29833333333333334,
+      "delta_F4_codep": 0.5946958092769332,
+      "frac_reproduced": 0.4996022727272727,
+      "max_claims_per_condition_gene": 3,
+      "n_F1_A_pergene": 150,
+      "n_F2_B_set": 11,
+      "n_F3_conditional": 48,
+      "n_claims": 470,
+      "n_codep_modules": 9,
+      "n_rejected": 1,
+      "n_rejected_core": 1,
+      "n_rejected_proximal": 0,
+      "n_scored": 469,
+      "n_unscorable": 0,
+      "null_mean": 0.16071392646864546,
+      "null_sd": 0.03333381622217047,
+      "p_empirical": 0.004975124378109453,
+      "z": 10.166503109032895
+     },
+     "score": 0.33888834625862724,
+     "stage": "screening",
+     "t": 3205
+    },
+    {
+     "candidate": "p_62e2142a2a",
+     "hyp": "baseline",
+     "metrics": {
+      "F2_B_drop2_delta": 0.4738636363636363,
+      "F3_raw_only_delta": 0.5064583333333333,
+      "codep_pcresid_delta": 0.6654857429009071,
+      "delta_B": 0.40928571428571425,
+      "delta_F1_A_pergene": 0.12843333333333334,
+      "delta_F2_B_set": 0.33409090909090905,
+      "delta_F3_conditional": 0.29833333333333334,
+      "delta_F4_codep": 0.5946958092769332,
+      "frac_reproduced": 0.4996022727272727,
+      "max_claims_per_condition_gene": 3,
+      "n_F1_A_pergene": 150,
+      "n_F2_B_set": 11,
+      "n_F3_conditional": 48,
+      "n_claims": 470,
+      "n_codep_modules": 9,
+      "n_rejected": 1,
+      "n_rejected_core": 1,
+      "n_rejected_proximal": 0,
+      "n_scored": 469,
+      "n_unscorable": 0,
+      "null_mean": 0.16071392646864546,
+      "null_sd": 0.03333381622217047,
+      "p_empirical": 0.004975124378109453,
+      "z": 10.166503109032895
+     },
+     "score": 0.33888834625862724,
+     "stage": "promoted",
+     "t": 3217
+    },
+    {
+     "candidate": "p_438581baab",
+     "hyp": "H-003",
+     "metrics": {
+      "F3_raw_only_delta": -0.045714285714285714,
+      "codep_pcresid_delta": -0.04666666666666666,
+      "delta_B": -0.025000000000000022,
+      "delta_F3_conditional": -0.024285714285714285,
+      "delta_F4_codep": -0.034999999999999976,
+      "frac_reproduced": 0.08333333333333333,
+      "max_claims_per_condition_gene": 1,
+      "n_F1_A_pergene": 6,
+      "n_F2_B_set": 3,
+      "n_F3_conditional": 14,
+      "n_claims": 47,
+      "n_codep_modules": 6,
+      "n_rejected": 1,
+      "n_rejected_core": 1,
+      "n_rejected_proximal": 0,
+      "n_scored": 29,
+      "n_unscorable": 0,
+      "null_mean": 0.11297619047619045,
+      "null_sd": 0.03425360050826358,
+      "p_empirical": 0.845771144278607,
+      "z": -0.4326969530649176
+     },
+     "score": -0.014821428571428565,
+     "stage": "screening",
+     "t": 6381
+    },
+    {
+     "candidate": "p_936e27aac9",
+     "hyp": "H-004",
+     "metrics": {
+      "max_claims_per_condition_gene": 0,
+      "n_F1_A_pergene": 0,
+      "n_F2_B_set": 0,
+      "n_F3_conditional": 0,
+      "n_claims": 63,
+      "n_codep_modules": 0,
+      "n_rejected": 0,
+      "n_rejected_core": 0,
+      "n_rejected_proximal": 0,
+      "n_scored": 0,
+      "n_unscorable": 0
+     },
+     "stage": "screening",
+     "t": 6511
+    },
+    {
+     "candidate": "p_f1d1172a93",
+     "hyp": "H-007",
+     "metrics": {
+      "F3_raw_only_delta": 0.5038613861386139,
+      "delta_F1_A_pergene": 0.3793283582089553,
+      "delta_F3_conditional": 0.3889108910891089,
+      "frac_reproduced": 0.44794591399438455,
+      "max_claims_per_condition_gene": 5,
+      "n_F1_A_pergene": 67,
+      "n_F2_B_set": 0,
+      "n_F3_conditional": 101,
+      "n_claims": 178,
+      "n_codep_modules": 0,
+      "n_rejected": 0,
+      "n_rejected_core": 0,
+      "n_rejected_proximal": 0,
+      "n_scored": 178,
+      "n_unscorable": 0,
+      "null_mean": 0.06382628934535245,
+      "null_sd": 0.008639254775238215,
+      "p_empirical": 0.004975124378109453,
+      "z": 22.231062437815453
+     },
+     "score": 0.19205981232451605,
+     "stage": "screening",
+     "t": 7592
+    },
+    {
+     "candidate": "p_9fd84a6e1f",
+     "hyp": "H-009",
+     "metrics": {
+      "max_claims_per_condition_gene": 0,
+      "n_F1_A_pergene": 0,
+      "n_F2_B_set": 0,
+      "n_F3_conditional": 0,
+      "n_claims": 43,
+      "n_codep_modules": 0,
+      "n_rejected": 0,
+      "n_rejected_core": 0,
+      "n_rejected_proximal": 0,
+      "n_scored": 0,
+      "n_unscorable": 0
+     },
+     "stage": "screening",
+     "t": 7824
+    },
+    {
+     "candidate": "p_bdbe413573",
+     "hyp": "H-015",
+     "metrics": {
+      "F3_raw_only_delta": 0.5248256880733945,
+      "codep_pcresid_delta": 0.8431972789115646,
+      "delta_B": 0.7924374999999999,
+      "delta_F1_A_pergene": 0.3793283582089553,
+      "delta_F3_conditional": 0.39561009174311934,
+      "delta_F4_codep": 0.7735714285714286,
+      "frac_reproduced": 0.6148349558454994,
+      "max_claims_per_condition_gene": 5,
+      "n_F1_A_pergene": 67,
+      "n_F2_B_set": 0,
+      "n_F3_conditional": 109,
+      "n_claims": 285,
+      "n_codep_modules": 35,
+      "n_rejected": 2,
+      "n_rejected_core": 0,
+      "n_rejected_proximal": 2,
+      "n_scored": 283,
+      "n_unscorable": 0,
+      "null_mean": 0.09866499633766508,
+      "null_sd": 0.01686652612304063,
+      "p_empirical": 0.004975124378109453,
+      "z": 22.95241277348972
+     },
+     "score": 0.3871274696308758,
+     "stage": "screening",
+     "t": 9779
+    },
+    {
+     "candidate": "p_bdbe413573",
+     "hyp": "H-015",
+     "metrics": {
+      "F3_raw_only_delta": 0.5248256880733945,
+      "codep_pcresid_delta": 0.8431972789115646,
+      "delta_B": 0.7924374999999999,
+      "delta_F1_A_pergene": 0.3793283582089553,
+      "delta_F3_conditional": 0.39561009174311934,
+      "delta_F4_codep": 0.7735714285714286,
+      "frac_reproduced": 0.6148349558454994,
+      "max_claims_per_condition_gene": 5,
+      "n_F1_A_pergene": 67,
+      "n_F2_B_set": 0,
+      "n_F3_conditional": 109,
+      "n_claims": 285,
+      "n_codep_modules": 35,
+      "n_rejected": 2,
+      "n_rejected_core": 0,
+      "n_rejected_proximal": 2,
+      "n_scored": 283,
+      "n_unscorable": 0,
+      "null_mean": 0.09866499633766508,
+      "null_sd": 0.01686652612304063,
+      "p_empirical": 0.004975124378109453,
+      "z": 22.95241277348972
+     },
+     "score": 0.3871274696308758,
+     "stage": "promoted",
+     "t": 9984
+    },
+    {
+     "candidate": "p_62e2142a2a",
+     "hyp": "baseline",
+     "metrics": {
+      "F2_B_drop2_delta": 0.4656060606060606,
+      "F3_raw_only_delta": 0.6091666666666666,
+      "codep_pcresid_delta": 0.616677271120537,
+      "delta_B": 0.4225396825396825,
+      "delta_F1_A_pergene": 0.1767,
+      "delta_F2_B_set": 0.45909090909090905,
+      "delta_F3_conditional": 0.45895833333333336,
+      "delta_F4_codep": 0.5840241938651269,
+      "frac_reproduced": 0.5849053030303031,
+      "max_claims_per_condition_gene": 3,
+      "n_F1_A_pergene": 150,
+      "n_F2_B_set": 11,
+      "n_F3_conditional": 48,
+      "n_claims": 470,
+      "n_codep_modules": 9,
+      "n_rejected": 1,
+      "n_rejected_core": 1,
+      "n_rejected_proximal": 0,
+      "n_scored": 469,
+      "n_unscorable": 0,
+      "null_mean": 0.16521194395796068,
+      "null_sd": 0.036935271371479776,
+      "p_empirical": 0.004975124378109453,
+      "z": 11.3629423444934
+     },
+     "score": 0.41969335907234234,
+     "stage": "verified",
+     "t": 44728
+    },
+    {
+     "candidate": "p_bdbe413573",
+     "hyp": "H-015",
+     "metrics": {
+      "F3_raw_only_delta": 0.6528975535168196,
+      "codep_pcresid_delta": 0.8149197278911565,
+      "delta_B": 0.7825625,
+      "delta_F1_A_pergene": 0.5,
+      "delta_F3_conditional": 0.5122805810397554,
+      "delta_F4_codep": 0.8036020408163266,
+      "frac_reproduced": 0.7268139425198168,
+      "max_claims_per_condition_gene": 5,
+      "n_F1_A_pergene": 67,
+      "n_F2_B_set": 0,
+      "n_F3_conditional": 109,
+      "n_claims": 285,
+      "n_codep_modules": 35,
+      "n_rejected": 2,
+      "n_rejected_core": 0,
+      "n_rejected_proximal": 2,
+      "n_scored": 283,
+      "n_unscorable": 0,
+      "null_mean": 0.12151973523445618,
+      "null_sd": 0.017212334774534575,
+      "p_empirical": 0.004975124378109453,
+      "z": 26.37472843810034
+     },
+     "score": 0.4539706554640205,
+     "stage": "verified",
+     "t": 44740
+    }
+   ],
+   "metricText": "CHECK, not a target: mean over claim families (F1 per-gene A dependency/lineage/expr/CN; F2 B gene-set; F3 conditional on another gene's expr/CN; F4 co-dependency) of [fraction of claims, fixed on public lines, that reproduce in the evaluated lines with the same sign at one-sided p<0.05 (expr/CN: raw AND within-lineage; codep: raw, within-lineage AND partial on lineage+screen-quality q)] minus the same fraction for 200 matched random replacements (50-NN on mean dependency, SD, expression). Core-essential genes rejected; same-arm sets rejected; caps 400 genes, 600 interactions, 200 sets, 2000 rows; family needs >=10 claims (codep >=5 components).",
+   "score": 0.4539706554640205
+  },
+  "caveats": [],
+  "figures": [
+   "mean_vs_sd.png",
+   "nested_replication.png",
+   "public_screen_family_deltas.png",
+   "sd_distribution.png"
+  ],
+  "ledger": [
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Prior round (run 9) found <half of 500 selective genes have a single determinant (H-E); one reading is polygenic small-effect selectivity that per-gene tests are underpowered to detect. Prior H-R2/H-CNART: CN signal largely regional, possible cutting artefact, so proximity control is required.",
+      "state": "proposed",
+      "t": 38
+     }
+    ],
+    "id": "h_9e95a9df7ce040349976ac95ad93505d",
+    "rationale": "Prior round (run 9) found <half of 500 selective genes have a single determinant (H-E); one reading is polygenic small-effect selectivity that per-gene tests are underpowered to detect. Prior H-R2/H-CNART: CN signal largely regional, possible cutting artefact, so proximity control is required.",
+    "state": "proposed",
+    "statement": "H-SET: Gene-set (KEGG/Reactome pathway and data-driven co-dependency module) aggregate dependency scores show selective, lineage- or expression/CN-state-conditional dependency that exceeds size-, expression- and mean-dependency-matched random gene sets, in sets where member genes do not individually reach significance; this signal survives residualisation on arm/segment-level copy number and replicates (same sign) in held-out cell lines.",
+    "testPlan": "On public lines: per-line set scores (mean of member z-scored dependencies, overlap handled by assigning each gene's weight once per set and reporting Jaccard-collapsed sets); competitive null with 1000 matched random sets; condition on lineage, set-member expression (activation proxy) and CN gain; residualise dependency on arm-level CN and exclude same-cytoband module pairs. Name member genes carrying signal (leave-one-out contribution) as (B) candidates. Fix claims and signs on public; frozen evaluator checks same-sign replication on held-out vs matched random lists. Refute if set-level adds nothing beyond per-gene analysis or fails to replicate."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Functional compensation by paralogs is a main published reason single-gene dependencies are weak or selective (DeKegel 2021; De Kegel & Ryan 2019; Dede 2020). Run 9 reported paralog features, but as prediction features and not as conditional claims checked on held-out lines. This is a hypothesis about a combination, not a measurement of one.",
+      "state": "proposed",
+      "t": 49
+     }
+    ],
+    "id": "h_13b145bd5b6a4365944d41f59137cad7",
+    "rationale": "Functional compensation by paralogs is a main published reason single-gene dependencies are weak or selective (DeKegel 2021; De Kegel & Ryan 2019; Dede 2020). Run 9 reported paralog features, but as prediction features and not as conditional claims checked on held-out lines. This is a hypothesis about a combination, not a measurement of one.",
+    "state": "proposed",
+    "statement": "H-PARALOG: For selective (non-core-essential) dependencies with a paralog, the gene's dependency is conditional on its paralog's LOW expression or copy-number loss (e.g. published pairs such as ARID1A/ARID1B, SMARCA2/SMARCA4, ENO1/ENO2, ME2/ME3). The paralog-conditional association, fixed on public lines, reproduces with the same sign in held-out lines more often than size- and property-matched random gene pairs.",
+    "testPlan": "Build a paralog table (Ensembl-derived or earlier_round_data). For each selective gene with a paralog, test dependency vs paralog expression/CN on public lines (lineage covariate, CN residualised). Tier the results. In the held-out evaluation, check same-sign replication against a null of random non-paralog pairs matched on expression and mean dependency."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "The hard constraint forbids summing single-gene scores, but conditional dependency can be tested. Published SL pairs (Behan 2019, Chan 2019 WRN; Kryukov/Mavrakis 2016 MTAP-PRMT5; Hoffman 2014 SMARCA2; Helming 2014 ARID1B; Muller 2012 ENO2; Dey 2017 ME2; Szymanska 2020 VPS4) give an independent external check. Many of them may be underpowered in Avana 2017 with 337 lines, so negative results are expected and must be reported.",
+      "state": "proposed",
+      "t": 62
+     }
+    ],
+    "id": "h_fdd4f916055043e19f43b468a9d8b73a",
+    "rationale": "The hard constraint forbids summing single-gene scores, but conditional dependency can be tested. Published SL pairs (Behan 2019, Chan 2019 WRN; Kryukov/Mavrakis 2016 MTAP-PRMT5; Hoffman 2014 SMARCA2; Helming 2014 ARID1B; Muller 2012 ENO2; Dey 2017 ME2; Szymanska 2020 VPS4) give an independent external check. Many of them may be underpowered in Avana 2017 with 337 lines, so negative results are expected and must be reported.",
+    "state": "proposed",
+    "statement": "H-SL: Published synthetic-lethal / paralog-buffering pairs (e.g. SMARCA2|SMARCA4-loss, ARID1B|ARID1A, ENO2|ENO1, ME2|ME3, VPS4A|VPS4B, PRMT5|MTAP-loss, WRN|MSI, RPP25L|RPP25, DDX3Y|DDX3X) show up in these single-gene CRISPR data as CONDITIONAL dependencies: dependency on gene X is stronger in lines with low expression, copy-number loss or LoF mutation of partner Y. The sign is fixed on public lines and replicates in held-out lines more often than in partner-shuffled, size-matched random pairs. This is a test of conditional association, NOT a measurement of combinatorial knockout or synthetic lethality.",
+    "testPlan": "Curate the published pairs with citations, map them through HGNC, and keep only pairs whose partner state is measurable (expression, CN or mutation) in /public. On public lines, estimate the effect: the difference in X dependency between partner-low and partner-high lines (or the partner-state coefficient in a regression with lineage as covariate), with a bootstrap CI. Fix the sign. The frozen evaluator checks same-sign replication on held-out lines against a null of random partner genes matched for expression and variance. Refute a pair if it fails on held-out; report the fraction of pairs that hold up."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "The task (A) asks for selective dependencies separated from core-essential genes. Core-essential genes (Hart 2017 CEGv2) show low variance across lines, so any 'selectivity' they show comes from the screen's noise or its scale. The held-out check guards against the winner's curse when public lines are used to select which genes count as selective.",
+      "state": "proposed",
+      "t": 75
+     }
+    ],
+    "id": "h_30accc0bf7fa4936b8ba7e831689a4c6",
+    "rationale": "The task (A) asks for selective dependencies separated from core-essential genes. Core-essential genes (Hart 2017 CEGv2) show low variance across lines, so any 'selectivity' they show comes from the screen's noise or its scale. The held-out check guards against the winner's curse when public lines are used to select which genes count as selective.",
+    "state": "proposed",
+    "statement": "H-CORE: A subset of genes with strong dependency in some cancer lines are NOT core-essential (outside CEGv2/DepMap common-essential sets, with a bimodal or skewed per-line dependency distribution rather than a uniform one), and their selectivity is explained by lineage, mutation, expression or copy-number state. Per gene, the selectivity claim fixed on the public lines (which lines or condition are dependent, and the sign) reproduces in held-out lines more often than for size-, expression- and mean-dependency-matched random genes. Normal-tissue expression (GTEx/HPA) and mouse phenotype (MGI) are annotations only. A low or absent value is missing data, not evidence of safety.",
+    "testPlan": "Compute per-gene selectivity statistics on public lines: skewness, LRT normal vs skewed-t, the fraction of lines below -0.5, and the variance after removing the lineage effect. Exclude CEGv2/common essentials as a separate tier. For each candidate, fix the best single condition (lineage, LoF mutation, its own expression or CN, or another gene's state) and its sign on public lines. The frozen evaluator re-tests the claim on held-out lines and compares against matched random genes. Annotate with GTEx/HPA/MGI from earlier_round_data, following the cross-database normalisation rules."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Run 9 could not separate regional CN biology from cutting artefact. Proximity-driven pseudo-modules would contaminate (B) module candidates, and CN gain is one of the two activation proxies. Checking the prior team's reasoning against an independent split is worth more than re-proposing it.",
+      "state": "proposed",
+      "t": 87
+     }
+    ],
+    "id": "h_ef2946b5be254f74b1f7b72ed5d76d0d",
+    "rationale": "Run 9 could not separate regional CN biology from cutting artefact. Proximity-driven pseudo-modules would contaminate (B) module candidates, and CN gain is one of the two activation proxies. Checking the prior team's reasoning against an independent split is worth more than re-proposing it.",
+    "state": "proposed",
+    "statement": "H-CNRECHECK: The prior round's refuted/unresolved copy-number findings (run 9 H-R2: CN-dependency signal largely regional; H-CNART: possible CRISPR cutting artefact) are re-checked here. Prediction: after residualising per-gene dependency on arm/segment-level copy number, (i) the excess co-dependency between same-cytoband gene pairs over distant pairs drops by at least half, and (ii) gene-specific CN-gain-associated dependencies (B-candidate proxy) that survive residualisation replicate with the same sign in held-out lines more often than matched random genes. If CERES already corrects for cutting effects in this release, same-locus excess co-dependency should be small even before residualisation.",
+    "testPlan": "On public lines: compute co-dependency for gene pairs binned by genomic distance (same cytoband / same arm / different chromosome), before and after regressing out arm-level and segment-level CN; report the survival fraction of modules. For CN-gain-dependency associations, fix the sign on public lines with lineage as covariate and have the frozen evaluator check same-sign replication on held-out lines against expression- and mean-dependency-matched random genes. Refute (i) if the same-locus excess persists after residualisation, and refute (ii) if replication does not exceed the null."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Known oncogene addictions (KRAS, BRAF, SOX10, MYB, ESR1 etc.) are lineage/state-restricted; CERES 2017 should show selectivity separable from CEGv2 core essentials.",
+      "state": "proposed",
+      "t": 3268
+     }
+    ],
+    "id": "h_6a85d0638885461cb997c875fbf8ae6b",
+    "rationale": "Known oncogene addictions (KRAS, BRAF, SOX10, MYB, ESR1 etc.) are lineage/state-restricted; CERES 2017 should show selectivity separable from CEGv2 core essentials.",
+    "state": "proposed",
+    "statement": "H1: A broad set of selective (non-core-essential) single-gene dependencies identified on the 165 public lines (SD above NEGv1 90th pct, tail of lines < -0.5, not pan-essential, not CEGv2) and their lineage / SELF-expression / SELF-CN conditions replicate on held-out lines with the same sign at a rate above property-matched random genes.",
+    "testPlan": "Kind-A implementer a_0a802bc0 builds claims on public lines only; check public-internal 2-fold replication; frozen evaluator F1 delta (delta_F1_A_pergene) vs matched null on screen and on held-out after finalize. Refuted if delta_F1 <= 0 or within null SD."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Prior round's H-E found that fewer than half of selective genes have a single determinant. One reading of that is polygenic selectivity, which per-gene tests are underpowered to detect. Aggregating to the set level should increase power if that reading is correct.",
+      "state": "proposed",
+      "t": 3277
+     }
+    ],
+    "id": "h_a8cfd03125394435bb586b2ced5c5a45",
+    "rationale": "Prior round's H-E found that fewer than half of selective genes have a single determinant. One reading of that is polygenic selectivity, which per-gene tests are underpowered to detect. Aggregating to the set level should increase power if that reading is correct.",
+    "state": "proposed",
+    "statement": "H2: Some KEGG/Reactome or public-line co-dependency gene sets show selective, lineage-conditional, or expression/CN-conditional mean dependency where most member genes individually do not reach significance (polygenic small-effect signal). These set claims replicate on held-out lines above size/expression/dependency-matched random sets, and the signal survives dropping the 2 strongest members (drop-2).",
+    "testPlan": "Kind-B analyst (a_2025d2dd) scores sets on public lines against competitive matched nulls, excluding same-arm sets and residualising on own-gene CN. It reports overlap handling and the drop-2 diagnostic. Evaluator F2 delta and F2_B_drop2_delta on held-out after finalize. Refuted if the set level adds nothing over per-gene, or if signal is carried by 1-2 genes."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Paralog buffering is the best-documented mechanism of conditional dependency (published CRISPR screens). Loss of the partner through deletion or silencing should be visible as low expression or low CN.",
+      "state": "proposed",
+      "t": 3287
+     },
+     {
+      "by": "analyst",
+      "note": "Public lines only (165); held-out untested, so not marked supported. 30 published pairs, one pre-chosen proxy each (expression or CN; no mutation data): 12 nominal support (expected sign, p<0.05 raw AND within-lineage; nominal, see published_check.tsv for FDR), 10 not supported, 3 raw-only, 4 untestable (gene missing), 1 opposite sign (EP300-CREBBP). Nominally supported include VPS4A-VPS4B (cn), MAGOHB-MAGOH (cn), CDS2-CDS1, MCL1-BCL2L1, ADAR-ISG15, CDK2-CCNE1, SLC16A1-SLC16A3, CTNNB1-AXIN2, UBC-UBB, CNOT7-CNOT8, CDK4-CCND1, GPX4-ZEB1 (several are lineage/state or pathway relations rather than paralog SL). Not supported: SMARCA2-SMARCA4, ENO, ME2-ME3, PRMT5/MTAP, MAT2A/MTAP, STAG1-STAG2. A negative with an expression/CN proxy in this 2017 CERES release does not refute a mutation- or protein-level interaction. Citations were written from memory and need checking against primary sources.",
+      "state": "testing",
+      "t": 7716
+     }
+    ],
+    "id": "h_0a625095155b4ce783c32f7b62b58546",
+    "rationale": "Paralog buffering is the best-documented mechanism of conditional dependency (published CRISPR screens). Loss of the partner through deletion or silencing should be visible as low expression or low CN.",
+    "state": "testing",
+    "statement": "H3: Published synthetic-lethal / paralog-buffering pairs (e.g. ARID1A-ARID1B, SMARCA2-SMARCA4, ENO1-ENO2, ME2-ME3, VPS4A-VPS4B, RPP25-RPP25L, PRMT5-MTAP) show up in these single-knockout data as CONDITIONAL associations: the dependency of gene1 is stronger when the partner's expression or copy number is low (expression/CN proxy only; no mutation data). Some of these pairs replicate on held-out lines with the same sign above matched random pairs. A conditional association is a hypothesis about a combination, not a measurement of one.",
+    "testPlan": "Interactions analyst a_3c185519 tests each published pair on public lines, raw and within-lineage, with a 2-fold internal split; pairs are fixed as cond_expr/cond_cn claims and checked by evaluator F3 (delta_F3_conditional, F3_raw_only_delta). Refuted if F3 delta <= null SD or if most published pairs fail on public data; negatives are reported per pair."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Published co-essentiality maps (e.g. Wainberg et al. 2021 Nat Genet; Pan et al. 2018 Cell Syst) find that protein complexes and pathways co-vary in dependency. However, some codep may come from lineage composition, screen quality or locus/CN cutting artefacts. The prior round could not rule out a CN artefact (its H-CNART).",
+      "state": "proposed",
+      "t": 3298
+     },
+     {
+      "by": "analyst",
+      "note": "Public lines only (165); held-out untested, so not marked supported. 82 codep pairs (36 connected components) after excluding CEGv2 and same-chromosome pairs within 10 Mb (28,517 of 2,505,441 pairs flagged same-locus; FDR<0.05 list 1968 pairs incl. 254 same-locus, 1643 after filtering; label-permutation null mean 4.5). Public split-half replication of the top 50: 1.00 vs 0.19 for random pairs. Counter-evidence on interpretation: a negative control with non-expressed gene pairs also replicates (1.0 top 20, 0.99 top 50), so replication after lineage and q adjustment does not by itself exclude a technical artefact or establish shared biology.",
+      "state": "testing",
+      "t": 7729
+     }
+    ],
+    "id": "h_6e81a35bac0f4eca887e9accf9a87601",
+    "rationale": "Published co-essentiality maps (e.g. Wainberg et al. 2021 Nat Genet; Pan et al. 2018 Cell Syst) find that protein complexes and pathways co-vary in dependency. However, some codep may come from lineage composition, screen quality or locus/CN cutting artefacts. The prior round could not rule out a CN artefact (its H-CNART).",
+    "state": "testing",
+    "statement": "H4: Co-dependency pairs/modules among the candidate genes, found on the public lines (Pearson of copy-number-residualised effects, excluding same-chromosome pairs within 10 Mb and CEGv2 genes), replicate on held-out lines after lineage and screen-quality (q) adjustment at a rate above q-loading-matched random pairs. A replicated pair is a shared-dependency association, not evidence of shared biology and not a combination effect.",
+    "testPlan": "The interactions analyst (a_3c185519) builds codep claims on public lines with locus exclusion, within-lineage and partial-on-q checks, and an internal 2-fold replication. The evaluator then reports F4 delta_F4_codep, codep_pcresid_delta and frac_codep_samelocus on screen and, after finalize, on held-out. Refuted if delta_F4 <= ~0 or within the null SD, or if the signal is confined to same-locus pairs."
+   },
+   {
+    "author": "analyst",
+    "history": [
+     {
+      "by": "analyst",
+      "note": "Sponsor's polygenic reading: many small co-directional member effects are under-powered per gene; aggregation could detect them. Must be tested, not assumed (set means also aggregate screen-quality and lineage structure).",
+      "state": "proposed",
+      "t": 3326
+     },
+     {
+      "by": "analyst",
+      "note": "Public lines only; held-out result pending, so not marked supported. Counts at set x condition level (include overlapping sets): expr competitive 443 vs permutation-null mean 111 (range 58-185); lineage 119 vs 17 (range 8-30); CN 93 vs null median 58 (range 23-100; 1 of 13 permutations >=93, empirical p=2/14=0.14). 31 claims fixed (25 non-SELF), about 20 groups with limited gene overlap. Post-hoc drop of all per-gene-significant members (same discovery lines, so a diagnostic of signal concentration only): 30/31 still pass; MOD_046|expr|ERBB3 is concentrated, not polygenic. Associations with expression/CN proxies; no activation or combination effect was measured.",
+      "state": "testing",
+      "t": 7511
+     }
+    ],
+    "id": "h_4b9bc67879f840e5b739f7bf12fb514c",
+    "rationale": "Sponsor's polygenic reading: many small co-directional member effects are under-powered per gene; aggregation could detect them. Must be tested, not assumed (set means also aggregate screen-quality and lineage structure).",
+    "state": "testing",
+    "statement": "H-B1 (polygenic conditional sets): some KEGG/Reactome sets or public-line co-dependency modules (non-CEGv2, CN-residualised, not arm-dominated) have mean dependency associated with an activation-proxy condition gene (expression or CN gain; raw AND within-lineage) beyond property-matched random sets, while no member passes per-gene FDR; the signal survives removing the 2 strongest members and replicates in held-out public half-splits better than matched null.",
+    "testPlan": "Competitive null (matched on size, mean effect, SD, expression; 50-NN) on Spearman of set mean vs condition gene (restricted pre-specified oncogene/lineage-TF panel + set members, condition gene removed from set); BH-FDR over all set x condition tests; drop-2 diagnostic; whole-pipeline discovery in one lineage-stratified half of the 165 public lines and test in the other, repeated; compare with per-gene discovery rate. Refuted if split-half replication of discovered set claims is not above matched random sets or if signals vanish on drop-2."
+   },
+   {
+    "author": "analyst",
+    "history": [
+     {
+      "by": "analyst",
+      "note": "If conditional selectivity is polygenic, aggregation should replicate better than single-gene tests; the sponsor asks for an honest report if the set level adds nothing.",
+      "state": "proposed",
+      "t": 7270
+     },
+     {
+      "by": "analyst",
+      "note": "Refuted as stated (it required an advantage for EACH of expr, lineage, CN). Public lines only, 6 splits, set minus per-gene excess reproduction: expr +0.004 +/- 0.021 (higher in 3/6 splits), lineage +0.041 +/- 0.030, CN +0.076 +/- 0.041 (higher in 6/6). No expression advantage. The CN advantage does not make the CN discoveries trustworthy: their competitive count is not above the permutation null (see H-B4). The lineage and CN differences are descriptive, from overlapping resplits of the same 165 lines. See reports/kindB.md section 6.",
+      "state": "refuted",
+      "t": 7522
+     }
+    ],
+    "id": "h_bc3c303cafef4f479fd6c2e91ee9e095",
+    "rationale": "If conditional selectivity is polygenic, aggregation should replicate better than single-gene tests; the sponsor asks for an honest report if the set level adds nothing.",
+    "state": "refuted",
+    "statement": "H-B2: set-level aggregation gives a higher excess split-half reproduction (reproduced minus matched-random) than per-gene analysis for EACH of the expr-, lineage- and CN-conditional claim types on the public lines.",
+    "testPlan": "6 lineage-stratified random halves of the 165 public lines: full pipeline on one half, evaluator-like re-test on the other against matched random sets/genes; compare set excess with per-gene excess per claim type (reports/kindB.md section 6, results/compare_set_vs_gene.tsv, compare_by_split.tsv). Registered after the runs were done: this is a record of a completed test, not a prospective prediction."
+   },
+   {
+    "author": "analyst",
+    "history": [
+     {
+      "by": "analyst",
+      "note": "A set that passes drop-2 may still be carried by three or more individually selective genes. A polygenic claim needs the remainder to stay selective. Registered after the public-line analysis was run, so this is a record of a test already done, not a pre-registration.",
+      "state": "proposed",
+      "t": 7294
+     },
+     {
+      "by": "analyst",
+      "note": "Public lines only, and recorded after the analysis was run (not pre-registered). Of 29 selectivity sets in the diagnostic table, 0 remained polygenic after removing every individually selective member; 17 of the 29 were untestable for this question and the other 12 did not meet it. So refuted for the sets and thresholds tested: no set-level selectivity evidence beyond individually selective genes was found. This is not proof that none exists (17 untestable, low power for small remainders). The 15 optional set_selectivity rows are tier 3 and flagged as not polygenic. Details in results/selectivity_sets_diag.tsv.",
+      "state": "refuted",
+      "t": 7537
+     }
+    ],
+    "id": "h_db4f59cc4fc746289a4acc8d6be28227",
+    "rationale": "A set that passes drop-2 may still be carried by three or more individually selective genes. A polygenic claim needs the remainder to stay selective. Registered after the public-line analysis was run, so this is a record of a test already done, not a pre-registration.",
+    "state": "refuted",
+    "statement": "H-B3 (polygenic selectivity sets): some KEGG/Reactome sets or public-line co-dependency modules are selective at the set-mean level even after removing every individually selective member.",
+    "testPlan": "For each non-redundant selectivity set claim on the 165 public lines, remove all individually selective members, require at least 3 remaining members, and re-apply the selectivity rule to the remainder mean."
+   },
+   {
+    "author": "analyst",
+    "history": [
+     {
+      "by": "analyst",
+      "note": "Copy number is one of the two activation proxies requested. A CN-conditional set list is informative only if the discovery count is above what the same selection funnel yields without a real line-level association.",
+      "state": "proposed",
+      "t": 7322
+     },
+     {
+      "by": "analyst",
+      "note": "Not established; abandoned as inconclusive rather than refuted. Public lines only: 93 competitive CN-conditional set discoveries vs permutation null mean 57, median 58, range 23-100 over 13 permutations (1 of 13 >= 93; empirical p = 2/14 = 0.14). 13 permutations give low resolution. The null/observed ratio (about 0.61 using the mean) is a rough false-discovery fraction for the funnel, not for the selected claims. All 6 submitted set_cn claims therefore stay tier 3 (exploratory). CN is a proxy; no activation effect was measured.",
+      "state": "abandoned",
+      "t": 7555
+     }
+    ],
+    "id": "h_ce98f30fa33043ca9b350c6f9bf5a0f2",
+    "rationale": "Copy number is one of the two activation proxies requested. A CN-conditional set list is informative only if the discovery count is above what the same selection funnel yields without a real line-level association.",
+    "state": "abandoned",
+    "statement": "H-B4: on the public lines, the number of competitive set-level discoveries conditional on a condition gene's copy number exceeds what permutation of line labels produces.",
+    "testPlan": "Run the same funnel on 13 permutations of line labels and compare competitive-stage pass counts, separately for CN, expression and lineage (results/permutation_null.tsv; reports/kindB.md). Registered after the permutations were run: this records a completed test, not a prospective prediction."
+   },
+   {
+    "author": "reviewer",
+    "history": [
+     {
+      "by": "reviewer",
+      "note": "The interaction analyst's own negative control (report_interactions.md, snapshot p_6817889e494e783e61ad62ac145b76c4) replicates about as well as the candidate pairs, so high replication and a held-out F4 pass cannot be read as evidence of biology.",
+      "state": "proposed",
+      "t": 9474
+     },
+     {
+      "by": "reviewer",
+      "note": "PUBLIC 165 lines only; reviewer computations (review.md section H; f4ctl.py, f4nest.py). Full F4 rule, 82 codep pairs. In-sample, 0 PCs: candidates 1.000, unexpressed-gene top pairs 1.000, q-loading-matched random .19, q+mean+SD-matched random .27. 100 split halves, 0 PCs: candidates .996 vs unexpressed .9998. Nested select-in-A/test-in-B (60 splits, my proxy selector): selective universe 1.000 vs unexpressed .934. Supported ONLY in the narrow sense that F4 replication at 0 PCs does not by itself separate shared biology from technical structure. Counter-evidence for the candidates: with 3 PCs removed candidates .993-.997 vs unexpressed .59-.79; discovery median r is higher for candidates (.868 vs .661 nested), so part of the gap is effect size. This does not show that any individual candidate pair is an artefact; ELMO2/FERMT2 weakens with PC removal (r .43/.38/.19 at 0/3/10 PCs).",
+      "state": "supported",
+      "t": 11175
+     }
+    ],
+    "id": "h_d28e066feb004413beb429315f41c0cf",
+    "rationale": "The interaction analyst's own negative control (report_interactions.md, snapshot p_6817889e494e783e61ad62ac145b76c4) replicates about as well as the candidate pairs, so high replication and a held-out F4 pass cannot be read as evidence of biology.",
+    "state": "supported",
+    "statement": "H-R1 (artefact): split-half / held-out replication of codependency correlations does not by itself discriminate shared biology from technical structure: top pairs among non-expressed x non-expressed genes replicate across public split halves at a rate comparable (~1.0) to the candidate codep screen.",
+    "testPlan": "Compare split-half replication of the candidate selection with that of a non-expressed x non-expressed selection (redone within each half). Refute if the negative control replicates far below the candidate pairs."
+   },
+   {
+    "author": "reviewer",
+    "history": [
+     {
+      "by": "reviewer",
+      "note": "Reviewer repro on public 165 lines: E2F3 CN r=-.345 vs neighbour ABT1 (6.2 Mb) r=-.38 and set vs E2F3 expression r=-.05; SKP2 r=-.331 vs TRIP13 r=-.349, excluding gained lines r=+.18; MDM2 r=-.304 vs OSBPL8 r=-.374; MYC association vanishes without gained lines (r=-.02).",
+      "state": "proposed",
+      "t": 9488
+     },
+     {
+      "by": "reviewer",
+      "note": "PUBLIC 165 lines only; reviewer computations (review.md A/B4 and section H; hr2.py -> hr2_cond_cn.tsv). SUPPORTED only in the sense 'attribution of the CN association to the named gene is not established'; it does NOT show the named gene is non-causal. Set claims: E2F3 CN r=-.345 vs neighbour ABT1 -.38 and vs E2F3 expression -.05; SKP2 -.331 vs TRIP13 -.349, gained lines excluded r=+.18; MDM2 -.304 vs OSBPL8 -.374; MYC -.02 without gained lines. Selected cond_cn rows: best neighbour CN correlates .8-1.0 with the named gene; ADAR/ISG15 has 87% of neighbours stronger, CNOT7/8 61%, NDE1/NDEL1 43%. Counter-evidence: many other rows are near the top of their region (0-3% of neighbours stronger), and a loss-line contrast (CDK6/CDKN2A) is the biologically expected form, so that limits wording and is not by itself evidence of artefact.",
+      "state": "supported",
+      "t": 11211
+     }
+    ],
+    "id": "h_c6d5746cbef14eef8c25f9b62fd6d7de",
+    "rationale": "Reviewer repro on public 165 lines: E2F3 CN r=-.345 vs neighbour ABT1 (6.2 Mb) r=-.38 and set vs E2F3 expression r=-.05; SKP2 r=-.331 vs TRIP13 r=-.349, excluding gained lines r=+.18; MDM2 r=-.304 vs OSBPL8 r=-.374; MYC association vanishes without gained lines (r=-.02).",
+    "state": "supported",
+    "statement": "H-R2 (artefact/specificity): Kind-B set_cn associations conditioned on E2F3, SKP2, MDM2 and MYC copy number are regional-segment or gain-subset associations, not gene-specific effects of the named gene.",
+    "testPlan": "For each set_cn claim compare the condition gene's CN correlation with all same-chromosome genes, recompute excluding gained lines, and compare with condition-gene expression. See reviews/ in snapshot p_66ba666917a1d2815a81ae27bca73631."
+   },
+   {
+    "author": "reviewer",
+    "history": [
+     {
+      "by": "reviewer",
+      "note": "Reviewer repro on the 165 public lines: 6/10 members (KCNAB3, KCNC3, KCNH1, KCNH2, KCNH3, KCNQ5) have mean log2(RPKM+1)<1 (34-82% of lines unexpressed); ERBB3 and FLI1 set conditions weaken in expressed-only lines (ERBB3 r=-.16 p=.053; FLI1 r=-.07 p=.32).",
+      "state": "proposed",
+      "t": 9503
+     },
+     {
+      "by": "reviewer",
+      "note": "PUBLIC 165 lines only; reviewer computations (review.md section H; hr3.py). SUPPORTED ONLY in the narrow sense that the K-channel set association sits mainly in the mostly-unexpressed members, so it should not be read as a graded biological dependency of that channel set. 6/10 members have mean log2(RPKM+1)<1. vs TFAP2A expression: all 10 r=-.282; expressed 4 r=-.136 (p=.04); unexpressed 6 r=-.262 (p=.00035; unexpressed-matched null P=.001). vs SKP2 CN: all -.281; expressed 4 -.095 (p=.11); unexpressed 6 -.272 (p=.0002; null P=.0015). Counter-evidence to a simple confounder: the signal survives lineage, lineage+q and leave-one-lineage-out adjustment (listed lineages), and the condition genes do not track q (r=.055, -.009). A technical cause is INFERRED from non-expression and has not been identified or demonstrated. The statement's second part (ERBB3 and FLI1 set conditions weaken in expressed-only lines: r=-.16 p=.053; r=-.07 p=.32) supports an on/off reading of those two, not an artefact.",
+      "state": "supported",
+      "t": 11225
+     }
+    ],
+    "id": "h_a4af59baf7c64b7bb37a94d3ee92e5ac",
+    "rationale": "Reviewer repro on the 165 public lines: 6/10 members (KCNAB3, KCNC3, KCNH1, KCNH2, KCNH3, KCNQ5) have mean log2(RPKM+1)<1 (34-82% of lines unexpressed); ERBB3 and FLI1 set conditions weaken in expressed-only lines (ERBB3 r=-.16 p=.053; FLI1 r=-.07 p=.32).",
+    "state": "supported",
+    "statement": "H-R3 (artefact): the Kind-B potassium-channel set associations (set claims #11/#22 in p_6363d73f) and some on/off expression conditions are not graded biological dependencies; the K-channel signal rests on mostly unexpressed members with near-zero mean knockout effect and is likely technical or confounded structure.",
+    "testPlan": "Recompute the set association using only expressed members and only lines expressing the members; compare with matched sets of unexpressed genes under the same condition gene. Weakened or refuted if expressed members alone carry a graded association exceeding the unexpressed-gene controls. Held-out replication alone would not discriminate."
+   }
+  ],
+  "protocol": {
+   "direction": "maximize",
+   "frozenAt": 3217,
+   "metric": "CHECK, not a target: mean over claim families (F1 per-gene A dependency/lineage/expr/CN; F2 B gene-set; F3 conditional on another gene's expr/CN; F4 co-dependency) of [fraction of claims, fixed on public lines, that reproduce in the evaluated lines with the same sign at one-sided p<0.05 (expr/CN: raw AND within-lineage; codep: raw, within-lineage AND partial on lineage+screen-quality q)] minus the same fraction for 200 matched random replacements (50-NN on mean dependency, SD, expression). Core-essential genes rejected; same-arm sets rejected; caps 400 genes, 600 interactions, 200 sets, 2000 rows; family needs >=10 claims (codep >=5 components).",
+   "metricNames": [
+    "F3_raw_only_delta",
+    "codep_pcresid_delta",
+    "delta_B",
+    "delta_F1_A_pergene",
+    "delta_F3_conditional",
+    "delta_F4_codep",
+    "frac_reproduced",
+    "max_claims_per_condition_gene",
+    "n_F1_A_pergene",
+    "n_F2_B_set",
+    "n_F3_conditional",
+    "n_claims",
+    "n_codep_modules",
+    "n_rejected",
+    "n_rejected_core",
+    "n_rejected_proximal",
+    "n_scored",
+    "n_unscorable",
+    "null_mean",
+    "null_sd"
+   ],
+   "partitionsSha": "58b7722e5a1b02ff6dcc2f0e83a9dbdb394c6824d8651ebacb26fca9b11cb4be",
+   "sha": "5a26cfd5cb080bd0764e4b47c2501f160bd054814cdf09536236c424f55e240a"
+  }
+ }
+}

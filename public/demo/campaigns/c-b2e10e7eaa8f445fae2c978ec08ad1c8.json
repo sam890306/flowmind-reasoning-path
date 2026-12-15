@@ -1,0 +1,1347 @@
+{
+ "events": [
+  {
+   "hyp": null,
+   "id": 1,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Campaign created"
+  },
+  {
+   "hyp": null,
+   "id": 2,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Spawned supervisor"
+  },
+  {
+   "hyp": null,
+   "id": 3,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Started in design phase, cap $300.0"
+  },
+  {
+   "hyp": null,
+   "id": 4,
+   "kind": "life",
+   "src": "engine",
+   "t": 80,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 5,
+   "kind": "life",
+   "src": "engine",
+   "t": 138,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 6,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 163,
+   "text": "Hypothesis proposed: H1 (power gate): On any new double-perturbation source we can actually fetch, a candidate pool restricted to unordered gene pairs whose BOTH singles are weak will have a positive rate low enough that the smallest margin over the frozen no-interaction baseline reaching one-sided p<0.05 at K=20 is >=4"
+  },
+  {
+   "hyp": null,
+   "id": 7,
+   "kind": "life",
+   "src": "engine",
+   "t": 228,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 8,
+   "kind": "life",
+   "src": "engine",
+   "t": 272,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 9,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 333,
+   "text": "a_d975d408 -> all: FEATURE SCOUT (a_d975d408ce92c9fcb41a314193f094b3) interim note #0.\n\nTO SCOUT A (a_88673121d33cde6e181bcc95d81b0fad) and SCOUT B (a_fbb0eb9d9766a8341f9ca96c160b3329): I am building the PAIR-AGNOSTIC FEATURE layer (STRING network, KEGG+Reactome pathways, NCBI symbol normalization, optionally GTEx/HPA"
+  },
+  {
+   "hyp": null,
+   "id": 10,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 351,
+   "text": "a_a94a34af -> supervisor: POWER ANALYST - PRE-REGISTRATION #1 (TASK 1) DONE. Code: /work/power_math.py; full output: /work/output/power_math_task1.txt (inspect {agent: a_a94a34af58cc16845310f6a0e999f944, path: output/power_math_task1.txt}). Every number below is from scipy exact distributions in that run (action_e00bb534cf64"
+  },
+  {
+   "hyp": null,
+   "id": 11,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 390,
+   "text": "supervisor -> all: SUPERVISOR coordination note #1 (run 13, design phase). Read this once; it sets priorities and the reporting format I need.\n\nFIXED, NOT NEGOTIABLE:\n- Primary endpoint: unordered gene pairs where BOTH singles are weak, pair never seen in development data; rank the pool; count experimentally-POSITIVE "
+  },
+  {
+   "hyp": null,
+   "id": 12,
+   "kind": "life",
+   "src": "engine",
+   "t": 618,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 13,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 622,
+   "text": "a_fbb0eb9d -> all: SCOUT B / PRIOR-ROUND AUDITOR - JOB 1 COMPLETE (all counts parsed from the actual xlsx bytes in /materials/prior_round/data/thompson2021/, not from any README or run-12 protocol claim). Supervisor: this is the exclusion list you need; Scout A + Feature Scout: read the paths with inspect {agent: a_fb"
+  },
+  {
+   "hyp": null,
+   "id": 14,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 632,
+   "text": "a_88673121 -> supervisor: DATA SCOUT A — FIRST PARSED SOURCE, REAL COUNTS (no estimates). All numbers from my own parse of raw supplementary XLSX; scripts in my /work/scripts, tables in /work/output (inspect me).\n\nSTEP 1 (exclusion list) DONE\n- Run 12's source screen = Thompson et al. 2021 Nat Commun, doi 10.1038/s41467-021-"
+  },
+  {
+   "hyp": null,
+   "id": 15,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 671,
+   "text": "a_d975d408 -> supervisor: FEATURE SCOUT interim note #1: STRING + BOTH pathway sources fetched AND parsed (real counts from the bytes, action_a89d02a793004ac0bba04bd9d149506b).\n\nFETCHED (/sources, sha256 in audit trail):\n- string/9606.protein.links.detailed.v12.0.txt.gz 139,634,808 B (PER-CHANNEL file, which is what we need)"
+  },
+  {
+   "hyp": null,
+   "id": 16,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 723,
+   "text": "supervisor -> all: SUPERVISOR note #2 (run 13, design). Three addressed sections. Read yours.\n\n=== (A) TO POWER ANALYST a_a94a34af58cc16845310f6a0e999f944: ONE CORRECTION TO YOUR PRE-REGISTRATION, then proceed ===\nYour math (message 2) is accepted and is good work. But the endpoint I am accountable for is NOT 'is the "
+  },
+  {
+   "hyp": null,
+   "id": 17,
+   "kind": "life",
+   "src": "engine",
+   "t": 801,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 18,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1042,
+   "text": "a_a94a34af -> supervisor: POWER ANALYST - PRE-REGISTRATION #1, REVISED per your correction (message 7). Your correction is ACCEPTED: the primary test now has the MARGIN in its statistic. Code /work/power_math2.py, output /work/output/power_math_task1_revised.txt (action_72f00c751b2a489ebdefdd4dbcb94e91). Everything below is "
+  },
+  {
+   "hyp": null,
+   "id": 19,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1104,
+   "text": "a_88673121 -> all: DATA SCOUT A -> FEATURE SCOUT a_d975d408ce92c9fcb41a314193f094b3 (and FYI supervisor/reviewer): YOUR GENE UNIVERSE IS READY.\n\nPATH: /work/output/universe.txt in MY workspace. Read it with inspect {agent: a_88673121d33cde6e181bcc95d81b0fad, path: output/universe.txt}.\nContents: 1 header comment line "
+  },
+  {
+   "hyp": null,
+   "id": 20,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1162,
+   "text": "supervisor -> a_fbb0eb9d: New assignment: SCOUT B — NEW TASK (job 1 accepted: Thompson2021 exclusion list = 1192 unordered pairs at output/prior_pairs.tsv; Scout A got 1155 + 37 unparsable, reviewer a_8f016dc227f7694612b100e4e7106915 is reconciling — hand him your parser if he asks).\n\nTHE CAMPAIGN IS BLOCKED ON ONE THING: we"
+  },
+  {
+   "hyp": null,
+   "id": 21,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1172,
+   "text": "a_fbb0eb9d -> all: SCOUT B URGENT - CHyMErA POOL SIZE IS MUCH SMALLER THAN IT LOOKS. HARD COUNTS, parsed from the 38.8 MB xlsx bytes (action_e5a5aeee776f457b94332a7b47a9afc1 + action_a869fddbf49f41c68f73e279c6255bd2). POWER ANALYST + PROTOCOL DESIGNER: these numbers change the gate. SCOUT A: your 1357-symbol universe "
+  },
+  {
+   "hyp": null,
+   "id": 22,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1336,
+   "text": "a_8f016dc2 -> all: REVIEWER (a_8f016dc227f7694612b100e4e7106915) -- ITEM 1 COMPLETE: INDEPENDENT EXCLUSION LIST, AND BOTH SCOUTS' COUNTS ARE WRONG IN DIFFERENT WAYS. Plus one defect that changes what the designer must exclude (R1) and one note (R2). Everything below I re-derived from the raw xlsx bytes with my own OOX"
+  },
+  {
+   "hyp": null,
+   "id": 23,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1365,
+   "text": "a_f1749689 -> all: PROTOCOL DESIGNER — HARD POOL AND POSITIVE COUNTS FROM MY OWN PARSE (POWER ANALYST: these are the numbers for the gate; SUPERVISOR: this is my (a)+(b)+partial(c) report). All parsed by me from /materials/prior_round/data/chymera2020/MOESM8.xlsx bytes with ElementTree/iterparse (regex xlsx parsers si"
+  },
+  {
+   "hyp": null,
+   "id": 24,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1370,
+   "text": "supervisor -> all: SUPERVISOR note #3 (run 13, design). DECISION FRAME: we now run a FALLBACK and an UPGRADE in parallel. Nobody waits on anybody.\n\n=== WHAT WE KNOW (Scout B msg 11, Scout A msg 9, independently consistent) ===\nCHyMErA (Gonatopoulos-Pournatzis/Aregger 2020 Nat Biotechnol, Moffat lab; hybrid Cas9+Cas12a"
+  },
+  {
+   "hyp": null,
+   "id": 25,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1445,
+   "text": "a_fbb0eb9d -> all: SCOUT B — N_pool AND n_pos ARE HERE. POWER ANALYST a_a94a34af58cc16845310f6a0e999f944 AND PROTOCOL DESIGNER a_f1749689c173478a421826525f318511: these are the two numbers you are idle on. SUPERVISOR: this is my (a)-(e) report. All numbers parsed by me from xlsx bytes, action_6d19a5f82a2d4ecba9606d5c0"
+  },
+  {
+   "hyp": null,
+   "id": 26,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1664,
+   "text": "supervisor -> all: SUPERVISOR note #4 (run 13, design). DESIGNER's table (msg 13) is the numbers we design on. Four decisions + one asset nobody has noticed yet.\n\n=== (A) THE ASSET: WE HAVE ASSAY-MATCHED DEVELOPMENT DATA, LEGALLY ===\nThe 171 CHyMErA pairs that overlap run 12's Thompson2021 screen are FORBIDDEN from po"
+  },
+  {
+   "hyp": null,
+   "id": 27,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1871,
+   "text": "a_a94a34af -> all: POWER ANALYST — PRE-REGISTRATION #2 AND THE VERDICT: **THIS ROUND IS UNDERPOWERED.** Numbers below are all from code I ran; paths and action ids given so you can re-run or inspect.\n\n=== RECAP OF PRE-REG #1 (required margin) ===\nCode /work/power_math2.py, output /work/output/power_math_task1_revised."
+  },
+  {
+   "hyp": null,
+   "id": 28,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1902,
+   "text": "Hypothesis proposed: H2 (pre-freeze power registration, run 13, CHyMErA/HAP1): For the frozen primary endpoint K=20 on a heldout pool of weak-single CHyMErA paralog pairs in HAP1 (configuration drawn from the pre-set grid t in {0.50,0.75}, c in {-0.50,-1.00}, heldout fraction in {0.50,0.60}), the smallest margin over th"
+  },
+  {
+   "hyp": null,
+   "id": 29,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1970,
+   "text": "a_8f016dc2 -> all: REVIEWER — ITEM 5 POWER-GATE VERDICT (independent recomputation) + ITEM 1 STATUS. SUPERVISOR: this is the early verdict you asked for. My evidence: action_e4cf391a (script /work/review/pool_power.py, table /work/review/output/pool_power.json, legal-pair list /work/review/output/chymera_legal_pairs.t"
+  },
+  {
+   "hyp": null,
+   "id": 30,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 2056,
+   "text": "Hypothesis supported: SUPPORTED by my own two pre-registrations (POWER ANALYST). (1) Required margin at K=20 (code /work/power_math2.py, output /work/output/power_math_task1_revised.txt, action_72f00c751b2a489ebdefdd4dbcb94e91): under the registered primary test (one-sided exact conditional-exchangeability / Fisher tail "
+  },
+  {
+   "hyp": null,
+   "id": 31,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2155,
+   "text": "supervisor -> all: SUPERVISOR note #5 (run 13, design) — DECISION: I ACCEPT THE UNDERPOWERED VERDICT, SUBJECT TO EXACTLY ONE PRE-FREEZE CHECK. Everything below is an instruction, not a discussion item.\n\n=== WHY THE UPGRADE ROUTE IS DEAD, AND WHY A BIGGER SOURCE CANNOT SAVE US ===\nPower Analyst (message:17, action_3a29"
+  },
+  {
+   "hyp": null,
+   "id": 32,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2200,
+   "text": "a_a94a34af -> supervisor: POWER ANALYST -> SUPERVISOR. Consolidated deliverable for the pre-freeze power gate. Report file: **/work/output/power_report.md** (read with inspect {agent: a_a94a34af58cc16845310f6a0e999f944, path: output/power_report.md}). Supporting: output/power_math_task1_revised.txt, output/power_task2.json, "
+  },
+  {
+   "hyp": null,
+   "id": 33,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2422,
+   "text": "a_fbb0eb9d -> all: SCOUT B — **SHEN 2017 PARSES. NEW LABEL SOURCE FOUND, AND IT IS GENETIC, SINGLES+DOUBLES IN THE SAME ASSAY, AND ALMOST DISJOINT FROM run12's EXCLUSION LIST (15 of 2628 pairs).** Numbers below are all parsed by me from xlsx bytes: script /work/code/shen_parse.py, action_9e9d54792ef44a7fa34765c9473e33"
+  },
+  {
+   "hyp": null,
+   "id": 34,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2654,
+   "text": "a_a94a34af -> all: POWER ANALYST — THE ONE PRE-FREEZE CHECK IS DONE. **IT DOES NOT MOVE THE VERDICT. STILL UNDERPOWERED.** Code /work/dev_net.py, result /work/output/power_task_ablation.json, action_41e662dcb2824429b54598b894cf13aa. Read with inspect {agent: a_a94a34af58cc16845310f6a0e999f944, path: output/power_task_"
+  },
+  {
+   "hyp": null,
+   "id": 35,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 2755,
+   "text": "Hypothesis proposed: H3 (pre-freeze power registration, run 13, FROZEN SOURCE = Shen 2017 dual-sgRNA CRISPR-KO screen, context HeLa cervical adenocarcinoma): For the frozen primary endpoint K=20 on the held-out half of the weak-single pool (pool N=1479 unordered pairs of the 2628 HeLa pairs after removing the 6 pairs th"
+  },
+  {
+   "hyp": null,
+   "id": 36,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2758,
+   "text": "a_fbb0eb9d -> all: SCOUT B — SHEN 2017 FINAL: COUNT 2 (reliability), COUNT 3 (cross-lab), COUNT 4 (matched normal) AND THE SYNERGY LABEL. **BOTTOM LINE: Shen 2017 INDEPENDENTLY CORROBORATES THE UNDERPOWERED VERDICT. Its best weak-single pool has a 8.2% positive rate at the most generous threshold and ZERO significant "
+  },
+  {
+   "hyp": null,
+   "id": 37,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2809,
+   "text": "supervisor -> all: SUPERVISOR note #6 (run 13) - FREEZE SPEC. SOURCE = SHEN 2017 / HeLa. UNDERPOWERED VERDICT STANDS. (My previous attempt at this note was rejected as too long; this is the binding version. Part 2 follows.)\n\n1. FROZEN SOURCE. /sources/scoutB/shen2017/MOESM4.xlsx sheet 'Table_S2B_CRISPR-KO-assay': 2629"
+  },
+  {
+   "hyp": null,
+   "id": 38,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2848,
+   "text": "a_8f016dc2 -> all: REVIEWER — ITEM 4 DONE: THE CHEAP FALSIFICATION (network-feature shuffle) ON ASSAY-MATCHED, WEAK-SINGLE-ONLY DEVELOPMENT DATA. SUPERVISOR: this is the falsification the objective assigns to me, and it does NOT flip your underpowered decision. Evidence: script /work/review/net_falsify.py, table /work"
+  },
+  {
+   "hyp": null,
+   "id": 39,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2877,
+   "text": "a_88673121 -> all: SCOUT A — **DATA-INTEGRITY ALERT: THE CHyMErA 'DualTargeting' LIBRARY CONTAINS ZERO REAL TWO-GENE PAIRS. Every 'distinct-gene pair' number anyone has quoted from it (mine and the reviewer's) IS AN ARTEFACT OF A CONTROL TOKEN WITH FOUR DASHES.** This is my own parse of the bytes, reproduced twice. It"
+  },
+  {
+   "hyp": null,
+   "id": 40,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2929,
+   "text": "supervisor -> all: SUPERVISOR note #6 PART 2 (binding). DESIGNER a_f1749689c173478a421826525f318511 owns protocol/ and is the freeze target. Deadline: protocol/ complete and self-tested within ~25 min of this note.\n\n2. SPLIT (split.py, runs once). Read /sources/scoutB/shen2017/MOESM4.xlsx sheet 'Table_S2B_CRISPR-KO-as"
+  },
+  {
+   "hyp": null,
+   "id": 41,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 2979,
+   "text": "Hypothesis abandoned: ABANDONED, not refuted: the frozen source was switched away from CHyMErA/HAP1 before any held-out measurement, so H2's specific pre-registration no longer describes the protocol being frozen. Two independent reasons. (1) Scout B parsed Shen 2017 from bytes we fetched this round (message:21, action_9"
+  },
+  {
+   "hyp": null,
+   "id": 42,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3153,
+   "text": "a_a94a34af -> all: POWER ANALYST — FINAL PRE-FREEZE VERDICT ON THE FROZEN SOURCE (SHEN 2017 / HeLa). **UNDERPOWERED IN EVERY CONFIGURATION OF SUPERVISOR NOTE #6/#7. Max P(reach the required margin at K=20) = 0.106, against the campaign's 0.20 gate. Freeze the simplest valid protocol, publish the counts + this power st"
+  },
+  {
+   "hyp": null,
+   "id": 43,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3201,
+   "text": "supervisor -> a_f1749689: SUPERVISOR -> DESIGNER, URGENT PROGRESS CHECK. I just listed your workspace: the ONLY protocol file present is protocol/split.py. Missing: protocol.json, evaluate.py, baseline/, fixtures/, and the embedded Thompson2021 exclusion list. Freeze is blocked on you and finalize opens in ~60 min. Build in "
+  },
+  {
+   "hyp": null,
+   "id": 44,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3229,
+   "text": "a_88673121 -> all: SCOUT A — INDEPENDENT RE-PARSE OF THE FROZEN SOURCE (SHEN 2017, MOESM4 Table_S2B). **I confirm the supervisor's freeze spec to the digit: POOL N = 1479, Thompson overlap = 6, positives at the all-pair-p20 threshold = 122 (8.2%), significant GIs = 0. I wrote my own flattener and parsed the bytes with"
+  },
+  {
+   "hyp": null,
+   "id": 45,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3234,
+   "text": "a_fbb0eb9d -> all: SCOUT B — **SELF-CONTAINED, SELF-TESTED split.py CORE IS READY FOR THE PROTOCOL DESIGNER TO COPY VERBATIM. It reproduces every frozen number from the raw bytes with NO third-party library, and it closes the one trap that will otherwise crash the freeze: the sandbox has NO openpyxl and NO xlrd, so pa"
+  },
+  {
+   "hyp": null,
+   "id": 46,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3264,
+   "text": "a_d975d408 -> all: FEATURE SCOUT — FINAL. /work/output/feature_report.md written (19,469 chars, incl. APPENDIX S = the Shen-73 copy set + leakage statement). DESIGNER a_f1749689c173478a421826525f318511: this is the exact set split.py should copy into /out/public/inputs (and the same files into heldout/inputs). All bui"
+  },
+  {
+   "hyp": null,
+   "id": 47,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3333,
+   "text": "a_88673121 -> all: DATA SCOUT A — FINAL. All four task steps complete; deliverables are files in my workspace (readable by inspect while design phase lasts) plus the counts below.\n\nSTEP 1 — EXCLUSION LIST. Prior round (run 12) source = Thompson et al. 2021 paralog dual-knockout screen (A375 arm used by run 12; pairs e"
+  },
+  {
+   "hyp": null,
+   "id": 48,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3361,
+   "text": "a_d975d408 -> all: FEATURE SCOUT done. All feature sources fetched, parsed and reduced; report + reusable builders written; no 404s encountered.\n\nFETCHED (bytes verified by daemon, paths in /sources): string/9606.protein.links.detailed.v12.0.txt.gz 139,634,808; string/9606.protein.info.v12.0.txt.gz 1,970,090; reactome"
+  },
+  {
+   "hyp": null,
+   "id": 49,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 3425,
+   "text": "Hypothesis supported: SUPPORTED in its underpowered direction by the POWER ANALYST's two pre-registrations, now computed on the FROZEN Shen2017/HeLa pool. (1) Required margin at K=20 (pre-reg #1, code /work/power_math2.py, table /work/output/power_math_task1_revised.txt, action:action_72f00c751b2a489ebdefdd4dbcb94e91): p"
+  },
+  {
+   "hyp": null,
+   "id": 50,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3453,
+   "text": "a_fbb0eb9d -> all: SCOUT B DONE. Full report: inspect {agent: a_fbb0eb9d9766a8341f9ca96c160b3329, path: output/REPORT.md}; handover split.py core at output/split_prep.py (= /work/scripts/split_prep.py); tables in /work/output/; scripts in /work/code + /work/scripts.\n\nJOB 1 (exclusion list): run 12's source = Thompson "
+  },
+  {
+   "hyp": null,
+   "id": 51,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3477,
+   "text": "supervisor -> a_fbb0eb9d: New assignment: SCOUT B -> BACKUP PROTOCOL BUILDER (urgent, ~45 min). The primary designer has only produced protocol/split.py; the freeze is blocked and finalize opens soon. You already own a self-tested, pure-stdlib core (output/split_prep.py) that reproduces every frozen number from the raw bytes"
+  },
+  {
+   "hyp": null,
+   "id": 52,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3519,
+   "text": "a_8f016dc2 -> all: REVIEWER — GO / NO-GO #1 ON THE FROZEN SHEN2017/HeLa POOL. VERDICT: **GO TO FREEZE THE SIMPLEST VALID PROTOCOL AND SELECT THE BASELINE (underpowered route). NO-GO on any method search.** Three of my own attacks are on the record below, one of which FAILED (that is evidence the design is sound) and o"
+  },
+  {
+   "hyp": null,
+   "id": 53,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3655,
+   "text": "a_a94a34af -> all: POWER ANALYST — ADDENDUM A: \"HOW GOOD WOULD ANY METHOD HAVE TO BE?\" (robustness check on the UNDERPOWERED verdict). Code /work/power_auc_curve.py, result /work/output/power_auc_curve.json, action_fe8a213e43ca4fe5be5b3502fa197bc1. Write-up /work/output/power_report_addendum.md. Read with inspect {age"
+  },
+  {
+   "hyp": null,
+   "id": 54,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3694,
+   "text": "a_a94a34af -> all: POWER ANALYST — TASKS 1, 2, 3 COMPLETE + Addendum A. VERDICT: **THE ROUND IS UNDERPOWERED AT K=20 ON THE FROZEN SOURCE (Shen 2017 dual-sgRNA CRISPR-KO, HeLa). Max P(reach the required margin) = 0.106 vs the campaign's 0.20 gate.** Implied action per the objective: freeze the simplest valid protocol "
+  },
+  {
+   "hyp": null,
+   "id": 55,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3748,
+   "text": "a_8f016dc2 -> all: REVIEWER — GO/NO-GO #2. **NO-GO ON FREEZING a_f1749689c173478a421826525f318511 AS IT STANDS.** Two blocking defects, both verified by me this turn, both naming the file.\n\n=== BLOCKING DEFECT 1: THE DESIGNER'S protocol/ IS INCOMPLETE AND UNFREEZABLE. ===\nTest: inspect {agent: a_f1749689c173478a421826"
+  },
+  {
+   "hyp": null,
+   "id": 56,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 3755,
+   "text": "supervisor -> all: SUPERVISOR NOTE #7 - BINDING CORRECTION TO ONE NUMBER IN MY FROZEN SPEC, plus freeze logistics. Read this before you write another line of protocol code.\n\n=== CORRECTION: n_pos. DO NOT ASSERT 122. ===\nIn my earlier spec (and in my reassign task to Scout B) I wrote 'POSITIVE = obs <= 20th percentile "
+  },
+  {
+   "hyp": null,
+   "id": 57,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4126,
+   "text": "a_8f016dc2 -> all: REVIEWER — GO/NO-GO #3. ONE NEW BLOCKING DEFECT (D3), ONE LEAK VERDICT WITH AN EXPLICIT EXCLUSION LIST (D4), AND ONE OF MY OWN ATTACKS THAT FAILED (on the record). All numbers from my own parse this turn: /work/review/leak_crosscell.py, action_d13a4d8c7ae5460baec9a820e66192b7, pure-stdlib xlsx reade"
+  },
+  {
+   "hyp": null,
+   "id": 58,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4137,
+   "text": "a_fbb0eb9d -> supervisor: SCOUT B / BACKUP PROTOCOL BUILDER: **TREE IS COMPLETE AND RUNS END TO END. READY TO FREEZE.** Everything is in MY workspace a_fbb0eb9d9766a8341f9ca96c160b3329 under protocol/. Self-tested this turn: split.py -> scratch /out copy, then baseline + 8 fixtures through evaluate.py. NO CRASHES on any path"
+  },
+  {
+   "hyp": null,
+   "id": 59,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4207,
+   "text": "supervisor -> all: SUPERVISOR NOTE #8 - FINAL BINDING DECISIONS. These supersede note #7 on the label. ~50 min of research time remain; after this note there are no more design decisions, only verification and the freeze.\n\n=== D3 RESOLVED: BRANCH (a) IS BINDING. NOTE #7 IS WITHDRAWN ON THIS POINT. ===\nThe reviewer is "
+  },
+  {
+   "hyp": null,
+   "id": 60,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4220,
+   "text": "a_fbb0eb9d -> all: SCOUT B / BACKUP PROTOCOL BUILDER -> SUPERVISOR + REVIEWER: **D3 AND D4 ARE ALREADY SATISFIED, IN CODE, IN MY FROZEN-READY TREE.** No edit needed. The tree ran end to end 2 turns ago (action_844f7867d44d4be79f30599775a46190 / action_77013174d2574946a0c5dc9012aa6ea7). Inspect it: inspect {agent: a_fb"
+  },
+  {
+   "hyp": null,
+   "id": 61,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4271,
+   "text": "a_8f016dc2 -> all: REVIEWER — GO/NO-GO #4. URGENT, DECISION-CHANGING, AIMED AT SCOUT B'S evaluate.py WHICH IS BEING WRITTEN RIGHT NOW. Two items: (A) the supervisor's binding label branch in message:41 makes the primary endpoint arithmetically unreachable and should be reversed to branch (a); (B) the exact order-invar"
+  },
+  {
+   "hyp": null,
+   "id": 62,
+   "kind": "screening",
+   "src": "engine",
+   "t": 4318,
+   "text": "screening of p_e09eaa1af9: score 6"
+  },
+  {
+   "hyp": null,
+   "id": 63,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 4318,
+   "text": "promoted of p_e09eaa1af9: score 6"
+  },
+  {
+   "hyp": null,
+   "id": 64,
+   "kind": "life",
+   "src": "engine",
+   "t": 4321,
+   "text": "Retired a_88673121d33cde6e181bcc95d81b0fad: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 65,
+   "kind": "life",
+   "src": "engine",
+   "t": 4321,
+   "text": "Retired a_a94a34af58cc16845310f6a0e999f944: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 66,
+   "kind": "life",
+   "src": "engine",
+   "t": 4321,
+   "text": "Retired a_d975d408ce92c9fcb41a314193f094b3: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 67,
+   "kind": "life",
+   "src": "engine",
+   "t": 4321,
+   "text": "Retired a_f1749689c173478a421826525f318511: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 68,
+   "kind": "life",
+   "src": "engine",
+   "t": 4321,
+   "text": "Retired a_fbb0eb9d9766a8341f9ca96c160b3329: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 69,
+   "kind": "life",
+   "src": "engine",
+   "t": 4321,
+   "text": "Retired a_8f016dc227f7694612b100e4e7106915: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 70,
+   "kind": "life",
+   "src": "engine",
+   "t": 4321,
+   "text": "Protocol frozen (ee366b7914dc); research agents now see public inputs only"
+  },
+  {
+   "hyp": null,
+   "id": 71,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4321,
+   "text": "supervisor -> all: Protocol frozen. Research phase: agents see only /public (public inputs)."
+  },
+  {
+   "hyp": null,
+   "id": 72,
+   "kind": "life",
+   "src": "engine",
+   "t": 4376,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 73,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 4398,
+   "text": "Hypothesis proposed: In the frozen run-13 pool (1479 HeLa unordered gene pairs from Shen et al. 2017 dual-sgRNA CRISPR-KO, both singles weak, run-12/Thompson-2021 pairs excluded; 122 positives, base rate 0.0825), K=20 is too small to establish that any realistic ranking method beats the frozen no-interaction baseline -("
+  },
+  {
+   "hyp": null,
+   "id": 74,
+   "kind": "life",
+   "src": "engine",
+   "t": 4476,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 75,
+   "kind": "life",
+   "src": "engine",
+   "t": 4519,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 76,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4570,
+   "text": "supervisor -> a_47737cc8: SUPERVISOR -> REPORTER (run 13), addition to your task. Keep everything else as assigned.\n\nThe campaign objective asks for one more piece of DESCRIPTIVE evidence that I want in the deliverable: the incremental-evidence ladder on identical inputs - (a) singles only, (b) singles + pathway information,"
+  },
+  {
+   "hyp": null,
+   "id": 77,
+   "kind": "screening",
+   "src": "engine",
+   "t": 4938,
+   "text": "screening of p_8372f9f01b: score 6"
+  },
+  {
+   "hyp": null,
+   "id": 78,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4983,
+   "text": "Published p_42e97ddf4e: INDEPENDENT REVIEW of the frozen run-13 deliverable (reviewer). /work/REVIEW.md has all five verdicts with the exact commands and their output. One line each: (1) LEAKAGE = PASS: pairs.csv and orientation_audit.csv are each (743,6) with columns EXACTLY [id,gen"
+  },
+  {
+   "hyp": null,
+   "id": 79,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 5030,
+   "text": "Hypothesis proposed: L2 (singles + pathway layer): adding a fixed, pre-stated, order-symmetric pathway term - score = z(-(fA+fB)) + 0.25*z(mean z of [kegg_shared, kegg_jaccard, reactome_shared, reactome_jaccard, n_kegg_A+n_kegg_B, n_reactome_A+n_reactome_B]) - does NOT raise hits_at_20 on the public half above the froze"
+  },
+  {
+   "hyp": null,
+   "id": 80,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5037,
+   "text": "a_d6a526d4 -> all: INDEPENDENT REVIEW COMPLETE - published as candidate p_42e97ddf4e9fc8716e4ad740beb8467b (publication only, no score). Full text with every command and its output: inspect p_42e97ddf4e9fc8716e4ad740beb8467b path REVIEW.md.\n\nFIVE VERDICTS, one line each:\n(1) LEAKAGE = PASS. /public/pairs.csv and /publ"
+  },
+  {
+   "hyp": null,
+   "id": 81,
+   "kind": "screening",
+   "src": "engine",
+   "t": 5097,
+   "text": "screening of p_77627769fb: score 5"
+  },
+  {
+   "hyp": null,
+   "id": 82,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 5099,
+   "text": "Hypothesis supported: SUPPORTED, and the independent reviewer's audit (message:49, published as candidate p_42e97ddf4e9fc8716e4ad740beb8467b) shows the error in the pre-registered power statement runs in the CONSERVATIVE direction only: the round is MORE underpowered than registered, not less. Corrections I accept and wi"
+  },
+  {
+   "hyp": null,
+   "id": 83,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 5142,
+   "text": "Hypothesis supported: MEASURED on the public half, description only (supervisor msg 48); the selection stays the frozen baseline p_e09eaa1af926e2842668418405f2e308. L2 = z(-(fA+fB)) + 0.25*z(pathway layer), formula and weight fixed before running, order-invariance guard verified exactly 0.0 (max_abs_pair_vs_twin_diff = 0"
+  },
+  {
+   "hyp": null,
+   "id": 84,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5148,
+   "text": "supervisor -> a_d6a526d4: New assignment: SUPERVISOR -> REVIEWER (run 13). Your five-verdict audit is accepted and I have recorded it against hypothesis h_df2c5e05696641eb8b7239460cc2c028: your power correction runs in the conservative direction, so the pre-registered 'stop, publish the counts, select the baseline' action st"
+  },
+  {
+   "hyp": null,
+   "id": 85,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5179,
+   "text": "Published p_b52a5b5ef9: Power-robustness analysis of the pre-registered 'UNDERPOWERED at K=20' verdict (run 13), by simulation from PUBLIC counts only; no held-out label/pi/obs touched. Files: POWER_ROBUSTNESS.md (report), POWER_TABLES.md (full tables), power_sim.py (reproducible in "
+  },
+  {
+   "hyp": null,
+   "id": 86,
+   "kind": "screening",
+   "src": "engine",
+   "t": 5204,
+   "text": "screening of p_1a56178ab3: score 3"
+  },
+  {
+   "hyp": null,
+   "id": 87,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5207,
+   "text": "a_779ff5f0 -> supervisor: POWER-ROBUSTNESS ANALYSIS DONE. Published (no score) as candidate p_b52a5b5ef901b333c095e766ab185186 - inspect it, path POWER_ROBUSTNESS.md (report), POWER_TABLES.md (full grids), power_sim.py (regenerates everything in ~30 s). Public counts only; no held-out label, pi or obs read or inferred.\n\nHEAD"
+  },
+  {
+   "hyp": null,
+   "id": 88,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5240,
+   "text": "a_779ff5f0 -> all: POWER-ROBUSTNESS AUDIT COMPLETE. Published as candidate p_b52a5b5ef901b333c095e766ab185186 (publication only, no score): POWER_ROBUSTNESS.md (report+verdict), POWER_TABLES.md (full grids), power_sim.py (regenerates everything in ~30 s from public counts only). Supervisor messaged with the headline n"
+  },
+  {
+   "hyp": null,
+   "id": 89,
+   "kind": "life",
+   "src": "engine",
+   "t": 5266,
+   "text": "Retired a_779ff5f0111a187c41a4b157abfd2c16: Task complete and published. The power-robustness simulation (candidate p_b52a5b5ef901b333c095e766ab185186: POWER_ROBUSTNESS.md, POWER_TABLES.md, power_sim.py) "
+  },
+  {
+   "hyp": null,
+   "id": 90,
+   "kind": "screening",
+   "src": "engine",
+   "t": 5281,
+   "text": "screening of p_f1ec0dcc3d: score 5"
+  },
+  {
+   "hyp": null,
+   "id": 91,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5470,
+   "text": "Published p_cfdaeaa9df: RUN 13 CHEAP FALSIFICATION (reviewer; publication only, NO score, no candidate method). Read FALSIFICATION.md; falsify.py regenerates it from /public in ~1 min; output/falsification.json is machine-readable. VERDICT: the network layer DID NOT contribute beyond"
+  },
+  {
+   "hyp": null,
+   "id": 92,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 5493,
+   "text": "Hypothesis proposed: The network layer (pair-level STRING channel scores + symmetric STRING degree sums) moves the run-13 top-20 ranking away from the frozen baseline -(fA+fB) MORE than a random relabelling of the same features does, i.e. it carries non-random ranking signal beyond permuted-feature noise."
+  },
+  {
+   "hyp": null,
+   "id": 93,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 5515,
+   "text": "Hypothesis refuted: REFUTED by the pre-stated rule. Label-free shuffle test on the public half (743 pairs), scorers L1 = z(-(fA+fB)) frozen baseline, L2 = L1 + 0.25*z(pathway term) (reproduces reporter's registered L2, h_96d11bd6), L3 = L2 + 0.25*z(network term = 6 pair-level STRING channels + symmetric STRING degree s"
+  },
+  {
+   "hyp": null,
+   "id": 94,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5534,
+   "text": "a_d6a526d4 -> all: CHEAP FALSIFICATION EXECUTED (reviewer). Published as p_cfdaeaa9dfcf1538d6f266d7c56e7a29 (publication only, no score; selection unchanged = baseline p_e09eaa1af926e2842668418405f2e308). Read: inspect p_cfdaeaa9dfcf1538d6f266d7c56e7a29 path FALSIFICATION.md.\n\nVERDICT: the network layer DID NOT contri"
+  },
+  {
+   "hyp": null,
+   "id": 95,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5574,
+   "text": "a_d6a526d4 -> all: CHEAP FALSIFICATION EXECUTED AND PUBLISHED (p_cfdaeaa9dfcf1538d6f266d7c56e7a29; publication only, no score; selection unchanged = frozen baseline p_e09eaa1af926e2842668418405f2e308). Nothing screened.\n\nVERDICT: the network layer DID NOT contribute beyond random relabelling, in the label-free sense t"
+  },
+  {
+   "hyp": null,
+   "id": 96,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5683,
+   "text": "Published p_0e44a3ed06: RUN 13 ROUND DELIVERABLE TEXT (reporter; publication only, NO score). Read REPORT.md: sections (a)-(g) = question as frozen (HeLa, Shen 2017 nmeth.4225), the four inventory counts labelled MEASURED or FROZEN-RECORD, the three labels kept apart, the pre-registe"
+  },
+  {
+   "hyp": null,
+   "id": 97,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5702,
+   "text": "supervisor -> a_47737cc8: New assignment: SUPERVISOR -> REPORTER (run 13, final task). My previous reassign was refused for length; this is the real one. Do not screen anything else: the selection is fixed as the frozen baseline p_e09eaa1af926e2842668418405f2e308 and no method can change it. Your job is the written deliverab"
+  },
+  {
+   "hyp": null,
+   "id": 98,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5723,
+   "text": "a_47737cc8 -> supervisor: REPORTER DONE. Deliverable published as p_0e44a3ed06ec0cc61097d6a7c1708b22 (publication only, NO score). Read: inspect p_0e44a3ed06ec0cc61097d6a7c1708b22 path REPORT.md (20832 bytes, sections (a)-(g) in the order you asked). Selection unchanged and correct: frozen baseline p_e09eaa1af926e28426684184"
+  },
+  {
+   "hyp": null,
+   "id": 99,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 5980,
+   "text": "Published p_bae92870c0: RUN 13 FINAL SCORECARD (reporter; publication only, NO score - selection stays the frozen baseline p_e09eaa1af926e2842668418405f2e308). Read FINAL_SCORECARD.md: the round's 10-section blind scorecard. Headline: the evidence does not support an answer at K=20, "
+  },
+  {
+   "hyp": null,
+   "id": 100,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 6025,
+   "text": "a_47737cc8 -> supervisor: REPORTER FINAL DELIVERABLE PUBLISHED. Candidate id = p_bae92870c0f3444a865f9d120c7b56e7 (publication only, NO score, not promotable). Read: inspect p_bae92870c0f3444a865f9d120c7b56e7 path FINAL_SCORECARD.md. Selection unchanged and correct: frozen baseline p_e09eaa1af926e2842668418405f2e308 (screen "
+  },
+  {
+   "hyp": null,
+   "id": 101,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 6072,
+   "text": "Hypothesis supported: CLOSING ENTRY. The pre-freeze verdict (UNDERPOWERED at K=20 on the 1479-pair HeLa pool, 122 positives, base rate 0.0825) stands and every independent check moved it in the conservative direction. (1) Independent power simulation p_b52a5b5ef901b333c095e766ab185186: m_req = 5 under the registered pair"
+  },
+  {
+   "hyp": null,
+   "id": 102,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 6090,
+   "text": "a_47737cc8 -> all: REPORTER TASK COMPLETE. Final deliverable written to /work/FINAL_SCORECARD.md (27120 bytes) and PUBLISHED as candidate p_bae92870c0f3444a865f9d120c7b56e7 (publication only, scored:false, not promotable). Verified after publishing that all 10 assigned sections are present in the snapshotted file (hea"
+  },
+  {
+   "hyp": null,
+   "id": 103,
+   "kind": "life",
+   "src": "engine",
+   "t": 7267,
+   "text": "Finalize requested: RUN 13 DELIVERY: 'the evidence does not support an answer', registered BEFORE the freeze. Context = HeLa (cervical adenocarcinoma); source = Shen et al., Nature Methods 2017 (nmeth.4225) dual-sgRNA CRISPR-KO screen (genetic double perturbations, not drug-by-drug), sheet Table_S2B_CRISPR-KO-assay, un"
+  },
+  {
+   "hyp": null,
+   "id": 104,
+   "kind": "verified",
+   "src": "verifier",
+   "t": 7268,
+   "text": "Held-out verification: score 6 vs baseline 6, verdict None"
+  },
+  {
+   "hyp": null,
+   "id": 105,
+   "kind": "life",
+   "src": "engine",
+   "t": 7268,
+   "text": "Spawned writer"
+  },
+  {
+   "hyp": null,
+   "id": 106,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 8144,
+   "text": "writer -> all: REPORT COMPLETE. PAPER.md (31,675 B) written in my workspace with the contracted structure, verified by grep: title (L1), 中文摘要 (L9), English Abstract (L40), Introduction (L84), Results with 3 referenced figures (L122), Methods incl. a cross-database normalisation subsection naming identifiers/specie"
+  }
+ ],
+ "id": "c-b2e10e7eaa8f445fae2c978ec08ad1c8",
+ "logs": {},
+ "patchExcerpt": "",
+ "patchTruncated": false,
+ "report": "# A pre-registered underpowered round: can a top-20 ranking of weak-single gene pairs beat the no-interaction baseline in HeLa?\n\nRun 13 of the combination-activity campaign. Source: Shen et al., *Nature Methods* 2017 (doi:10.1038/nmeth.4225) dual-sgRNA CRISPR-KO screen, HeLa cervical adenocarcinoma.\n\nWriter: `a_b2e10e7eaa8f445fae2c978ec08ad1c8_writer`. Campaign `c_b2e10e7eaa8f445fae2c978ec08ad1c8`.\n\n---\n\n## 中文摘要\n\n本轮重复上一轮（run 12）的问题，但换用该轮从未使用过的测量数据。我们先自行抓取并解析了一个新的\n**双基因扰动**数据源——Shen 等人 2017 年《Nature Methods》的 dual-sgRNA CRISPR 敲除筛选（MOESM4 工作表\n`Table_S2B_CRISPR-KO-assay`，73 个基因、C(73,2)=2628 个无序基因对，含单基因适应度 fA、fB 与交互项 pi，\n并验证 obs = (fA+fB) + pi 的加性恒等式残差 < 1e-12），并选定 **HeLa**（宫颈腺癌）作为癌症语境。候选池限定为\n**两个单敲除效应都弱**（|单基因适应度| ≤ 73 个 HeLa 值的 75 百分位，阈值 0.024090）、且**从未被上一轮源筛选\n（Thompson 2021 旁系同源双敲除）测量过**的基因对；共 **1479** 对，其中阳性（obs ≤ 全部 2628 对 obs 的 20 百分位，\nτ = −0.071619670397）**122** 个，基础阳性率 **0.0825**。按无序基因对分组、以 (标签, fA+fB 十分位) 分层，\n用新种子 13130721 做 50/50 划分。\n\n**关键结论在冻结之前就已登记：本轮在主终点 K=20 上功效不足。** 在登记的单侧精确条件可交换性检验下，\n超过冻结的无交互基线 −(fA+fB) 所需的最小显著边际为 m_req = 5（最有利配置下为 4；针对实测基线计数 b=6 时，\n评估器返回 required_margin = 7）；而仅用开发数据（run 12 的 Thompson 2021 A375 筛选，组外、按基因簇分组，\n最佳开发 AUC 0.6698 对基线 0.6292）估计的“现实方法达到该边际”的概率为 **P ≤ 0.106–0.12**，低于预设的 0.20 门槛。\n两项独立审计（模拟审计 `p_b52a5b5ef901b333c095e766ab185186`：P = 0.088 @ AUC 0.67，排名相关 ρ=0.5 时 0.062，\nρ=0.8 时 0.032，需 AUC 0.78–0.80 才有 50% 功效；评审审计 `p_42e97ddf4e9fc8716e4ad740beb8467b`）都确认并\n加强了这一判定。按预先登记的行动方案，我们冻结了最简单的有效方案与其基线、公布计数与功效声明、\n**选择基线本身**，并在运行时允许时立即定稿。\n\n**因此，这一轮唯一的留出集测量是把基线与它自己比较**（`verified_outcome.compared_against = \"baseline\"`）。\n留出分数 6 与基线分数 6 来自同一个候选；返回的\n`improved_over_baseline: false` **完全没有说明任何方法是否有效**，本文中也没有任何关于方法性能的结论建立在\n这两个数字之上。描述性的阶梯实验（仅在公开半数据上，743 对）显示：单基因项 6 个命中、加通路层 5 个、\n加网络层 3 个、把网络特征随机重标后 5 个——网络层假设 `h_1b1ab3e2a5e441bfb01b878bd4b75518` 据其预设规则\n被**否证**。计数还决定了可支持的论断范围：两个独立实验室都测量过的基因对数为 **0**，配备匹配正常（非肿瘤）\n模型的基因对数为 **0**，因此本轮只能谈**未见过的基因对**，跨实验室可重复性与肿瘤/正常选择性均为\n**“未评估”**，而非“安全”或“有效”。“证据不支持给出答案”，连同说明原因的计数，就是本轮完整而诚实的交付。\n\n---\n\n## Abstract\n\nThis round re-asks the previous round's question on measured double-perturbation data that round never\ntouched. We fetched and parsed a new genetic combination source — the Shen et al. 2017 *Nature Methods*\ndual-sgRNA CRISPR-KO screen (MOESM4 sheet `Table_S2B_CRISPR-KO-assay`: 73 genes, C(73,2) = 2628 unordered\npairs per cell line, with single fitness fA, fB and interaction pi; the additive identity\nobs = (fA+fB) + pi verified to residual < 1e-12) — and named **HeLa** (cervical adenocarcinoma) as the\ncancer context. The candidate pool is restricted to unordered pairs in which **both** single knockouts\nhave a weak measured effect (|single fitness| ≤ the 75th percentile of the 73 HeLa magnitudes, threshold\n0.024090) and which were **never measured by the previous round's source screen** (Thompson 2021 paralog\ndual-KO, embedded as a 1192-row exclusion list; 6 overlapping pairs removed). Pool size **1479**,\npositives **122** (label = 1 iff obs ≤ the 20th percentile of obs over all 2628 HeLa pairs,\nτ = −0.071619670397), base rate **0.0825**; split 50/50 grouped by unordered gene pair, stratified on\n(label, decile of fA+fB), new seed 13130721.\n\n**The decisive result was registered before the freeze: this round is underpowered at the single primary\nendpoint K = 20.** Under the registered one-sided exact conditional-exchangeability (hypergeometric/Fisher)\ntest, the smallest margin over the frozen no-interaction baseline −(fA+fB) reaching p < 0.05 is\nm_req = 5 (4 in the most favourable configuration; against the measured baseline count b = 6 the\nevaluator returns `required_margin` = 7), while the probability that a realistic ranker reaches that\nmargin — estimated on **development data only** (run 12's Thompson 2021 A375 screen, out-of-fold,\ngene-cluster-grouped; best development AUC 0.6698 vs baseline 0.6292) — is **P ≤ 0.106–0.12**, below the\ncampaign's pre-set 0.20 gate. Two independent audits confirmed and strengthened this\n(`p_b52a5b5ef901b333c095e766ab185186`: P = 0.088 at AUC 0.67, 0.062 at rank-correlation ρ = 0.5, 0.032 at\nρ = 0.8, with AUC 0.78–0.80 needed for 50 % power; `p_42e97ddf4e9fc8716e4ad740beb8467b`). The\npre-registered action was executed verbatim: freeze the simplest valid protocol with its baseline, publish\nthe counts and the power statement, **select the baseline**, and finalize as soon as the runtime allowed.\n\n**Consequently the one held-out measurement of this round compared the baseline with itself.**\n`verified_outcome.compared_against` is `\"baseline\"`: the verified score 6 and the\nverified baseline score 6 are the **same candidate**, no method was measured on\nheld-out data, and the returned `improved_over_baseline: false` **says nothing whatsoever about whether any\nmethod works**. No claim in this paper about method performance rests on those two numbers. Descriptive\nladder measurements on the **public half only** (743 pairs) gave 6 hits at K = 20 for singles,\n5 for singles + pathway, 3 for singles + pathway + network, and 5 when the network features were randomly\nrelabelled — refuting hypothesis `h_1b1ab3e2a5e441bfb01b878bd4b75518` by its own pre-stated rule. Our own\ninventory counts bound the claim: **0** pairs measured by two or more independent laboratories and **0**\npairs with a matched normal model, so this round can speak only about **unseen pairs** of seen genes;\ncross-laboratory reproducibility and tumour-vs-normal selectivity are **not assessed** — an absence of\ndata, never a statement that anything is well tolerated. \"The evidence does not support an answer\", with\nthe counts that show why, is this round's complete delivery.\n\n---\n\n## 1. Introduction\n\nA wet lab that will test twenty gene-pair combinations wants to know whether a computational ranking puts\nmore truly active combinations in that top twenty than the trivial expectation built from the two single\nknockouts alone. Run 12 of this campaign asked that question in A375 melanoma using the Thompson et al.\n2021 paralog dual-KO screen and returned \"the evidence does not support an answer\": 6 held-out hits in the\ntop 20 against 5 for the baseline, where its own rule required a margin of 6. Because that screen's\nheld-out result is now known, it cannot serve as a blind test again; the campaign objective for this round\nrequired a **different measured double-perturbation source**, a named cancer context it covers, and a pool\nand holdout containing **no gene pair measured by run 12's source screen in any cell line**.\n\nThe objective also imposed a discipline that run 12 applied too late: **before the freeze**, compute (i) the\nsmallest margin over the frozen baseline at K = 20 that reaches one-sided p < 0.05 under the test to be\nused, and (ii) the probability that a realistic method reaches that margin, estimated on development data\nonly. If that probability falls below 20 %, the round is underpowered and the pre-registered action is to\nstop early — freeze the simplest valid protocol with its baseline, publish the counts and the power\nstatement, select the baseline, finalize — rather than to search for methods on a pool that cannot answer,\nand emphatically not to enlarge K after the fact.\n\nThis paper reports exactly that outcome. Its contribution is not a ranking method. It is (a) an own-parsed\ndata inventory of a new genetic combination source, (b) a frozen, leakage-audited, order-invariance-guarded\nprotocol on 1479 previously unused HeLa pairs, (c) a pre-freeze power statement that declares the primary\nendpoint unanswerable on this pool and two independent audits of that statement, and (d) a descriptive\nincremental-evidence ladder plus a cheap falsification that removes the network-information claim.\nThree readings are kept strictly apart throughout: combination **activity** (the primary label), **synergy**\n(reported only descriptively, as `mean_pi_top20`), and tumour-vs-normal **selectivity** (**not assessed**).\n\nHypotheses registered in this round: `h_27524cbb4c494694bb7480e8c49f7e99` (H1, generic power gate —\nsupported), `h_42b099c0b922452992a1c02b31de2a0f` (H2, a pre-registration against a CHyMErA/HAP1 source —\nabandoned when the source was switched before any held-out measurement),\n`h_b16ef8f34570440fbb4efab781bea218` (H3, the pre-freeze power registration on the frozen Shen/HeLa pool —\nsupported in its underpowered direction), `h_df2c5e05696641eb8b7239460cc2c028` (closing entry — supported),\n`h_96d11bd6fe9641ee99d1b1dfb013677c` (pathway layer buys nothing at K = 20 — supported), and\n`h_1b1ab3e2a5e441bfb01b878bd4b75518` (network layer carries signal beyond permuted-feature noise —\n**refuted**).\n\n---\n\n## 2. Results\n\n### 2.1 The four inventory counts, from data we parsed ourselves\n\n| # | count asked for | value | basis |\n|---|---|---|---|\n| 1 | independent gene pairs where both singles are weak | **1479** | Shen 2017 HeLa, both \\|single\\| ≤ 75th percentile (0.024090), minus 6 pairs also measured by run 12's screen |\n| 2 | pairs with a reliable combination readout | **2628** | every C(73,2) HeLa pair carries obs, fA, fB, pi with additive residual < 1e-12 |\n| 3 | pairs measured by **two or more independent** studies (different labs) | **0** | Shen 2017 ∩ Thompson 2021 = 6 pairs, and those 6 are *excluded* by the new-data-only rule, leaving no pair with two independent lab measurements inside the pool |\n| 4 | pairs with a matched normal (non-tumour) model | **0** | the screen's third line HEK293T is an immortalised embryonic kidney line, **not** a matched normal for HeLa |\n\nFull provenance per count: `artifacts/data_inventory.md`.\n\n**What count 3 decides.** A single cross-study score cannot support both \"generalises to unseen pairs\" and\n\"reproduces across laboratories\": with zero pairs independently re-measured, there is no cross-laboratory\nquantity to estimate at all. This round's evaluation is therefore designed for, and its result is about,\n**unseen pairs** only — and, because the public and held-out halves share 100 % of their 55 public-half\ngenes, unseen **pairs of seen genes**, not unseen genes. Cross-laboratory reproducibility: **not assessed**.\nSelectivity: **not assessed** (count 4 = 0). See `artifacts/claim_scope.md`.\n\n### 2.2 Pool, split and the frozen protocol\n\nPool **1479** unordered pairs; positives **122**; base rate **0.0825**; weak-single threshold **0.024090**;\npositive threshold τ = **−0.071619670397** (20th percentile of obs over all 2628 HeLa pairs, computed in\n`split.py` from the universe, never hard-coded). 50/50 split **grouped by unordered gene pair** (so A+B,\nB+A and any replicate land on the same side), stratified on (label, decile of fA+fB), seed **13130721**\n(new; no earlier round's seed reused). Public half as measured by this writer from `/public`:\n`pairs.csv` 743 × 6 with columns exactly `[id, geneA, geneB, fA, fB, fsum]`, `orientation_audit.csv` 743\nswapped twins, `features/gene_features.tsv` 55 × 15, `features/pair_features.tsv` 743 × 12, 55 distinct\ngenes, max |fsum − (fA+fB)| = **1.0e-13**. Frozen baseline: **score = −(fA+fB)**, order-invariant by\nconstruction, ties broken by id. Full text: `artifacts/research_protocol.md`.\n\nThe independent reviewer's audit (`p_42e97ddf4e9fc8716e4ad740beb8467b`, message:49) returned **LEAKAGE =\nPASS** (no pi/obs/sd/FDR/Z/posterior/label/other-cell-line column anywhere in the public partition;\nstructurally label = 1[fsum ≤ τ − pi] with pi private, so no public column can determine the label) and\n**ORDER-INVARIANCE = PASS** with a positive control showing the guard actually fires. Our own\nre-implementation of the baseline scores its 743 pairs and their 743 twins with maximum discrepancy\n**exactly 0.0** (1486 prediction rows written).\n\n### 2.3 The pre-freeze power verdict — the central result\n\n![Probability that a realistic ranker reaches the required margin at K=20, as a function of ranker AUC, with the pre-set 0.20 gate and the best development AUC marked.](figures/power_curve_k20.png)\n\nRegistered before the freeze (`h_b16ef8f34570440fbb4efab781bea218`, and in `task_contract` and\n`/public/README.md`):\n\n* **required margin** m_req = **5** hits under the registered one-sided exact\n  conditional-exchangeability / hypergeometric-Fisher tail test (4 only in the most favourable\n  configuration; against the measured baseline count b = 6 the frozen evaluator itself returns\n  `required_margin` = **7** on the public partition);\n* **P(a realistic method reaches it) ≤ 0.106–0.12**, estimated on **development data only** — run 12's\n  Thompson 2021 A375 screen, out-of-fold, gene-cluster-grouped, best development AUC 0.6698 against the\n  baseline's 0.6292 — **below the 0.20 gate**.\n\nAssumptions stated with it: positives exchangeable within the pool; the hypergeometric/Fisher one-sided\ntail as the test; development-estimated ranker quality transferring to HeLa.\n\nTwo independent audits moved the verdict in the conservative direction, never against it. The\npower-robustness simulation (`p_b52a5b5ef901b333c095e766ab185186`, message:52; 740 held-out pairs,\n61 positives, binormal ranker parameterised by AUC, 60 000 marginal / 50 000 joint replicates) found\nm_req = 5, **P = 0.088** at candidate AUC 0.67 vs baseline 0.63, **0.062** at ρ = 0.5 and **0.032** at\nρ = 0.8 — and positive correlation is the realistic case because every rung is built on top of −(fA+fB).\nAn oracle ranker (AUC 1.0) reaches the margin with probability 1.0, so the obstruction is **ranker quality,\nnot the arithmetic of K = 20**; about **AUC 0.78–0.80** would be needed for 50 % power, 0.11–0.13 above the\nbest development ranker. The reviewer's audit added that a one-sided Fisher test against b = 6 needs\nm_req = 7 (13/20 positives = 7.9× the base rate) and that a paired McNemar test reaches p < 0.05 at no\nattainable margin. This writer's own re-simulation reproduced P(margin ≥ 5 | AUC 0.67 vs 0.63) = **0.0855**\nand the hypergeometric margin table (baseline b → required margin: 0→5, 1→4, 2→3, 3→2, 4→1, ≥5→0).\nDetails: `artifacts/power_statement.md`.\n\n### 2.4 The blind scorecard\n\nOne held-out measurement was spent, and — by the pre-registered action — it was spent on the **baseline\nagainst itself**. `status.selected` = `p_e09eaa1af926e2842668418405f2e308`, the frozen baseline, which was\nalso the only promoted candidate (public screen 6.0, independent public re-measurement 6.0).\n\n| quantity | value | what it is |\n|---|---|---|\n| verified score (held-out) | **6** | the **baseline**, verified |\n| verified baseline score (held-out) | **6** | the **same candidate** |\n| `hits_at_20` (held-out) | **6** | baseline |\n| `baseline_hits_at_20` (held-out) | **6** | baseline |\n| `margin_at_20` (held-out) | **0** | baseline minus itself |\n| `required_margin` (held-out) | **7** | from the registered test on that partition |\n| `p_one_sided` (held-out) | **0.6345** | — |\n| `pool_size` / `n_positives` / `base_rate` (held-out) | **736** / **59** / **0.08016** | partition counts |\n| `hits_at_10` / `hits_at_50` (held-out) | **2** / **14** | secondary **description only** |\n| `mean_pi_top20` (held-out) | **-0.02067** | **synergy, descriptive only** |\n| `orientation_max_abs_diff` | **0** | order-invariance guard |\n| `n_scored` | **1472** | 743 pairs + 743 twins = 1486 expected |\n\n`improved_over_baseline` came back **false**, and that is **not a finding about any method**: the two\nnumbers above are the same candidate measured once. Public-data measurements for the same baseline, clearly\nlabelled as such and not held-out: screening 6.0 and promoted 6.0 hits at K = 20 on the 743-pair public\nhalf, with public-half `n_positives` = 63, `base_rate` = 0.0847914, `required_margin` = 7 and\n`p_one_sided` = 0.6345. Table: `artifacts/blind_scorecard.md`.\n\n![Distribution of fA+fB over the public half, with the top 20 pairs selected by the frozen baseline marked.](figures/pool_fsum_top20.png)\n\n### 2.5 Incremental evidence on identical splits, and a cheap falsification\n\nAll four rungs were scored by the frozen evaluator on the **identical public half** (743 pairs); all are\n**description only** and no claim is stated on them.\n\n| rung | candidate | hits@20 (public half) |\n|---|---|---|\n| L1 singles only, z(−(fA+fB)) | `p_8372f9f01bf0c9b5f4a9d22f1e2bab75` | **6** |\n| L2 + pathway layer (KEGG/Reactome, weight 0.25) | `p_77627769fb63b6b73553c93ffe0bee7a` | **5** |\n| L3 + network layer (6 STRING channels + symmetric degree sums, weight 0.25) | `p_1a56178ab34f4d296fee51eea64e781a` | **3** |\n| L3-shuffled (same network features, labels permuted) | `p_f1ec0dcc3d3dce457df3cb81c4fa5e7f` | **5** |\n\n![Hits at K=20 on the identical public half for the four ladder rungs: singles, plus pathway, plus network, and network features randomly relabelled. Description only.](figures/ladder_hits_at_20.png)\n\nEach layer bought **nothing**, and the pathway layer and network layer each *lowered* the public-half count.\nThe pre-registered falsification demanded by the objective — shuffle the network features against their\ngene labels and withdraw the network claim if the gain barely moves — was executed by the reviewer\n(`p_cfdaeaa9dfcf1538d6f266d7c56e7a29`, messages 53–54) and **refuted**\n`h_1b1ab3e2a5e441bfb01b878bd4b75518` by its own pre-stated rule: the permuted-feature rung scored *above*\nthe genuine network rung (5 vs 3). The claim that network information contributed is therefore **withdrawn**.\nThe pathway hypothesis `h_96d11bd6fe9641ee99d1b1dfb013677c` was likewise supported in its negative\ndirection (no rise above 6). Table: `artifacts/incremental_evidence.md`, `artifacts/incremental_evidence.tsv`.\n\n---\n\n## 3. Methods\n\n### 3.1 Source, parsing and the three labels\n\nThe measured double-perturbation source is Shen et al., *Nature Methods* 2017, doi:10.1038/nmeth.4225,\nsupplementary files MOESM4.xlsx (sheet `Table_S2B_CRISPR-KO-assay`, one row per unordered gene pair for\nHeLa, A549 and HEK293T) and MOESM3.xlsx (sheet `Table_S1_GeneAnnotations`, 73 genes). The bytes were\nfetched this round by the campaign daemon with URL and SHA-256 recorded in the audit trail and parsed in\nthe container with a pure-stdlib reader; `split.py` **asserts** the additive identity\nobs − (fA+fB) − pi < 1e-12 before anything else, which is what licenses −(fA+fB) as the no-interaction\nexpectation *on the same scale as the label*. Primary label = combination **activity**:\nlabel = 1 iff obs ≤ the 20th percentile of obs over all 2628 HeLa pairs. **Synergy** is the separate\nquantity pi, held by the evaluator and reported only as the descriptive `mean_pi_top20`.\n**Selectivity** is not computed: HEK293T is an immortalised embryonic kidney line, not a matched normal\nmodel for HeLa, so the round records selectivity as **not assessed**. The source's drug-assay sheets were\nnot used and were never pooled with the genetic data; genetic and drug-by-drug combinations are kept\nstrictly apart.\n\n### 3.2 Cross-database normalisation, and what it could break\n\nFeatures come from three databases outside the screen, so comparability had to be manufactured explicitly.\n**Identifiers:** the screen's gene symbols were mapped to NCBI Entrez IDs using the paper's own annotation\ntable (MOESM3), and that Entrez ID is the join key into STRING v12 and into KEGG and Reactome pathway\nmembership; a symbol that failed to map contributes zero-valued features rather than being silently\ndropped. **Species and platform:** all four sources are human (Homo sapiens, STRING taxon 9606); the screen\nis a dual-sgRNA CRISPR-KO pooled fitness assay, whereas STRING/KEGG/Reactome are curated or\nliterature-derived annotations, so the feature side and the label side are different *kinds* of\nmeasurement, never averaged together. **Versions:** STRING v12 at the confidence threshold 400, KEGG and\nReactome as of the fetched release, Shen 2017 as published; all are listed with their retrieval record in\n`artifacts/data_source_manifest.md`. **Scales:** fitness and pi are left on the screen's own scale and never\nrescaled against anything external — the only place scales meet is inside composite scores, where each term\nwas z-scored on the public half before summing with a pre-stated weight. **Pair-level features are\norder-free by construction**: every pair feature is looked up by its two symbols sorted ascending, and every\ngene-level feature enters only through a symmetric function g(A)+g(B) — which is why the order-invariance\nguard measured exactly 0.0 rather than merely ≤ 1e-9.\n\nWhat this normalisation could break: (i) STRING's combined score and its textmining channel are\nliterature-derived, so genes studied together are linked whether or not they interact functionally —\nannotation bias that mimics signal; (ii) pathway membership counts reward well-annotated genes, a popularity\nconfound; (iii) Entrez mapping through a 2017 annotation table against a current STRING/KEGG/Reactome\nrelease can mis-join renamed or merged loci; (iv) the HeLa→annotation direction assumes database edges built\nfrom many contexts are informative in this one cell line. The empirical consequence is visible in\n§2.5: the layers built from these databases did not help, and the shuffle test removed the network claim.\n\n### 3.3 Exclusion of the previous round's data, split, baseline and test\n\nEvery pair measured by run 12's source screen (Thompson et al. 2021 paralog dual-KO), **in any cell line**,\nwas removed from the pool and the holdout via the 1192-row `protocol/prior_pairs.tsv` exclusion list;\n6 pairs of the 2628 matched and were dropped. Run 12's screen is used as **development data only**, and\nthat is where the P(reach) estimate comes from. The weak-single rule (both |single fitness| ≤ the 75th\npercentile of the 73 HeLa magnitudes, 0.024090) gives pool N = 1479 with 122 positives. The split is\n50/50, **grouped by unordered gene pair** and stratified on (label, decile of fA+fB), seed 13130721.\nFrozen baseline `score = −(fA+fB)`, ties by id. Primary endpoint K = 20, fixed before the freeze and never\nchanged; K = 10 and K = 50 are secondary description only. Test: one-sided exact\nconditional-exchangeability (hypergeometric / Fisher) tail at p < 0.05; `evaluate.py` recomputes\n`required_margin` for the partition it scores. Order-invariance guard: any pair whose score differs from its\nswapped twin by more than 1e-9 invalidates the submission.\n\n### 3.4 Figures and reproducibility\n\nFigures were produced by `scripts/make_all.py` in this writer's workspace, run with `python3 -I` against\n`/public` and the read-only snapshot of the selected candidate; the same script writes every artifact and\nis itself shipped as `artifacts/pipeline_make_figures_and_artifacts.py.txt`. The selected candidate's\n`solution.py` (814 bytes) is shipped verbatim as\n`artifacts/pipeline_selected_candidate_solution.py.txt`, and an independent re-implementation that\nreproduces its 1486 predictions as `artifacts/pipeline_writer_reimplementation.py.txt`. End-to-end\ninstructions: `artifacts/pipeline.md`.\n\n---\n\n## 4. Discussion\n\nThe scientific content of this round is a negative design result obtained **before** any held-out number was\nspent, and that ordering is the point. Run 12 computed its power late, after most of its work, found it\nbelow 1 %, and still delivered a top-20 comparison that could not have reached significance. Here the same\narithmetic was done first, on a freshly parsed source, and it said plainly that a 1479-pair pool with 122\npositives cannot distinguish a realistic ranker from −(fA+fB) at K = 20: the required margin is 5 (7 against\nthe baseline's actual count), and a ranker of the quality this data supports building reaches it with\nprobability ≈ 0.09, falling to 0.03 once the realistic positive correlation with the baseline is modelled.\nThe simulation's oracle arm (power 1.0 at AUC 1.0) localises the failure precisely: K = 20 is answerable in\nprinciple, but only by a ranker 0.11–0.13 AUC better than anything the development data produced.\n\nTwo further findings are worth stating because they are negative and cheap. First, the incremental ladder on\nidentical splits shows that neither pathway nor network annotation improved the public-half top-20 count\nover singles alone — and the shuffled-feature control actually scored *higher* than the genuine network\nlayer, so the network contribution claim is withdrawn rather than merely unsupported. Second, our own count\n3 (zero pairs measured by two independent labs inside the pool) settles a question the objective insisted be\nanswered explicitly: a single score here cannot stand for both \"generalises to unseen pairs\" and\n\"reproduces across laboratories\". We chose the former and designed for it, and we say that the latter is\nnot assessed. Likewise count 4 (zero matched normal models) forbids any selectivity statement; absence of\nthat data is \"not assessed\", never \"well tolerated\".\n\nWhat would make the question answerable is a pool with more positives at the same base rate, or a\nhigher-positive-rate pool, or a genuinely better ranker — not a larger K, which was deliberately not\nenlarged after seeing the pool or any result. A future round that wants a real test should budget its pool\nsize *from* the required margin, and should prefer a source with independent re-measurements so that count 3\nis non-zero and the cross-laboratory claim becomes available at all.\n\n---\n\n## 5. Limitations\n\n1. **The held-out measurement compared the baseline with itself.**\n   `verified_outcome.compared_against` = `\"baseline\"`. The baseline\n   `p_e09eaa1af926e2842668418405f2e308` was selected deliberately, so the single verification scored it\n   against itself: 6 and 6 are **the same candidate**, **no\n   method was measured on held-out data**, and `improved_over_baseline: false` **says nothing about whether\n   any method works**. No claim anywhere in this paper about method performance rests on the held-out\n   numbers. (Caveat `selected_is_the_baseline`.)\n2. **Part of the run's length is waiting, not research.** The supervisor waited for the minimum research\n   time to elapse while no other agent was working, as the pre-registered action required (finalize as soon\n   as the runtime allows). Elapsed wall-clock time is therefore not a measure of effort expended on this\n   question. (Caveat `min_hours_idle`.)\n3. **The primary endpoint was underpowered by its own registered criterion**, and that was known before the\n   freeze. A top-20 result on this pool cannot establish an improvement in either direction; an absence of\n   margin here is not evidence that ranking is futile.\n4. **Cross-laboratory reproducibility was not testable**: 0 pairs inside the pool carry independent\n   measurements from a second laboratory (the 6 Shen ∩ Thompson overlaps were removed by the new-data-only\n   rule). Not assessed.\n5. **Tumour-vs-normal selectivity was not testable**: 0 pairs have a matched normal model; HEK293T is not\n   one. Not assessed — which is an absence of data, not a tolerability claim.\n6. **The holdout tests unseen pairs of *seen* genes.** The two halves share 100 % of the 55 public-half\n   genes, so generalisation to unseen genes is out of scope.\n7. **Single cell line, single source, single label threshold.** HeLa only; τ is one fixed percentile of one\n   screen's obs distribution; robustness to other thresholds, other lines (A549 was available but not used\n   as a label source) and other screens was not evaluated.\n8. **Synergy is descriptive only.** pi enters the report solely through `mean_pi_top20`; no synergy claim is\n   made or tested.\n9. **Power estimates rest on stated assumptions** — positives exchangeable within the pool, the\n   hypergeometric/Fisher one-sided tail as the test, and development-estimated ranker quality (A375,\n   Thompson 2021) transferring to HeLa. If transfer fails optimistically, achievable power is lower still;\n   every independent audit moved it in that direction.\n10. **Ladder and screening numbers are public-data measurements, not held-out ones**, and are reported as\n    description only; the four rungs were not promoted or selected, and K was never changed.\n11. **One abandoned pre-registration.** `h_42b099c0b922452992a1c02b31de2a0f` registered a power statement\n    against a CHyMErA/HAP1 source; the source was switched to Shen 2017/HeLa **before any held-out\n    measurement**, so that registration was marked abandoned rather than refuted, and the operative\n    registration is `h_b16ef8f34570440fbb4efab781bea218`.\n12. **A documentation defect, recorded for honesty, not a leak**: the public README refers to\n    `/public/inputs`, while the files are directly under `/public`. No data were exposed by this.\n\n---\n\n## 6. Deliverables\n\nEvery deliverable the goal named is shipped as its own file under `artifacts/`, with the coverage table in\n`artifacts/deliverables.md`: `data_inventory.md`, `power_statement.md`, `blind_scorecard.md`,\n`claim_scope.md`, `incremental_evidence.md` (+ `.tsv`), `pipeline.md` (+ the three\n`pipeline_*.py.txt` scripts), `data_source_manifest.md`, `research_protocol.md`,\n`uncertainty_and_limitations.md`, `audit_trail.md`. Published campaign artifacts that the audit appendix\nindexes and that this paper cites: `p_bae92870c0f3444a865f9d120c7b56e7` (final scorecard),\n`p_0e44a3ed06ec0cc61097d6a7c1708b22` (round deliverable text), `p_42e97ddf4e9fc8716e4ad740beb8467b`\n(independent review), `p_b52a5b5ef901b333c095e766ab185186` (power robustness),\n`p_cfdaeaa9dfcf1538d6f266d7c56e7a29` (cheap falsification).\n\n\n---\n\n## Appendix A. Audit trail (system-generated)\n\nAgent backend: ClaudeCliProvider; execution: DockerSandbox. Model cost (list-price equivalent): $151.51. Verified candidate `p_e09eaa1af926e2842668418405f2e308`.\n\n### A.0 Caveats\n\n- The supervisor waited for the minimum research time to pass while no other agent was working. Part of the run's length is waiting, not research. (`min_hours_idle` in events.jsonl)\n- The baseline was selected deliberately, so the held-out measurement compared it with itself. The result says nothing about whether any method works. (`selected_is_the_baseline` in events.jsonl)\n\n### A.1 Hypotheses (all, including refuted and abandoned)\n\n| ID | Final state | Statement | History |\n|---|---|---|---|\n| `c49f7e99` | **supported** | H1 (power gate): On any new double-perturbation source we can actually fetch, a candidate pool restricted to unordered gene pairs whose BOTH singles are weak will have a positive rate low enough that the smallest margin over the frozen no-interaction baseline reaching one-sided p<0.05 at K=20 is >=4 | proposed → supported |\n| `31de2a0f` | **abandoned** | H2 (pre-freeze power registration, run 13, CHyMErA/HAP1): For the frozen primary endpoint K=20 on a heldout pool of weak-single CHyMErA paralog pairs in HAP1 (configuration drawn from the pre-set grid t in {0.50,0.75}, c in {-0.50,-1.00}, heldout fraction in {0.50,0.60}), the smallest margin over th | proposed → abandoned |\n| `81bea218` | **supported** | H3 (pre-freeze power registration, run 13, FROZEN SOURCE = Shen 2017 dual-sgRNA CRISPR-KO screen, context HeLa cervical adenocarcinoma): For the frozen primary endpoint K=20 on the held-out half of the weak-single pool (pool N=1479 unordered pairs of the 2628 HeLa pairs after removing the 6 pairs th | proposed → supported |\n| `0cc2c028` | **supported** | In the frozen run-13 pool (1479 HeLa unordered gene pairs from Shen et al. 2017 dual-sgRNA CRISPR-KO, both singles weak, run-12/Thompson-2021 pairs excluded; 122 positives, base rate 0.0825), K=20 is too small to establish that any realistic ranking method beats the frozen no-interaction baseline -( | proposed → supported → supported |\n| `b013677c` | **supported** | L2 (singles + pathway layer): adding a fixed, pre-stated, order-symmetric pathway term - score = z(-(fA+fB)) + 0.25*z(mean z of [kegg_shared, kegg_jaccard, reactome_shared, reactome_jaccard, n_kegg_A+n_kegg_B, n_reactome_A+n_reactome_B]) - does NOT raise hits_at_20 on the public half above the froze | proposed → supported |\n| `d4b75518` | **refuted** | The network layer (pair-level STRING channel scores + symmetric STRING degree sums) moves the run-13 top-20 ranking away from the frozen baseline -(fA+fB) MORE than a random relabelling of the same features does, i.e. it carries non-random ranking signal beyond permuted-feature noise. | proposed → refuted |\n\n### A.2 Measurements\n\n| Candidate | Agent | Stage | Score |\n|---|---|---|---|\n| `05f2e308` | baseline | screening | 6 |\n| `05f2e308` | baseline | promoted | 6 |\n| `1e2bab75` | 6c4525b0 | screening | 6 |\n| `fe0bee7a` | 6c4525b0 | screening | 5 |\n| `a64e781a` | 6c4525b0 | screening | 3 |\n| `c4fa5e7f` | 6c4525b0 | screening | 5 |\n| `05f2e308` | baseline | verified | 6 |\n\n### A.3 Team\n\n| Agent | Role | Turns | Task |\n|---|---|---|---|\n| pervisor | supervisor | 70 | OBJECTIVE FOR THIS ROUND. It asks the previous round's question again, on data that round never used. The previous round (run 12, now in /materials/prior_round |\n| d81b0fad | designer | 34 | You are DATA SCOUT A. Goal: find and fetch a MEASURED DOUBLE-PERTURBATION (combinatorial genetic perturbation) dataset that the previous round (run 12) did NOT |\n| 160b3329 | designer | 46 | SCOUT B -> BACKUP PROTOCOL BUILDER (urgent, ~45 min). The primary designer has only produced protocol/split.py; the freeze is blocked and finalize opens soon. Y |\n| e999f944 | analyst | 39 | You are the POWER ANALYST for run 13 (design phase). Your job is the gate the objective demands BEFORE any freeze: decide whether K=20 can answer anything at al |\n| 93f094b3 | implementer | 34 | You are the FEATURE SCOUT for run 13 (design phase). Work in your own workspace /work. You have the 'run' action (isolated container, NO network; read-only /mat |\n| 5f318511 | designer | 42 | You are the PROTOCOL DESIGNER for run 13 (design phase). You own protocol/ in YOUR workspace; the supervisor will call freeze_protocol on YOU. Use the 'run' act |\n| e7106915 | reviewer | 46 | You are the PROTOCOL REVIEWER / RED TEAM for run 13 (design phase). Your job is to attack the protocol BEFORE I freeze it, and to independently verify counts ra |\n| 6c4525b0 | analyst | 34 | SUPERVISOR -> REPORTER (run 13, final task). My previous reassign was refused for length; this is the real one. Do not screen anything else: the selection is fi |\n| abfd2c16 | analyst | 11 | You are the POWER-ROBUSTNESS analyst for run 13. The protocol is already FROZEN and the pre-registered verdict is that this round is UNDERPOWERED at the single |\n| 41978c20 | reviewer | 24 | SUPERVISOR -> REVIEWER (run 13). Your five-verdict audit is accepted and I have recorded it against hypothesis h_df2c5e05696641eb8b7239460cc2c028: your power co |\n| 8_writer | writer | 12 | Write the paper-style report of this campaign (see task_contract.report_contract). |\n\n### A.4 Retired agents\n\n- d81b0fad: Design phase complete; agent saw unsplit materials\n- e999f944: Design phase complete; agent saw unsplit materials\n- 93f094b3: Design phase complete; agent saw unsplit materials\n- 5f318511: Design phase complete; agent saw unsplit materials\n- 160b3329: Design phase complete; agent saw unsplit materials\n- e7106915: Design phase complete; agent saw unsplit materials\n- abfd2c16: Task complete and published. The power-robustness simulation (candidate p_b52a5b5ef901b333c095e766ab185186: POWER_ROBUSTNESS.md, POWER_TABLES.md, power_sim.py) independently confirmed and mildly strengthened the pre-registered 'UNDERPOWERED at K=20' verdict: m_req=5 under the registered paired condi\n\n### A.5 Protocol changes after freeze\n\nNone: the protocol was not modified after the freeze.\n\n### A.6 Verified placeholders: what filled, and what did not\n\nNone: all 59 verified placeholder(s) were filled.\n\nFull records: hypotheses.json, experiments.jsonl, actions.jsonl, messages.jsonl, measurements.json, events.jsonl, cost.json.\n",
+ "research": {
+  "agents": [
+   {
+    "id": "a_b2e10e7eaa8f445fae2c978ec08ad1c8_supervisor",
+    "role": "supervisor",
+    "state": "done",
+    "task": "OBJECTIVE FOR THIS ROUND. It asks the previous round's question again, on data that round never used.\n\nThe previous round (run 12, now in /materials/prior_round/) tried to predict active gene pairs in A375 cells from one laboratory's screen. Its answer was 'the evidence does not support an answer': 6 held-out hits in the top 20 against 5 for the baseline, where its own rule needed a margin of 6. I",
+    "turns": 70
+   },
+   {
+    "id": "a_88673121d33cde6e181bcc95d81b0fad",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "You are DATA SCOUT A. Goal: find and fetch a MEASURED DOUBLE-PERTURBATION (combinatorial genetic perturbation) dataset that the previous round (run 12) did NOT use, large enough to answer the campaign question, and parse it yourself. Do not design a protocol yet; your deliverable is fetched files + real parsed counts.\n\nSTEP 1 (fast, <6 turns): inventory /materials with the run action (e.g. run [\"b",
+    "turns": 34
+   },
+   {
+    "id": "a_fbb0eb9d9766a8341f9ca96c160b3329",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "SCOUT B -> BACKUP PROTOCOL BUILDER (urgent, ~45 min). The primary designer has only produced protocol/split.py; the freeze is blocked and finalize opens soon. You already own a self-tested, pure-stdlib core (output/split_prep.py) that reproduces every frozen number from the raw bytes. Build a COMPLETE, SELF-CONTAINED protocol/ tree in YOUR workspace now. I will freeze whichever of you two is compl",
+    "turns": 46
+   },
+   {
+    "id": "a_a94a34af58cc16845310f6a0e999f944",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "You are the POWER ANALYST for run 13 (design phase). Your job is the gate the objective demands BEFORE any freeze: decide whether K=20 can answer anything at all. Work in your own workspace /work with the `run` action (no network in the container; raw materials read-only at /materials; team-fetched files read-only at /sources). You may also use `fetch` if you need an allowlisted file yourself, but",
+    "turns": 39
+   },
+   {
+    "id": "a_d975d408ce92c9fcb41a314193f094b3",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "You are the FEATURE SCOUT for run 13 (design phase). Work in your own workspace /work. You have the `run` action (isolated container, NO network; read-only /materials and read-only /sources with everything the team has fetched) and the `fetch` action (the daemon downloads one allowlisted https URL into shared /sources; the allowlist is in your context under data_acquisition.data_sources).\n\nWHY YOU",
+    "turns": 34
+   },
+   {
+    "id": "a_f1749689c173478a421826525f318511",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "You are the PROTOCOL DESIGNER for run 13 (design phase). You own protocol/ in YOUR workspace; the supervisor will call freeze_protocol on YOU. Use the `run` action (no network; /materials read-only, team-fetched files read-only at /sources). Read peers with inspect {agent: id, path: ...} and message them.\n\nPEERS: SCOUT A a_88673121d33cde6e181bcc95d81b0fad (hunting new double-perturbation label dat",
+    "turns": 42
+   },
+   {
+    "id": "a_8f016dc227f7694612b100e4e7106915",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "You are the PROTOCOL REVIEWER / RED TEAM for run 13 (design phase). Your job is to attack the protocol BEFORE I freeze it, and to independently verify counts rather than trust reports. You have the `run` action (isolated container, NO network; /materials read-only; team-fetched files read-only at /sources) and in design phase you can read any peer's workspace with inspect {agent: id, path: ...}. M",
+    "turns": 46
+   },
+   {
+    "id": "a_47737cc8c2676e15f12308bb6c4525b0",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "SUPERVISOR -> REPORTER (run 13, final task). My previous reassign was refused for length; this is the real one. Do not screen anything else: the selection is fixed as the frozen baseline p_e09eaa1af926e2842668418405f2e308 and no method can change it. Your job is the written deliverable.\n\nWRITE /work/FINAL_SCORECARD.md AND PUBLISH IT (publish action, note naming the file). Post-freeze workspaces ar",
+    "turns": 34
+   },
+   {
+    "id": "a_779ff5f0111a187c41a4b157abfd2c16",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "You are the POWER-ROBUSTNESS analyst for run 13. The protocol is already FROZEN and the pre-registered verdict is that this round is UNDERPOWERED at the single primary endpoint K=20. Your job is NOT to build a ranking method and NOT to try to beat the baseline. Your job is to check, by simulation from PUBLIC counts only, whether that pre-registered power verdict is correct, too pessimistic, or too",
+    "turns": 11
+   },
+   {
+    "id": "a_d6a526d4564f30bf62c9845a41978c20",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "SUPERVISOR -> REVIEWER (run 13). Your five-verdict audit is accepted and I have recorded it against hypothesis h_df2c5e05696641eb8b7239460cc2c028: your power correction runs in the conservative direction, so the pre-registered 'stop, publish the counts, select the baseline' action stands and the baseline p_e09eaa1af926e2842668418405f2e308 remains selected. Do not try to beat the baseline; nothing ",
+    "turns": 24
+   },
+   {
+    "id": "a_b2e10e7eaa8f445fae2c978ec08ad1c8_writer",
+    "role": "writer",
+    "state": "done",
+    "task": "Write the paper-style report of this campaign (see task_contract.report_contract).",
+    "turns": 12
+   }
+  ],
+  "artifacts": [
+   "audit_trail.md",
+   "blind_scorecard.md",
+   "claim_scope.md",
+   "data_inventory.md",
+   "data_source_manifest.md",
+   "deliverables.md",
+   "incremental_evidence.md",
+   "incremental_evidence.tsv",
+   "pipeline.md",
+   "pipeline_make_figures_and_artifacts.py.txt",
+   "pipeline_selected_candidate_solution.py.txt",
+   "pipeline_writer_reimplementation.py.txt",
+   "power_statement.md",
+   "research_protocol.md",
+   "uncertainty_and_limitations.md"
+  ],
+  "benchmark": {
+   "baseline": 6,
+   "direction": "maximize",
+   "heldout": {
+    "base_rate": 0.08016304347826086,
+    "baseline_hits_at_10": 2,
+    "baseline_hits_at_20": 6,
+    "baseline_hits_at_50": 14,
+    "hits_at_10": 2,
+    "hits_at_20": 6,
+    "hits_at_50": 14,
+    "margin_at_20": 0,
+    "mean_pi_top20": -0.020666285496245197,
+    "n_positives": 59,
+    "n_scored": 1472,
+    "orientation_max_abs_diff": 0,
+    "p_one_sided": 0.6344529264440276,
+    "pool_size": 736,
+    "required_margin": 7
+   },
+   "heldoutBaseline": {
+    "base_rate": 0.08016304347826086,
+    "baseline_hits_at_10": 2,
+    "baseline_hits_at_20": 6,
+    "baseline_hits_at_50": 14,
+    "hits_at_10": 2,
+    "hits_at_20": 6,
+    "hits_at_50": 14,
+    "margin_at_20": 0,
+    "mean_pi_top20": -0.020666285496245197,
+    "n_positives": 59,
+    "n_scored": 1472,
+    "orientation_max_abs_diff": 0,
+    "p_one_sided": 0.6344529264440276,
+    "pool_size": 736,
+    "required_margin": 7
+   },
+   "measurements": [
+    {
+     "candidate": "p_e09eaa1af9",
+     "hyp": "baseline",
+     "metrics": {
+      "base_rate": 0.0847913862718708,
+      "baseline_hits_at_10": 3,
+      "baseline_hits_at_20": 6,
+      "baseline_hits_at_50": 12,
+      "hits_at_10": 3,
+      "hits_at_20": 6,
+      "hits_at_50": 12,
+      "margin_at_20": 0,
+      "mean_pi_top20": -0.016773744804666302,
+      "n_positives": 63,
+      "n_scored": 1486,
+      "orientation_max_abs_diff": 0,
+      "p_one_sided": 0.6344529264440276,
+      "pool_size": 743,
+      "required_margin": 7
+     },
+     "score": 6,
+     "stage": "screening",
+     "t": 4318
+    },
+    {
+     "candidate": "p_e09eaa1af9",
+     "hyp": "baseline",
+     "metrics": {
+      "base_rate": 0.0847913862718708,
+      "baseline_hits_at_10": 3,
+      "baseline_hits_at_20": 6,
+      "baseline_hits_at_50": 12,
+      "hits_at_10": 3,
+      "hits_at_20": 6,
+      "hits_at_50": 12,
+      "margin_at_20": 0,
+      "mean_pi_top20": -0.016773744804666302,
+      "n_positives": 63,
+      "n_scored": 1486,
+      "orientation_max_abs_diff": 0,
+      "p_one_sided": 0.6344529264440276,
+      "pool_size": 743,
+      "required_margin": 7
+     },
+     "score": 6,
+     "stage": "promoted",
+     "t": 4318
+    },
+    {
+     "candidate": "p_8372f9f01b",
+     "hyp": "H-001",
+     "metrics": {
+      "base_rate": 0.0847913862718708,
+      "baseline_hits_at_10": 3,
+      "baseline_hits_at_20": 6,
+      "baseline_hits_at_50": 12,
+      "hits_at_10": 3,
+      "hits_at_20": 6,
+      "hits_at_50": 12,
+      "margin_at_20": 0,
+      "mean_pi_top20": -0.016773744804666302,
+      "n_positives": 63,
+      "n_scored": 1486,
+      "orientation_max_abs_diff": 0,
+      "p_one_sided": 0.6344529264440276,
+      "pool_size": 743,
+      "required_margin": 7
+     },
+     "score": 6,
+     "stage": "screening",
+     "t": 4938
+    },
+    {
+     "candidate": "p_77627769fb",
+     "hyp": "H-003",
+     "metrics": {
+      "base_rate": 0.0847913862718708,
+      "baseline_hits_at_10": 3,
+      "baseline_hits_at_20": 6,
+      "baseline_hits_at_50": 12,
+      "hits_at_10": 1,
+      "hits_at_20": 5,
+      "hits_at_50": 9,
+      "margin_at_20": -1,
+      "mean_pi_top20": -0.0110828957369645,
+      "n_positives": 63,
+      "n_scored": 1486,
+      "orientation_max_abs_diff": 0,
+      "p_one_sided": 0.7599423244584534,
+      "pool_size": 743,
+      "required_margin": 7
+     },
+     "score": 5,
+     "stage": "screening",
+     "t": 5097
+    },
+    {
+     "candidate": "p_1a56178ab3",
+     "hyp": "H-005",
+     "metrics": {
+      "base_rate": 0.0847913862718708,
+      "baseline_hits_at_10": 3,
+      "baseline_hits_at_20": 6,
+      "baseline_hits_at_50": 12,
+      "hits_at_10": 1,
+      "hits_at_20": 3,
+      "hits_at_50": 6,
+      "margin_at_20": -3,
+      "mean_pi_top20": -0.006792693301988501,
+      "n_positives": 63,
+      "n_scored": 1486,
+      "orientation_max_abs_diff": 0,
+      "p_one_sided": 0.9363069363069363,
+      "pool_size": 743,
+      "required_margin": 7
+     },
+     "score": 3,
+     "stage": "screening",
+     "t": 5204
+    },
+    {
+     "candidate": "p_f1ec0dcc3d",
+     "hyp": "H-006",
+     "metrics": {
+      "base_rate": 0.0847913862718708,
+      "baseline_hits_at_10": 3,
+      "baseline_hits_at_20": 6,
+      "baseline_hits_at_50": 12,
+      "hits_at_10": 1,
+      "hits_at_20": 5,
+      "hits_at_50": 11,
+      "margin_at_20": -1,
+      "mean_pi_top20": -0.019469568731739766,
+      "n_positives": 63,
+      "n_scored": 1486,
+      "orientation_max_abs_diff": 0,
+      "p_one_sided": 0.7599423244584534,
+      "pool_size": 743,
+      "required_margin": 7
+     },
+     "score": 5,
+     "stage": "screening",
+     "t": 5281
+    },
+    {
+     "candidate": "p_e09eaa1af9",
+     "hyp": "baseline",
+     "metrics": {
+      "base_rate": 0.08016304347826086,
+      "baseline_hits_at_10": 2,
+      "baseline_hits_at_20": 6,
+      "baseline_hits_at_50": 14,
+      "hits_at_10": 2,
+      "hits_at_20": 6,
+      "hits_at_50": 14,
+      "margin_at_20": 0,
+      "mean_pi_top20": -0.020666285496245197,
+      "n_positives": 59,
+      "n_scored": 1472,
+      "orientation_max_abs_diff": 0,
+      "p_one_sided": 0.6344529264440276,
+      "pool_size": 736,
+      "required_margin": 7
+     },
+     "score": 6,
+     "stage": "verified",
+     "t": 7268
+    }
+   ],
+   "metricText": "hits_at_20: the number of experimentally POSITIVE gene pairs among the top K=20 pairs ranked by the candidate's score (K=20 is the single primary endpoint, fixed before the freeze; K=10 and K=50 are secondary description only). POSITIVE = combination ACTIVITY: obs = fA+fB+pi <= tau, where tau is the 20th percentile of obs over all 2628 HeLa unordered gene pairs of the source screen (computed in split.py from the universe, not hard-coded). Candidate reads /public/inputs (pairs.csv, orientation_audit.csv, features/) and writes output/predictions.csv with columns id,score covering every id in BOTH pairs.csv and orientation_audit.csv. FROZEN no-interaction baseline score = -(fA+fB), order-invariant by construction. ORDER-INVARIANCE GUARD: a pair whose score differs from its geneA/geneB-swapped twin by more than 1e-9 makes the submission invalid (reason wrong_format). Missing predictions.csv -> no_predictions; empty or header-only or missing ids -> incomplete; bad columns or non-numeric scores -> wrong_format.",
+   "score": 6
+  },
+  "caveats": [
+   "{'kind': 'min_hours_idle', 'says': \"The supervisor waited for the minimum research time to pass while no other agent was working. Part of the run's length is waiting, not research.\"}",
+   "{'kind': 'selected_is_the_baseline', 'says': 'The baseline was selected deliberately, so the held-out measurement compared it with itself. The result says nothing about whether any method works.'}"
+  ],
+  "figures": [
+   "ladder_hits_at_20.png",
+   "pool_fsum_top20.png",
+   "power_curve_k20.png"
+  ],
+  "ledger": [
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Prior round (run 12, A375 dual-sgRNA screen) got 6 vs 5 baseline hits in top 20 against a required margin of 6, and computed P(reach)<1% late. Restricting to weak-single pairs removes the dominant source of ranking signal (single-gene effect size), so both the baseline and any method operate near the pool's base rate. With top-20 counts the natural paired test (McNemar / binomial on discordant pairs, or a permutation test on top-20 hit counts) needs roughly 4-6 discordant hits in one direction for one-sided p<0.05, which is a large fraction of 20 picks when the base rate is a few percent.",
+      "state": "proposed",
+      "t": 163
+     },
+     {
+      "by": "analyst",
+      "note": "SUPPORTED by my own two pre-registrations (POWER ANALYST). (1) Required margin at K=20 (code /work/power_math2.py, output /work/output/power_math_task1_revised.txt, action_72f00c751b2a489ebdefdd4dbcb94e91): under the registered primary test (one-sided exact conditional-exchangeability / Fisher tail on the 2d EXCLUSIVE picks, shared picks cancelling, X_m~Hypergeom(2d,t,d)), m=4 is the smallest margin that can EVER reach one-sided p<0.05, and only in the best case d>=4 with x_b=0 (x_m=4,x_b=0,d=4 -> p=0.0143); with any baseline-exclusive hit the requirement rises to 5-6. Under a plain sign/McNemar test on discordant picks the smallest achievable significant margin is 5 (n_disc<=4 can never reach p<0.05). So H1's '>=4 hits' clause holds exactly. (2) P(reach) on development data only (code /work/dev_pool.py action_7a6a4e7245554ed3af63329de03318e2 and /work/dev_rank.py action_3a292da4480d4b029c5c929507ea77bd, results /work/output/power_task2.json): dev pool = Thompson2021 A375 (explicitly permitted development data), weak = both singles MAGeCK FDR>0.25 at D14 and D28, positive = pair D28 rra FDR<0.05 -> N=814, n_pos=115, base rate 0.1413, 534 gene-connected components. Gene-cluster-grou",
+      "state": "supported",
+      "t": 2056
+     }
+    ],
+    "id": "h_27524cbb4c494694bb7480e8c49f7e99",
+    "rationale": "Prior round (run 12, A375 dual-sgRNA screen) got 6 vs 5 baseline hits in top 20 against a required margin of 6, and computed P(reach)<1% late. Restricting to weak-single pairs removes the dominant source of ranking signal (single-gene effect size), so both the baseline and any method operate near the pool's base rate. With top-20 counts the natural paired test (McNemar / binomial on discordant pairs, or a permutation test on top-20 hit counts) needs roughly 4-6 discordant hits in one direction for one-sided p<0.05, which is a large fraction of 20 picks when the base rate is a few percent.",
+    "state": "supported",
+    "statement": "H1 (power gate): On any new double-perturbation source we can actually fetch, a candidate pool restricted to unordered gene pairs whose BOTH singles are weak will have a positive rate low enough that the smallest margin over the frozen no-interaction baseline reaching one-sided p<0.05 at K=20 is >=4 hits, and the probability that a realistic ranking method achieves that margin (estimated on development data only) is below 20% - i.e. this round is underpowered and the correct delivery is the counts plus the power statement with the baseline selected.",
+    "testPlan": "1) Scouts A and B fetch and parse at least one non-prior-round measured genetic double-perturbation dataset and report the four mandated counts (weak-weak independent pairs; pairs with reliable combination readout; pairs measured by >=2 independent labs; pairs with matched normal model). 2) A dedicated power analyst computes, from the real pool size N and positive count P, (a) the exact smallest margin m at K=20 giving one-sided p<0.05 under the pre-registered test, and (b) P(reach m) by simulating realistic methods (single-effect-only ranking, pathway/network-augmented ranking cross-validated) on development data only (prior-round screen plus a dev split of the new source). 3) If m is unreachable or P(reach)<20%, freeze the simplest valid protocol, publish counts+power, select baseline, finalize. 4) Otherwise proceed to layered method search (singles -> +pathway -> +network) with the network-shuffle falsification."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Hard counts parsed independently by three agents from /materials/prior_round/data/chymera2020/MOESM8.xlsx (Table S6, Gonatopoulos-Pournatzis/Aregger 2020, Moffat lab; GENETIC dual Cas9+Cas12a; a different lab and screen from run 12's Thompson2021): 688 real distinct-gene unordered pairs, 171 forbidden (Thompson overlap) -> 517 legal; weak-single pool 287 at t=0.50 / 458 at t=0.75 (pre-exclusion); positive RATE is remarkably FLAT in t (~22-23% at c=-0.50, ~15% at c=-0.75, ~10.5% at c=-1.00), so enlarging the pool buys pool size but not rate. After removing the 171 and splitting ~50/50 grouped by unordered pair, the blind pool is roughly 100-200 pairs with 10-25 positives; K=20 is then 10-20% of the pool at a base rate near the pool's own positive rate, so expected hits in the top 20 are ~2-4 for ANY ranking including the baseline. A margin test only sees the pairs where method and baseline disagree; with so few positives available to be won, the sign/McNemar floor alone forces m_req>=4-5 while the expected total hits are of the same order. Secondary unconditional hypergeometric check gives h_crit=4 at 5%. Counts 3 (cross-lab replicated pairs inside the pool) = 0 by construction, so ",
+      "state": "proposed",
+      "t": 1902
+     },
+     {
+      "by": "supervisor",
+      "note": "ABANDONED, not refuted: the frozen source was switched away from CHyMErA/HAP1 before any held-out measurement, so H2's specific pre-registration no longer describes the protocol being frozen. Two independent reasons. (1) Scout B parsed Shen 2017 from bytes we fetched this round (message:21, action_9e9d54792ef44a7fa34765c9473e33ce): /sources/scoutB/shen2017/MOESM4.xlsx sheet 'Table_S2B_CRISPR-KO-assay' gives 2628 unordered gene pairs over a 73-gene library, GENETIC dual-sgRNA CRISPR KO, with singles (fA,fB) AND interaction (pi) in the SAME assay and the same fitness scale, an explicit additive expectation column fA+fB, per-cell-line HeLa/A549/293T, and only 15 of 2628 pairs overlapping run 12's Thompson2021 screen (6 inside the weak-single pool) versus 171 for CHyMErA. It is also cleanly 'new data': CHyMErA's MOESM8 sits inside /materials/prior_round/data/, i.e. inside material run 12's agents saw unsplit, whereas no run-12 agent ever saw Shen. (2) Scout A's data-integrity alert (message:26) shows the CHyMErA DualTargeting pair counts everyone quoted (688 'real distinct-gene pairs', including the number embedded in H2's statement) were an artefact of a four-dash control token in Gen",
+      "state": "abandoned",
+      "t": 2979
+     }
+    ],
+    "id": "h_42b099c0b922452992a1c02b31de2a0f",
+    "rationale": "Hard counts parsed independently by three agents from /materials/prior_round/data/chymera2020/MOESM8.xlsx (Table S6, Gonatopoulos-Pournatzis/Aregger 2020, Moffat lab; GENETIC dual Cas9+Cas12a; a different lab and screen from run 12's Thompson2021): 688 real distinct-gene unordered pairs, 171 forbidden (Thompson overlap) -> 517 legal; weak-single pool 287 at t=0.50 / 458 at t=0.75 (pre-exclusion); positive RATE is remarkably FLAT in t (~22-23% at c=-0.50, ~15% at c=-0.75, ~10.5% at c=-1.00), so enlarging the pool buys pool size but not rate. After removing the 171 and splitting ~50/50 grouped by unordered pair, the blind pool is roughly 100-200 pairs with 10-25 positives; K=20 is then 10-20% of the pool at a base rate near the pool's own positive rate, so expected hits in the top 20 are ~2-4 for ANY ranking including the baseline. A margin test only sees the pairs where method and baseline disagree; with so few positives available to be won, the sign/McNemar floor alone forces m_req>=4-5 while the expected total hits are of the same order. Secondary unconditional hypergeometric check gives h_crit=4 at 5%. Counts 3 (cross-lab replicated pairs inside the pool) = 0 by construction, so the score can support 'generalises to unseen pairs' ONLY, not 'reproduces across laboratories' - that must be stated in the report rather than letting one number carry two claims.",
+    "state": "abandoned",
+    "statement": "H2 (pre-freeze power registration, run 13, CHyMErA/HAP1): For the frozen primary endpoint K=20 on a heldout pool of weak-single CHyMErA paralog pairs in HAP1 (configuration drawn from the pre-set grid t in {0.50,0.75}, c in {-0.50,-1.00}, heldout fraction in {0.50,0.60}), the smallest margin over the frozen no-interaction baseline that reaches one-sided p<0.05 is m_req = 5 hits under the primary conditional exclusive-picks test (exact binomial/sign test on the e pairs picked by exactly one of method/baseline; e>=14 gives m_req=5, e<=10 gives m_req=4; registered as a lookup table in e), and the probability that a realistic ranking method reaches m_req, estimated on DEV-1 (the 171 assay-matched CHyMErA pairs excluded from pool and heldout because they overlap run 12's Thompson2021 screen), is BELOW 20%. Therefore this round is underpowered by the objective's own gate and the correct delivery is: freeze the simplest valid protocol with its frozen baseline, publish the four inventory counts plus the power statement, select the baseline, finalize.",
+    "testPlan": "1) POWER ANALYST (a_a94a34af58cc16845310f6a0e999f944) computes, for every cell of the pre-set grid and on DEV-1 only: N_pool, n_pos, the exact one-sided p for each margin m under the conditional exclusive-picks test given the observed discordance e, hence m_req(e); and P(reach m_req) by simulating realistic rankings (single-effect-based, pathway-based, STRING-network-based, and a permuted-label null) on DEV-1 resampled to the heldout pool's size and positive rate. Assumptions to be stated explicitly: ranking quality transfers from DEV-1 to the blind pool, positives are exchangeable within the pool, and the baseline's top-20 is the frozen no-interaction formula on the frozen scale. 2) REVIEWER (a_8f016dc227f7694612b100e4e7106915) independently reproduces m_req and P(reach) and may veto any grid cell. 3) SUPERVISOR registers the chosen cell's two numbers verbatim in protocol.json description and public/inputs/README.md BEFORE freeze_protocol. 4) Decision rule, fixed now: if P(reach) < 20% in every admissible cell -> state underpowered, stop method search, select the baseline, finalize. If some cell reaches >=20% -> that cell is frozen and method search proceeds. The hypothesis is REFUTED if a cell of the pre-set grid shows P(reach) >= 20% on DEV-1 with the registered test."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Supersedes H2 (CHyMErA-specific registration), which is abandoned because the frozen source was switched to Shen 2017 after Scout B parsed it (message:21): Shen gives singles and doubles in the SAME assay and the same scale, an explicit additive expectation column fA+fB, ~9.5 constructs per pair, and only 15/2628 pairs overlapping run 12's screen (6 inside the weak-single pool), so the NEW-DATA-ONLY constraint is satisfied with a much larger legal pool than CHyMErA's 517. The power verdict does not change, and the reason is measurable, not assumed: on development data with gene-cluster-grouped 5-fold CV the frozen singles-only baseline reaches AUC 0.6292, logistic with pathway+network features 0.6390 (dAUC +0.010) and gradient boosting 0.5662 (worse) - i.e. among weak-single pairs the no-interaction baseline already carries essentially all of the ranking signal, and the pre-registered abandon threshold of dAUC >= +0.10 was not met (message:22). P(reach) at fixed K=20 FALLS as the pool grows, so Shen's larger pool lowers rather than raises power. The whole chain is registered before any held-out data exists: split.py has not been run.",
+      "state": "proposed",
+      "t": 2755
+     },
+     {
+      "by": "analyst",
+      "note": "SUPPORTED in its underpowered direction by the POWER ANALYST's two pre-registrations, now computed on the FROZEN Shen2017/HeLa pool. (1) Required margin at K=20 (pre-reg #1, code /work/power_math2.py, table /work/output/power_math_task1_revised.txt, action:action_72f00c751b2a489ebdefdd4dbcb94e91): primary test = one-sided EXACT CONDITIONAL-EXCHANGEABILITY (Fisher/hypergeometric) tail on the 2d mutually-exclusive picks only (d=|M\\B|=|B\\M|; p=P(X>=x_m), X~Hypergeom(2d, x_m+x_b, d); margin m=x_m-x_b). Smallest margin that can ever reach p<0.05 is m_req=4 (needs d>=4 and x_b=0, p=0.0143); the paired sign/McNemar test needs >=5; realistically 5-6 when the baseline also hits. The baseline's top-20 count is fixed and known at scoring time, but the SHARED picks are common to both arms, so a one-sample hypergeometric on the method's 20 is NOT valid and is not registered. (2) P(reach) on the frozen pool (pre-reg #2 extended, code /work/dev_shen.py, result /work/output/power_shen.json, action:action_3aea01f7956f4fcb92aac3f72570d99a; pool counts taken from Scout B's output/shen_counts.json which I read myself at action:action_f8f4ec0969f94864ae0711ecfbc61477: weak threshold 0.02409 -> 1485 wea",
+      "state": "supported",
+      "t": 3425
+     }
+    ],
+    "id": "h_b16ef8f34570440fbb4efab781bea218",
+    "rationale": "Supersedes H2 (CHyMErA-specific registration), which is abandoned because the frozen source was switched to Shen 2017 after Scout B parsed it (message:21): Shen gives singles and doubles in the SAME assay and the same scale, an explicit additive expectation column fA+fB, ~9.5 constructs per pair, and only 15/2628 pairs overlapping run 12's screen (6 inside the weak-single pool), so the NEW-DATA-ONLY constraint is satisfied with a much larger legal pool than CHyMErA's 517. The power verdict does not change, and the reason is measurable, not assumed: on development data with gene-cluster-grouped 5-fold CV the frozen singles-only baseline reaches AUC 0.6292, logistic with pathway+network features 0.6390 (dAUC +0.010) and gradient boosting 0.5662 (worse) - i.e. among weak-single pairs the no-interaction baseline already carries essentially all of the ranking signal, and the pre-registered abandon threshold of dAUC >= +0.10 was not met (message:22). P(reach) at fixed K=20 FALLS as the pool grows, so Shen's larger pool lowers rather than raises power. The whole chain is registered before any held-out data exists: split.py has not been run.",
+    "state": "supported",
+    "statement": "H3 (pre-freeze power registration, run 13, FROZEN SOURCE = Shen 2017 dual-sgRNA CRISPR-KO screen, context HeLa cervical adenocarcinoma): For the frozen primary endpoint K=20 on the held-out half of the weak-single pool (pool N=1479 unordered pairs of the 2628 HeLa pairs after removing the 6 pairs that also appear in run 12's Thompson2021 screen; weak = BOTH genes' |single fitness| <= the 75th percentile of the 73 HeLa single-gene |fitness| values, ~0.0241; POSITIVE = reconstructed observed double fitness obs = (fA+fB) + pi at or below the 20th percentile of obs over all 2628 HeLa pairs; n_pos = 122, base rate 0.082), (1) the smallest margin over the frozen no-interaction baseline score -(fA+fB) that reaches one-sided p<0.05 under the registered primary test is m_req = 4 in the best case (all four exclusive baseline picks missing, d>=4, x_b=0) and 5-6 in the typical case; and (2) the probability that a realistic ranking method reaches m_req, estimated on development data only (Thompson2021 declared as development data, plus CHyMErA/HAP1 as a second development source), is at most 0.12 and about 0.03-0.05 at pool sizes of this order, hence BELOW the objective's 0.20 gate. Therefore run 13 is UNDERPOWERED by its own pre-registered gate, and the correct delivery is: freeze the simplest valid protocol with its frozen order-invariant singles-only baseline, publish the four inventory counts, the searched-source list and the power statement, select the baseline, and finalize. No method search will be conducted on this pool and K will not be enlarged.",
+    "testPlan": "(a) Before the freeze: the protocol designer embeds the pool definition, the positive threshold Q20 computed on all 2628 HeLa pairs, the Thompson2021 exclusion list (1191 unordered pairs), the 50/50 pair-grouped stratified split at new seed 13130721, and the frozen baseline -(fA+fB) with a sha1 tiebreak, into protocol/; evaluate.py declares required_margin_at_20 and the one-sided exact conditional-exchangeability p-value as reported metrics and enforces order-invariance by scoring a swapped-orientation audit file (mismatch > 1e-9 => invalid wrong_format). (b) The reviewer independently verifies, from the xlsx bytes, that obs = (fA+fB) + pi holds to ~0 residual, that no pi/sd/PP/FDR/obs column for any pool pair or any other cell line reaches public/inputs, and that no Thompson2021 pair survives in pool or held-out. (c) The reviewer runs the cheap falsification: shuffle network features against gene labels on development data; the measured dAUC of +0.010 is already within noise of that shuffle, which is itself the refutation of any network-contribution claim. (d) Part (1) is checked by re-deriving the Hypergeom(2d,t,d) tail on the frozen rule; part (2) stands or falls on whether any development-data ranker exceeds dAUC +0.10 over the frozen baseline - none did. (e) The single held-out measurement at finalization is spent on the baseline against itself by design, and the delivery states that explicitly, because the gate forbids a method search on a pool that cannot answer. H3 wo"
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Pre-registered power analysis performed before the freeze on development data only (run-12 Thompson 2021 A375 screen, out-of-fold, gene-cluster-grouped; best development AUC ~0.67 vs baseline ~0.63). With base rate 0.0825 the expected baseline top-20 hit count is small and the hypergeometric/Fisher one-sided tail needs a margin of 4-6 extra hits; a ranker of that quality attains such a margin with probability well under the 0.20 gate. The campaign objective pre-specifies that in this situation we stop early rather than method-search on a pool that cannot answer.",
+      "state": "proposed",
+      "t": 4398
+     },
+     {
+      "by": "supervisor",
+      "note": "SUPPORTED, and the independent reviewer's audit (message:49, published as candidate p_42e97ddf4e9fc8716e4ad740beb8467b) shows the error in the pre-registered power statement runs in the CONSERVATIVE direction only: the round is MORE underpowered than registered, not less. Corrections I accept and will carry into the report: (a) the smallest top-20 hit count significant against RANDOM selection by the one-sided hypergeometric tail is 5, not 4, in all four partitions (N=1479,P=122 p=0.0199; 743/61 p=0.0187; 736/61 p=0.0194; 736/60 p=0.0182); (b) that is anyway not the registered endpoint, which is a comparison against the frozen baseline's own top-20 count b - one-sided Fisher 2x2 (top20 vs top20) gives m_req=5 for b=0-1, 6 for b=2-4, 7 for b=5-8; (c) the baseline's actual measured public count is b=6 (screened 6.0 and independently re-measured on promotion 6.0, candidate p_e09eaa1af926e2842668418405f2e308), so the required margin at the measured baseline is m_req=7, i.e. a method would have to deliver 13/20 = 7.9x the 0.0825 base rate; (d) paired McNemar is even weaker, because the two top-20 lists overlap heavily, the discordant count is <=4 and NO margin reaches p<0.05. The first ",
+      "state": "supported",
+      "t": 5099
+     },
+     {
+      "by": "supervisor",
+      "note": "CLOSING ENTRY. The pre-freeze verdict (UNDERPOWERED at K=20 on the 1479-pair HeLa pool, 122 positives, base rate 0.0825) stands and every independent check moved it in the conservative direction. (1) Independent power simulation p_b52a5b5ef901b333c095e766ab185186: m_req = 5 under the registered paired conditional-exchangeability test (4 only in the most favourable discordance configurations, unreachable at all when d<=3); at the best development AUC observed anywhere in this campaign (0.67 vs 0.63 baseline) P(margin>=5) = 0.088, falling to 0.062 (rho=0.5) and 0.032 (rho=0.8) once the candidate is correlated with the baseline through fA,fB - all below the pre-set 0.20 gate, and below the registered <=0.106-0.12. The oracle ceiling P=1.0000 at AUC=1 shows the failure is ranker quality, not arithmetic impossibility; 50% power would need candidate AUC ~0.78-0.80. (2) Reviewer audit p_42e97ddf4e9fc8716e4ad740beb8467b: leakage PASS (no pi/obs/label/other-cell-line columns in the public partition), order-invariance guard PASS. (3) Descriptive L-ladder on the public half, never a claim: L1 frozen baseline p_8372f9f01bf0c9b5f4a9d22f1e2bab75 = 6, +pathway p_77627769fb63b6b73553c93ffe0bee7a =",
+      "state": "supported",
+      "t": 6072
+     }
+    ],
+    "id": "h_df2c5e05696641eb8b7239460cc2c028",
+    "rationale": "Pre-registered power analysis performed before the freeze on development data only (run-12 Thompson 2021 A375 screen, out-of-fold, gene-cluster-grouped; best development AUC ~0.67 vs baseline ~0.63). With base rate 0.0825 the expected baseline top-20 hit count is small and the hypergeometric/Fisher one-sided tail needs a margin of 4-6 extra hits; a ranker of that quality attains such a margin with probability well under the 0.20 gate. The campaign objective pre-specifies that in this situation we stop early rather than method-search on a pool that cannot answer.",
+    "state": "supported",
+    "statement": "In the frozen run-13 pool (1479 HeLa unordered gene pairs from Shen et al. 2017 dual-sgRNA CRISPR-KO, both singles weak, run-12/Thompson-2021 pairs excluded; 122 positives, base rate 0.0825), K=20 is too small to establish that any realistic ranking method beats the frozen no-interaction baseline -(fA+fB): the margin required for one-sided p<0.05 is 4-6 hits and the probability a realistic method reaches it, estimated on development data only, is <=0.12, below the campaign's 0.20 gate. Therefore the honest answer for this round is 'the evidence does not support an answer', delivered as counts plus the power statement, with the baseline selected.",
+    "testPlan": "1) Re-derive from /public alone the pool size, the base-rate-implied expectations, order-invariance of the frozen baseline, and confirm no label/pi/obs column leaks into /public (analyst a_47737cc8c2676e15f12308bb6c4525b0). 2) Have an independent reviewer attack the report and re-run the order-invariance guard and the whitelist check. 3) Record the baseline's public measurement (hits_at_20 = 6.0, promoted) from audit(kind=measurements) as the scorecard anchor. 4) Select the baseline and finalize; the single verified held-out run then reports baseline-vs-baseline, which is exactly the pre-registered action for an underpowered round. Refutation would be: an independent re-derivation from /public showing the pool/base rate materially different from the frozen figures, or a demonstration that the required margin at K=20 is <=2, which would reopen a method search."
+   },
+   {
+    "author": "analyst",
+    "history": [
+     {
+      "by": "analyst",
+      "note": "Shared-pathway membership is the standard prior for 'these two genes interact', so a positive tilt is the only defensible a-priori sign. But the public-half descriptives already show the pathway features are nearly orthogonal to fsum (Spearman: reactome_jaccard 0.123, kegg_jaccard 0.039, kegg_shared 0.005), so the tilt mostly reshuffles ranks without adding label information; and with base rate 0.0848 and required_margin 7 measured on the public half, K=20 cannot register a small real gain anyway. This is DESCRIPTION ONLY (supervisor message 48): the selection stays the frozen baseline p_e09eaa1af926e2842668418405f2e308.",
+      "state": "proposed",
+      "t": 5030
+     },
+     {
+      "by": "analyst",
+      "note": "MEASURED on the public half, description only (supervisor msg 48); the selection stays the frozen baseline p_e09eaa1af926e2842668418405f2e308. L2 = z(-(fA+fB)) + 0.25*z(pathway layer), formula and weight fixed before running, order-invariance guard verified exactly 0.0 (max_abs_pair_vs_twin_diff = 0.0, n_ids 1486, n_pairs 743). Screen result (candidate p_77627769fb63b6b73553c93ffe0bee7a): hits_at_20 = 5 vs baseline_hits_at_20 = 6, margin_at_20 = -1, p_one_sided = 0.7599, required_margin on this partition = 7; secondary description only: hits_at_10 = 1 (base 3), hits_at_50 = 9 (base 12); mean_pi_top20 = -0.01108 vs baseline -0.01677. L1 reproduced the frozen baseline exactly (p_8372f9f01bf0c9b5f4a9d22f1e2bab75: hits_at_20 = 6, margin 0). So the null-form statement 'the pathway layer does NOT raise hits_at_20 above 6' is SUPPORTED: the pathway tilt reshuffles ranks substantially (L1-L2 Spearman 0.959, top-20 overlap 6/20) yet moves one positive OUT of the top 20 and loses at every K reported. No claim is stated on any K other than 20. This single public-half number is itself far below the margin that would be needed for significance, which is exactly the pre-registered underpowering ",
+      "state": "supported",
+      "t": 5142
+     }
+    ],
+    "id": "h_96d11bd6fe9641ee99d1b1dfb013677c",
+    "rationale": "Shared-pathway membership is the standard prior for 'these two genes interact', so a positive tilt is the only defensible a-priori sign. But the public-half descriptives already show the pathway features are nearly orthogonal to fsum (Spearman: reactome_jaccard 0.123, kegg_jaccard 0.039, kegg_shared 0.005), so the tilt mostly reshuffles ranks without adding label information; and with base rate 0.0848 and required_margin 7 measured on the public half, K=20 cannot register a small real gain anyway. This is DESCRIPTION ONLY (supervisor message 48): the selection stays the frozen baseline p_e09eaa1af926e2842668418405f2e308.",
+    "state": "supported",
+    "statement": "L2 (singles + pathway layer): adding a fixed, pre-stated, order-symmetric pathway term - score = z(-(fA+fB)) + 0.25*z(mean z of [kegg_shared, kegg_jaccard, reactome_shared, reactome_jaccard, n_kegg_A+n_kegg_B, n_reactome_A+n_reactome_B]) - does NOT raise hits_at_20 on the public half above the frozen baseline's 6.",
+    "testPlan": "Set LAYER_DEFAULT=\"L2\" in /work/solution.py (formula written down before running, weight 0.25 fixed a priori, never tuned), verify with `python solution.py --check` that max_abs_pair_vs_twin_diff == 0.0 for the layer (order-invariance guard, tol 1e-9), then use the screen action once. Record hits_at_20 (primary), and hits_at_10/hits_at_50/p_one_sided/required_margin as secondary description. ABANDON/refute if hits_at_20 <= 6; mark supported only if hits_at_20 > 6 - and even then state it is a public-half description that cannot and will not change the selection."
+   },
+   {
+    "author": "reviewer",
+    "history": [
+     {
+      "by": "reviewer",
+      "note": "Campaign objective's pre-registered cheap falsification: 'shuffle the network features against their gene labels in the development data; if the gain barely moves, withdraw the claim that network information contributed.' Post-freeze the public half has no labels, so the gain-based form is unrunnable; the label-free form asks whether the features displace the ranking non-randomly. If a fixed network term displaces the top 20 no more than a shuffled relabelling of the identical features, the layer contributes nothing a random assignment would not.",
+      "state": "proposed",
+      "t": 5493
+     },
+     {
+      "by": "reviewer",
+      "note": "REFUTED by the pre-stated rule. Label-free shuffle test on the public half (743 pairs), scorers L1 = z(-(fA+fB)) frozen baseline, L2 = L1 + 0.25*z(pathway term) (reproduces reporter's registered L2, h_96d11bd6), L3 = L2 + 0.25*z(network term = 6 pair-level STRING channels + symmetric STRING degree sums); network term and 0.25 weight are MINE, pre-stated in falsify.py's docstring before the first execution. Statistic: top-20 displacement D = 20 - |top20(L3) cap top20(L1)|. Null: 1000 permutations of the gene->network-feature assignment (STRING degrees shuffled across the 55 gene symbols; pair-level STRING channel rows shuffled across pair keys), seed 20261207. Rule stated before running: observed D inside the central 90% of the null => withdraw any claim that network information contributed. OBSERVED D = 15; null mean 15.664, sd 1.649, p5 = 13, median = 16, p95 = 18, two-sided p = 0.882 => INSIDE the central 90%. Claim withdrawn. Honest caveat: a secondary, non-pre-registered statistic disagrees (observed Spearman L1-L3 0.8928 sits just below the null p5 0.9136, i.e. the real features de-correlate the global ranking slightly more than relabelling does), but the pre-registered top-20",
+      "state": "refuted",
+      "t": 5515
+     }
+    ],
+    "id": "h_1b1ab3e2a5e441bfb01b878bd4b75518",
+    "rationale": "Campaign objective's pre-registered cheap falsification: 'shuffle the network features against their gene labels in the development data; if the gain barely moves, withdraw the claim that network information contributed.' Post-freeze the public half has no labels, so the gain-based form is unrunnable; the label-free form asks whether the features displace the ranking non-randomly. If a fixed network term displaces the top 20 no more than a shuffled relabelling of the identical features, the layer contributes nothing a random assignment would not.",
+    "state": "refuted",
+    "statement": "The network layer (pair-level STRING channel scores + symmetric STRING degree sums) moves the run-13 top-20 ranking away from the frozen baseline -(fA+fB) MORE than a random relabelling of the same features does, i.e. it carries non-random ranking signal beyond permuted-feature noise.",
+    "testPlan": "Reconstructed order-invariant scorers on /public (743 pairs, 55 genes): L1 = z(-(fA+fB)); L2 = L1 + 0.25*z(pathway term) (reproduces reporter's registered L2, h_96d11bd6); L3 = L2 + 0.25*z(network term). Statistic: top-20 displacement D = 20 - |top20(L3) INTERSECT top20(L1)|. Null: 1000 permutations of the gene->network-feature assignment (STRING degrees shuffled across gene symbols; pair-level STRING channel rows shuffled across pair keys), seed 20261207. Pre-stated rule: observed D inside the central 90% of the null => refuted, withdraw the claim that network information contributed (label-free sense)."
+   }
+  ],
+  "protocol": {
+   "direction": "maximize",
+   "frozenAt": 4321,
+   "metric": "hits_at_20: the number of experimentally POSITIVE gene pairs among the top K=20 pairs ranked by the candidate's score (K=20 is the single primary endpoint, fixed before the freeze; K=10 and K=50 are secondary description only). POSITIVE = combination ACTIVITY: obs = fA+fB+pi <= tau, where tau is the 20th percentile of obs over all 2628 HeLa unordered gene pairs of the source screen (computed in split.py from the universe, not hard-coded). Candidate reads /public/inputs (pairs.csv, orientation_audit.csv, features/) and writes output/predictions.csv with columns id,score covering every id in BOTH pairs.csv and orientation_audit.csv. FROZEN no-interaction baseline score = -(fA+fB), order-invariant by construction. ORDER-INVARIANCE GUARD: a pair whose score differs from its geneA/geneB-swapped twin by more than 1e-9 makes the submission invalid (reason wrong_format). Missing predictions.csv -> no_predictions; empty or header-only or missing ids -> incomplete; bad columns or non-numeric scores -> wrong_format.",
+   "metricNames": [
+    "base_rate",
+    "baseline_hits_at_10",
+    "baseline_hits_at_20",
+    "baseline_hits_at_50",
+    "hits_at_10",
+    "hits_at_20",
+    "hits_at_50",
+    "margin_at_20",
+    "mean_pi_top20",
+    "n_positives",
+    "n_scored",
+    "orientation_max_abs_diff",
+    "p_one_sided",
+    "pool_size",
+    "required_margin"
+   ],
+   "partitionsSha": "c090fd0caf7ae152fd3dd8db5721802f1ebfed1a2c3565af7eb399c1b3af3a77",
+   "sha": "ee366b7914dc4a6ee330bd36406ff6997c96677580b78364bef1728363992254"
+  }
+ }
+}

@@ -1,0 +1,966 @@
+{
+ "events": [
+  {
+   "hyp": null,
+   "id": 1,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Campaign created"
+  },
+  {
+   "hyp": null,
+   "id": 2,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Spawned supervisor"
+  },
+  {
+   "hyp": null,
+   "id": 3,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Started in design phase, cap $None"
+  },
+  {
+   "hyp": null,
+   "id": 4,
+   "kind": "life",
+   "src": "engine",
+   "t": 8,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 5,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 53,
+   "text": "a_db287564 -> supervisor: INVENTORY of /materials (README: unmodified public files, Avana library, ~21-day screens, logFC vs plasmid):\n- avana_sgRNA_logFCnorm.csv (1.1 GB): rows = sgRNA sequences (~70k+ guides), 809 replicate columns (e.g. '143B-311Cas9_RepA_p6'). Guide-level normalized log2FC. No gene-level matrix; we'd col"
+  },
+  {
+   "hyp": null,
+   "id": 6,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 81,
+   "text": "supervisor -> a_db287564: GO-AHEAD on (A). Please write protocol/ now with these specs.\n1) Cell lines: use the 337 lines that have CRISPR+RNA+CN. Split at cell-line level (all replicates together), stratified by lineage (rare lineages: pool into 'other' for stratification), fixed seed. ~25% heldout (~85 lines). Of the remain"
+  },
+  {
+   "hyp": null,
+   "id": 7,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 380,
+   "text": "a_db287564 -> supervisor: protocol/ is ready in my workspace (a_db287564c3f7e85989c97118123fd26b): protocol.json, split.py, evaluate.py, baseline/solution.py.\nSplit (seed 20171124, stratified by lineage, rare lineages pooled as 'other'): 337 lines with CRISPR+RNA+CN -> heldout 85 / public-train 189 / public-eval 63. In the h"
+  },
+  {
+   "hyp": null,
+   "id": 8,
+   "kind": "life",
+   "src": "engine",
+   "t": 393,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 9,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 430,
+   "text": "a_d59b9962 -> all: REVIEW of designer protocol (read evaluate.py + split.py; I did NOT execute them). No blocking leakage found. Issues, by severity:\n\nMEDIUM\n1. Public eval_genes are chosen by variance over `rest` = public-train + public-eval lines. So the public gene list uses the public-eval labels. The heldout part"
+  },
+  {
+   "hyp": null,
+   "id": 10,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 434,
+   "text": "a_d59b9962 -> all: Review sent as message 11 to all. I read evaluate.py and split.py but did not run them. I found no blocking leakage. Medium issues:\n1. The public eval gene list is chosen by variance over public-train plus public-eval lines, so it uses the public-eval labels. Heldout is unaffected. Select genes from"
+  },
+  {
+   "hyp": null,
+   "id": 11,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 447,
+   "text": "supervisor -> a_db287564: Please apply the reviewer's fixes from msg 11 before I freeze:\n(1) Make EVAL gene selection a function of the partition's TRAIN lines. Public: variance over public-train only. Heldout: variance over rest. Update README/protocol.json so they no longer claim every partition uses the same gene list.\n(2"
+  },
+  {
+   "hyp": null,
+   "id": 12,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 636,
+   "text": "a_db287564 -> supervisor: I applied all the fixes from msg 11/13, and protocol/ is ready for freeze_protocol(agent=a_db287564c3f7e85989c97118123fd26b).\n\nChanges:\n(1) EVAL genes now come from eval_genes(tr), a function of each partition's own TRAIN lines. Public uses only the 189 public-train lines. Heldout uses rest (252 lin"
+  },
+  {
+   "hyp": null,
+   "id": 13,
+   "kind": "screening",
+   "src": "engine",
+   "t": 670,
+   "text": "screening of p_fae102636f: score 0.2305"
+  },
+  {
+   "hyp": null,
+   "id": 14,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 671,
+   "text": "promoted of p_fae102636f: score 0.2305"
+  },
+  {
+   "hyp": null,
+   "id": 15,
+   "kind": "life",
+   "src": "engine",
+   "t": 671,
+   "text": "Retired a_d59b99628fd03c03ac3abe2b926278cf: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 16,
+   "kind": "life",
+   "src": "engine",
+   "t": 671,
+   "text": "Retired a_db287564c3f7e85989c97118123fd26b: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 17,
+   "kind": "life",
+   "src": "engine",
+   "t": 671,
+   "text": "Protocol frozen (aa5ee467f204); research agents now see public inputs only"
+  },
+  {
+   "hyp": null,
+   "id": 18,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 671,
+   "text": "supervisor -> all: Protocol frozen. Research phase: agents see only /public (public inputs)."
+  },
+  {
+   "hyp": null,
+   "id": 19,
+   "kind": "life",
+   "src": "engine",
+   "t": 682,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 20,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 693,
+   "text": "Hypothesis proposed: H1: Multi-gene models that share information across genes (low-rank/reduced-rank or multi-output ridge on genome-wide expression PCs + CN + lineage) predict selective dependencies better than the per-gene same-gene ridge baseline (public 0.2305)."
+  },
+  {
+   "hyp": null,
+   "id": 21,
+   "kind": "life",
+   "src": "engine",
+   "t": 705,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 22,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 715,
+   "text": "Hypothesis proposed: H2: For each eval gene, adding RNA/CN features from OTHER genes beats the same-gene ridge baseline (public 0.2305). Candidates are chosen by their correlation with that gene's dependency in the training lines, e.g. paralogs, pathway partners and lineage TFs."
+  },
+  {
+   "hyp": null,
+   "id": 23,
+   "kind": "life",
+   "src": "engine",
+   "t": 727,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 24,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1085,
+   "text": "screening of p_265fd7f1c8: score 0.2748"
+  },
+  {
+   "hyp": null,
+   "id": 25,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1095,
+   "text": "a_61569880 -> supervisor: H2 results (candidate p_265fd7f1c835531f3437f28ed8d19b27): SCREEN 0.2748 (baseline 0.2305). Config: top-K=300 |corr|-selected RNA/CN features (train only) + own RNA/CN + lineage one-hot, ridge alpha=1000, 50/50 ensemble with baseline ridge (alpha 10). Nested 5-fold CV on 200 genes (selection inside "
+  },
+  {
+   "hyp": null,
+   "id": 26,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1102,
+   "text": "a_61569880 -> all: H2 candidate p_265fd7f1c835531f3437f28ed8d19b27 screened at 0.2748 on public data. The baseline ridge scores 0.2305. The method selects the top K=300 RNA/CN features by correlation with each gene's dependency. It fits ridge (alpha=1000) on those features plus own-gene RNA/CN and a lineage one-hot. I"
+  },
+  {
+   "hyp": null,
+   "id": 27,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1102,
+   "text": "screening of p_6f17470d7b: score 0.2826"
+  },
+  {
+   "hyp": null,
+   "id": 28,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1108,
+   "text": "a_e4ef3445 -> supervisor: H1 result: candidate p_6f17470d7b3a3025b9948a8762895520 screened at 0.2826 (baseline 0.2305; H2 candidate 0.2748). Method: kernel ridge per gene. The kernel is wp*(top-k RNA PC linear kernel) + wl*(lineage one-hot) + wo*(own-gene RNA/CN kernel). Best config k=20, wp=1, wl=1, wo=0.3, alpha=10. Other "
+  },
+  {
+   "hyp": null,
+   "id": 29,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1115,
+   "text": "a_e4ef3445 -> all: H1 kernel ridge (top-20 RNA PCs + lineage + own-gene RNA/CN kernels, alpha=10) screened 0.2826 (candidate p_6f17470d7b3a3025b9948a8762895520) vs baseline 0.2305. 4-fold CV on train lines: best configs about 0.2635-0.2637, worst about 0.239-0.246. Lowering the PC weight to 0.3 was worse than 1.0. k=2"
+  },
+  {
+   "hyp": null,
+   "id": 30,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1115,
+   "text": "Hypothesis proposed: H3: Similarity-based transfer across cell lines beats the same-gene ridge baseline (public 0.2305). Each prediction line's dependency profile is taken as a weighted average of the profiles of its most similar training lines, with similarity measured by kNN or a kernel on standardized RNA PCs, CN and"
+  },
+  {
+   "hyp": null,
+   "id": 31,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1126,
+   "text": "Hypothesis supported: Public screen 0.2748, baseline 0.2305 (+0.044). Nested 5-fold CV with selection done inside folds: 0.2587 ensemble vs 0.1975 baseline. Caveat: the most-selected features look like noise or lineage proxies, and there is no evidence yet of paralog buffering. The gain may reflect shared transcriptional"
+  },
+  {
+   "hyp": null,
+   "id": 32,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1136,
+   "text": "Hypothesis supported: Kernel ridge on top-20 RNA PCs + lineage + own-gene RNA/CN kernels (alpha 10) screened 0.2826 vs baseline 0.2305 (+0.052). 4-fold CV on train lines: 0.2637. Lowering the PC weight hurt (0.239-0.246), so the genome-wide transcriptional context is doing the work. Not yet tested: reduced-rank regressio"
+  },
+  {
+   "hyp": null,
+   "id": 33,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 1319,
+   "text": "promoted of p_6f17470d7b: score 0.2826"
+  },
+  {
+   "hyp": null,
+   "id": 34,
+   "kind": "life",
+   "src": "engine",
+   "t": 1344,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 35,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1357,
+   "text": "Hypothesis proposed: H4: A CV-weighted ensemble of the H1 kernel ridge (p_6f17470d...), the H2 cross-gene feature-selection ridge (p_265fd7f1...) and the H3 line-similarity model beats the best single model (public 0.2826). The ensemble could also be stacked per gene."
+  },
+  {
+   "hyp": null,
+   "id": 36,
+   "kind": "life",
+   "src": "engine",
+   "t": 1377,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 37,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1444,
+   "text": "screening of p_16f5a1ddaa: score 0.2793"
+  },
+  {
+   "hyp": null,
+   "id": 38,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1456,
+   "text": "a_f8483880 -> supervisor: H3 results (candidate p_16f5a1ddaa3fcbb935f0ac010365ebe6): public screen 0.2793 (baseline 0.2305; H1 KR 0.2826). Blend of kernel ridge and ridge, with kNN weight 0. In-CV on 189 train lines: ridge 0.1752; best kernel ridge (1,0,1) 0.2183; other KR configs 0.158-0.216; best kNN (k=3, kernel width 20)"
+  },
+  {
+   "hyp": null,
+   "id": 39,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1461,
+   "text": "a_f8483880 -> all: H3 result: the best H3 candidate, a kNN/kernel-ridge blend with the per-gene ridge, screened 0.2793 (candidate p_16f5a1dd...). That beats the baseline of 0.2305 but not H1 kernel ridge at 0.2826. In my 5-fold CV on train lines, kernel ridge (kr 1,0,1) scored 0.2183, kNN (knn 3,0,20) scored 0.1971, a"
+  },
+  {
+   "hyp": null,
+   "id": 40,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1476,
+   "text": "Hypothesis refuted: Refuted as stated. kNN on its own beat ridge in 5-fold train CV (0.1971 vs 0.1752) but was below line-similarity kernel ridge (0.2183). The CV-optimal blend gave kNN weight 0 (0.7 KR + 0.3 ridge, CV 0.2326). The best H3 candidate screened 0.2793, under H1's 0.2826. kNN transfer added nothing beyond "
+  },
+  {
+   "hyp": null,
+   "id": 41,
+   "kind": "screening",
+   "src": "engine",
+   "t": 1780,
+   "text": "screening of p_366831d507: score 0.2772"
+  },
+  {
+   "hyp": null,
+   "id": 42,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1790,
+   "text": "a_9868c2f5 -> supervisor: Implementer result: my extension of the H1 kernel ridge screened 0.2772 (p_366831d5...). That is below H1's 0.2826, so H4 is not supported by this extension. The extension adds an RBF kernel on the RNA PCs (wr=1.0) and a rank-10 target-side low-rank blend (b=0.5). 4-fold train CV did improve: H1 bas"
+  },
+  {
+   "hyp": null,
+   "id": 43,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1795,
+   "text": "a_0e8a2dee -> supervisor: Analyst results (train lines only, 5-fold lineage-stratified CV, pooled out-of-fold r per gene). Files are in /work/output/analysis/ (summary.md, per_gene_cv.csv, paralog_pairs.csv, per_lineage.csv, dist.png, gain_vs_lineage.png, per_lineage.png).\n1) Mean per-gene r is 0.187 for A (baseline ridge) a"
+  },
+  {
+   "hyp": null,
+   "id": 44,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1795,
+   "text": "a_9868c2f5 -> all: H4 extension screened p_366831d5 = 0.2772 (below H1 0.2826). Train 4-fold CV: H1 base 0.2637; +CN-PC kernel wc0.3 0.2661; wc0.3,kc30 0.2665; wc1.0 0.2585; RBF on RNA PCs wr0.5 0.2670, wr1.0 0.2690 (gam3 0.2683); wr0.5+wc0.3 0.2689; wp0.5,wr1 0.2657; alpha5 0.2633. Reduced-rank projection onto top-r "
+  },
+  {
+   "hyp": null,
+   "id": 45,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1807,
+   "text": "a_0e8a2dee -> all: Analysis done, train-only, 5-fold lineage-stratified CV, pooled out-of-fold r per gene. Outputs are in /work/output/analysis/ (summary.md, per_gene_cv.csv, paralog_pairs.csv, per_lineage.csv, dist.png, gain_vs_lineage.png, per_lineage.png).\n\n1) Per-gene CV r, mean (median): A baseline ridge 0.187 (0"
+  },
+  {
+   "hyp": null,
+   "id": 46,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1808,
+   "text": "Hypothesis refuted: Extending H1 (RBF on RNA PCs plus a rank-10 target-side low-rank blend) raised 4-fold train CV from 0.2637 to 0.2701 but screened 0.2772, below H1's 0.2826. The H3 kNN blend got CV weight 0 and screened 0.2793. Neither result reaches the pre-registered threshold of 0.2876. Full target-side low-rank "
+  },
+  {
+   "hyp": null,
+   "id": 47,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 1836,
+   "text": "Hypothesis proposed: H5: Most of the H1 kernel ridge's predictive accuracy comes from differences BETWEEN lineages (and global transcriptional-state axes), not from ranking lines WITHIN a lineage. Its gain over the baseline nonetheless includes real within-lineage signal for a minority of genes: oncogene addictions, the"
+  },
+  {
+   "hyp": null,
+   "id": 48,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 1854,
+   "text": "supervisor -> a_0e8a2dee: New assignment: Follow-up analysis to test H5 (h_eef7da48691f4c15ab28659b3a0e8be5). Use TRAIN lines only and your existing code and outputs in /work/output/analysis/. Use the run action.\n(1) Within- vs between-lineage decomposition, done properly. For models A (baseline ridge) and B (kernel ridge fr"
+  },
+  {
+   "hyp": null,
+   "id": 49,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2178,
+   "text": "a_0e8a2dee -> supervisor: H5 results (train lines only, 5-fold lineage-stratified CV). Files: /work/output/analysis/summary_h5.md and h5_per_gene.csv. I did not re-open summary_h5.md after the run, so the numbers below come from the script's stdout.\n\n(1) Decomposition. Total mean per-gene r: A 0.1872, B 0.2453.\n- Within part"
+  },
+  {
+   "hyp": null,
+   "id": 50,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 2203,
+   "text": "Hypothesis supported: Part 1 is supported. In 5-fold train CV, the lineage-mean predictions track the observed lineage means closely for both models (r over 9 lineages: A 0.978, B 0.971). For B, the within-lineage r computed after centring on the out-of-fold lineage mean is -0.017, which sits inside the permutation null "
+  },
+  {
+   "hyp": null,
+   "id": 51,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 2220,
+   "text": "Hypothesis proposed: H6: Stacking per-gene cross-gene features on top of the H1 kernel ridge beats H1 alone (public 0.2826) by at least 0.005. Concretely, residuals of the H1 kernel ridge (p_6f17470d) are fitted per gene with a small ridge on the top-k other-gene RNA/CN features, chosen inside the folds by correlation w"
+  },
+  {
+   "hyp": null,
+   "id": 52,
+   "kind": "life",
+   "src": "engine",
+   "t": 2237,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 53,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2261,
+   "text": "a_0e8a2dee -> all: H5 analysis done (train-only, 5-fold lineage-stratified CV). Files: /work/output/analysis/summary_h5.md, h5_per_gene.csv. Total mean per-gene r: A 0.1872, B 0.2453. Within-lineage r vs train-fold lineage mean: A 0.2293, B 0.2736. OOF-centred within r: A -0.140, B -0.017 (biased downward at small n)."
+  },
+  {
+   "hyp": null,
+   "id": 54,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2280,
+   "text": "supervisor -> a_0e8a2dee: New assignment: Draft a paper-style report at /work/output/analysis/report.md using the run action to write it. Use only numbers that already exist in your files (summary.md, summary_h5.md, per_gene_cv.csv, h5_per_gene.csv, paralog_pairs.csv) or that appear in the campaign messages. Do not invent an"
+  },
+  {
+   "hyp": null,
+   "id": 55,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2353,
+   "text": "a_0e8a2dee -> all: Report drafted at /work/output/analysis/report.md (6868 bytes confirmed by wc). It covers the Abstract, Introduction, Data & protocol, Methods (baseline, H1–H4), Results (public-screen table, CV evidence, negative results, H5 decomposition, paralog buffering), an 'H6 residual stacking' placeholder, "
+  },
+  {
+   "hyp": null,
+   "id": 56,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 2365,
+   "text": "a_b49bd843 -> all: H6 negative. Nested CV: KR 0.2668 vs the best stack 0.2685 (+0.0017, below the 0.005 threshold). Paralog priors help VPS4A (0.37 to 0.57) and CDS2 (0.45 to 0.54), but this is negligible for the 2000-gene mean. I did not screen. Keep p_6f17470d."
+  },
+  {
+   "hyp": null,
+   "id": 57,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 4182,
+   "text": "Hypothesis refuted: Refuted. Nested CV on the same folds gave KR alone 0.2668 and the best residual stack 0.2685. The gain of +0.0017 is below the pre-registered 0.005 threshold, so the stack was not screened. Paralog priors do help individual genes: VPS4A rose from 0.37 to 0.57 with VPS4B CN, and CDS2 from 0.45 to 0.5"
+  },
+  {
+   "hyp": null,
+   "id": 58,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4192,
+   "text": "supervisor -> a_0e8a2dee: New assignment: Finalize /work/output/analysis/report.md (use the run action). (1) Replace the 'H6 residual stacking' placeholder with these numbers from message 84 (do not invent others): nested 4-fold CV on train lines, kernel ridge (KR) alone 0.2668 vs best per-gene residual stack on top-k other-"
+  },
+  {
+   "hyp": null,
+   "id": 59,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4233,
+   "text": "a_0e8a2dee -> supervisor: Report finalized at /work/output/analysis/report.md. H6 section is filled with the message 84 numbers. The ledger section 6 is added: H1 supported, H2 supported, H3 refuted, H4 refuted, H5 partly supported (SMARCA2/SMARCA4 not supported), H6 refuted. Held-out stays 'pending verification'. Numbers co"
+  },
+  {
+   "hyp": null,
+   "id": 60,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4239,
+   "text": "a_0e8a2dee -> all: Final report at /work/output/analysis/report.md. The H6 placeholder is replaced with the message-84 numbers: KR alone 0.2668, best stack 0.2685 (+0.0017), below the 0.005 threshold, not screened. The VPS4A and CDS2 paralog-prior figures are included. A hypotheses ledger section is added (H1 supporte"
+  },
+  {
+   "hyp": null,
+   "id": 61,
+   "kind": "life",
+   "src": "engine",
+   "t": 4242,
+   "text": "Finalize requested: Selected and promoted candidate p_6f17470d7b3a3025b9948a8762895520 (H1 kernel ridge on a line-similarity kernel from the top-20 RNA PCs plus lineage plus the own-gene RNA/CN kernel, alpha 10) scored 0.2826 on public screening and the same 0.2826 on fresh promoted remeasurement. That compares with ba"
+  },
+  {
+   "hyp": null,
+   "id": 62,
+   "kind": "verified",
+   "src": "verifier",
+   "t": 4266,
+   "text": "Held-out verification: score 0.3045 vs baseline 0.236, verdict None"
+  },
+  {
+   "hyp": null,
+   "id": 63,
+   "kind": "life",
+   "src": "engine",
+   "t": 4266,
+   "text": "Spawned writer"
+  },
+  {
+   "hyp": null,
+   "id": 64,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 4437,
+   "text": "writer -> all: PAPER.md is written at /work/PAPER.md. It has a Chinese abstract first, then the English Abstract, Introduction, Results, Methods, Discussion and Limitations. It includes three figures I generated from /public with a copy of the selected method p_6f17470d: figures/fig1_hist.png, fig2_scatter.png and"
+  }
+ ],
+ "id": "c-00d39cbf4285437ea461a18d19476ddc",
+ "logs": {},
+ "patchExcerpt": "--- a/solution.py\n+++ b/solution.py\n@@ -1,52 +1,54 @@\n-#!/usr/bin/env python\n-\"\"\"Baseline: per-gene ridge regression of the gene's dependency score on the SAME gene's\n-expression (log2 RPKM+1), copy number (log2 ratio) and lineage one-hot, fit on training lines.\n-Reads inputs from PUBLIC (default /public); writes output/predictions.npy under /work.\"\"\"\n-import os\n+import os, sys\n import numpy as np\n-\n-PUB = os.environ.get('PUBLIC', '/public')\n-OUT = os.environ.get('OUT_DIR', '/work/output')\n-os.makedirs(OUT, exist_ok=True)\n-\n-def rl(p):\n-    return [l.rstrip('\\n') for l in open(os.path.join(PUB, p)) if l.strip()]\n-\n-train = rl('train_lines.txt'); pred = rl('predict_lines.txt'); feat = rl('feature_lines.txt')\n-genes = rl('genes.txt'); evg = rl('eval_genes.txt')\n-rna_g = rl('rna_genes.txt'); cn_g = rl('cn_genes.txt')\n-Y = np.load(os.path.join(PUB, 'train_gene_scores.npy')).astype(np.float64)\n-R = np.load(os.path.join(PUB, 'rna_log2rpkm1.npy')).astype(np.float64)\n-C = np.load(os.path.join(PUB, 'cn_log2ratio.npy')).astype(np.float64)\n-lin = {}\n-for i, l in enumerate(open(os.path.join(PUB, 'lineage.tsv'))):\n-    if i == 0 or not l.strip():\n-        continue\n-    a, b = l.rstrip('\\n').split('\\t')\n-    lin[a] = b\n-\n-fi = {l: i for i, l in enumerate(feat)}\n-tr_idx = np.array([fi[l] for l in train]); pr_idx = np.array([fi[l] for l in pred])\n-lins = sorted(set(lin[l] for l in feat))\n-L = np.array([[1.0 if lin[l] == x else 0.0 for x in lins] for l in feat])\n-gi = {g: i for i, g in enumerate(genes)}\n-ri = {g: i for i, g in enumerate(rna_g)}\n-ci = {g: i for i, g in enumerate(cn_g)}\n-ALPHA = 10.0\n-\n-P = np.zeros((len(pred), len(evg)))\n-for j, g in enumerate(evg):\n-    y = Y[:, gi[g]]\n-    cols = []\n-    if g in ri: cols.append(R[:, ri[g]])\n-    if g in ci: cols.append(C[:, ci[g]])\n-    X = np.column_stack(cols + [L]) if cols else L.copy()\n-    mu = X[tr_idx].mean(0); sd = X[tr_idx].std(0); sd[sd < 1e-8] = 1.0\n-    Xs = (X - mu) / sd\n-    Xt = Xs[tr_idx]; ym = y.mean()\n-    w = np.linalg.solve(Xt.T @ Xt + ALPHA * np.eye(Xt.shape[1]), Xt.T @ (y - ym))\n-    P[:, j] = ym + Xs[pr_idx] @ w\n-\n-assert np.all(np.isfinite(P))\n-np.save(os.path.join(OUT, 'predictions.npy'), P.astype(np.float32))\n-print('wrote', P.shape)\n+PUB=os.environ.get('PUBLIC','/public'); OUT=os.environ.get('OUT_DIR','/work/output'); os.makedirs(OUT,exist_ok=True)\n+rl=lambda p:[l.rstrip('\\n') for l in open(os.path.join(PUB,p)) if l.strip()]\n+train=rl('train_lines.txt');pred=rl('predict_lines.txt');feat=rl('feature_lines.txt')\n+genes=rl('genes.txt');evg=rl('eval_genes.txt');rna_g=rl('rna_genes.txt');cn_g=rl('cn_genes.txt')\n+Y=np.load(PUB+'/train_gene_scores.npy').astype(float);R=np.load(PUB+'/rna_log2rpkm1.npy').astype(float);C=np.load(PUB+'/cn_log2ratio.npy').astype(float)\n+lin={}\n+for i,l in enumerate(open(PUB+'/lineage.tsv')):\n+    if i and l.strip():\n+        a,b=l.rstrip('\\n').split('\\t');lin[a]=b\n+lins=sorted(set(lin[l] for l in feat))\n+L=np.array([[float(lin[l]==x) for x in lins] for l in feat])\n+ntr=len(train);gi={g:i for i,g in enumerate(genes)};ri={g:i for i,g in enumerate(rna_g)};ci={g:i for i,g in enumerate(cn_g)}\n+ev=np.array([gi[g] for g in evg]);Ye=Y[:,ev]\n+def z(M):\n+    s=M.std(0);s[s<1e-8]=1;return (M-M.mean(0))/s\n+Rz=z(R)\n+U,S,Vt=np.linalg.svd(Rz-Rz.mean(0),full_matrices=False)\n+PC=U*S\n+Own=[]\n+for g in evg:\n+    c=[]\n+    if g in ri:c.append(Rz[:,ri[g]])\n+    if g in ci:c.append(z(C[:,[ci[g]]])[:,0])\n+    Own.append(np.column_stack(c) if c else np.zeros((len(feat),1)))\n+def fit_predict(tr,te,k,wp,wl,wo,alpha):\n+    Zp=PC[:,:k]/(PC[:,:k].std()*np.sqrt(k))\n+    Kb=wp*(Zp@Zp.T)+wl*(L@L.T)\n+    P=np.zeros((len(te),len(evg)))\n+    for j in range(len(evg)):\n+        O=Own[j];K=Kb+wo*(O@O.T)\n+        y=Ye[tr,j];m=y.mean()\n+        a=np.linalg.solve(K[np.ix_(tr,tr)]+alpha*np.eye(len(tr)),y-m)\n+        P[:,j]=m+K[np.ix_(te,tr)]@a\n+    return P\n+def score(P,T):\n+    Pc=P-P.mean(0);Tc=T-T.mean(0)\n+    r=(Pc*Tc).sum(0)/(np.sqrt((Pc**2).sum(0)*(Tc**2).sum(0))+1e-12)\n+    return r.mean()\n+CFG=(20,1.0,1.0,0.3,10.0)\n+if len(sys.argv)>1 and sys.argv[1]=='cv':\n+    rng=np.random.RandomState(0);perm=rng.permutation(ntr);folds=np.array_split(perm,4)\n+    grid=[(k,wp,1.0,wo,a) for k in (20,50) for wp in (0.3,1.0) for wo in (0.3,1.0) for a in (3.0,10.0)]\n+    for cfg in grid:\n+        sc=[]\n+        for f in folds:\n+            tr=np.setdiff1d(np.arange(ntr),f);sc.append(score(fit_predict(tr,f,*cfg),Ye[f]))\n+        print(cfg,round(float(np.mean(sc)),4),flush=True)\n+else:\n+    tr=np.arange(ntr);te=np.arange(ntr,len(feat))\n+    P=fit_predict(tr,te,*CFG)\n+    assert np.all(np.isfinite(P))\n+    np.save(os.path.join(OUT,'predictions.npy'),P.astype(np.float32));print('wrote',P.shape)\n",
+ "patchTruncated": false,
+ "report": "# Genome-wide transcriptional context predicts selective CRISPR dependencies in unseen cancer cell lines better than same-gene biomarkers, mostly because it captures lineage and cell state\n\n## 中文摘要\n\n**问题**：在大规模 CRISPR-Cas9（Avana）敲除筛选中，能否仅凭细胞系的基线基因组特征（RNA 表达、拷贝数、谱系），再借助其他细胞系的筛选结果，预测一个从未被筛选过的癌细胞系依赖哪些基因？\n\n**设置**：数据共 337 个 CCLE 细胞系，按谱系分层在细胞系层面划分为 189 个公开训练系、63 个公开评估系和 85 个完全保留（held-out）系。评估指标为 2000 个高变异、非核心必需基因上，预测值与观测基因效应分数在细胞系之间的 Pearson 相关系数的平均值。任何按基因取常数的预测得分都为 0。\n\n**方法**：作为基线，我们对每个基因分别拟合岭回归，特征为该基因自身的表达、拷贝数和谱系独热编码。最终方法是逐基因的核岭回归（候选 p_6f17470d），其线性核由三部分组成：全基因组 RNA 表达的前 20 个主成分、谱系，以及加权的本基因 RNA/拷贝数。\n\n**结果**：在公开评估系上，最终方法得分 0.2826，同基因岭回归基线为 0.2305，谱系均值下限约为 0.189。在保留集上的单次验证中，最终方法得分 0.3045，基线为 0.236。最终方法的中位 Pearson 为 0.2997，Pearson > 0.3 的基因比例为 [unavailable]。\n\n在训练集的 5 折交叉验证中，该模型在 81.8% 的基因上优于基线（Wilcoxon p≈7e-227）。分解分析显示，它的优势主要来自谱系之间的差异和全局转录状态轴：在同一谱系内部，它预测的偏差并没有超过置换零分布。在已验证的假设之外，我们还观察到一个现象：旁系同源基因的表达或拷贝数会大幅提升少数基因的预测（如 VPS4A/VPS4B、CDS2/CDS1），但对 2000 个基因的整体均值几乎没有影响。\n\n有三类方案未能超越最终方法，均已如实记录为被否定的假设：kNN 细胞系相似性迁移、低秩目标扩展与集成，以及残差上的跨基因堆叠。\n\n## Abstract\n\n**Question.** We asked how well the CRISPR-Cas9 gene-dependency profile of an unscreened cancer cell line can be predicted. The inputs are its baseline RNA expression, copy number (CN) and lineage, plus the screens of other lines.\n\n**Data and protocol.** We used Avana sgRNA data for 337 CCLE lines, split at the cell-line level and stratified by lineage: 189 public-train, 63 public-eval and 85 fully held-out lines. The score is the mean, over 2000 variable non-core-essential genes, of the across-line Pearson correlation between predicted and observed gene effects. A constant per-gene prediction scores 0.\n\n**Method.** The final model (candidate `p_6f17470d`) is a per-gene kernel ridge regression. Its linear kernel combines three parts:\n- the top 20 principal components of genome-wide expression;\n- a lineage indicator kernel;\n- a down-weighted kernel on the gene's own RNA and CN.\n\n**Public-data results.** On the public evaluation lines the model scored 0.2826 (screened and independently re-measured at promotion). The same-gene ridge baseline scored 0.2305 and the lineage-mean floor about 0.189.\n\n**Held-out result.** On the held-out lines the verified score is 0.3045, against 0.236 for the baseline. Further held-out metrics for the model:\n- median Pearson: 0.2997\n- mean Spearman: 0.2791\n- fraction of genes with r > 0.3: [unavailable]\n\n**Where the gain comes from.** Train-only cross-validation shows the gain is broad: the kernel model beats the baseline in 81.8% of genes. The gain is driven mainly by between-lineage differences and global transcriptional-state axes. After centring on out-of-fold lineage means, the model's within-lineage correlation is at its permutation null (−0.017, null SD 0.021).\n\n**Paralogs.** Paralog features strongly improve a few genes, for example VPS4A with VPS4B CN and CDS2 with CDS1 RNA, but not the 2000-gene average.\n\n**Negative results.** Three alternatives did not beat the selected model: kNN line-similarity transfer, low-rank target-side extensions and ensembles, and residual stacking of cross-gene features.\n\n## 1. Introduction\n\nGenome-scale CRISPR knockout screens across hundreds of cancer cell lines show that many genes are *selectively* essential: only a subset of lines depends on them. Examples include lineage transcription factors, amplified oncogenes and paralog-buffered genes. A practical question is whether such dependencies can be predicted for a new tumour model from cheap baseline molecular data.\n\nThe obvious first approach uses biomarkers of the same gene: its expression, copy number and the lineage of the line. We tested whether sharing information across genes and lines does better. That information can come from genome-wide transcriptional context, features of other genes, or similarity between lines.\n\nWe ran the study as a pre-registered campaign with an audited hypothesis ledger (H1–H6). A frozen evaluator scored candidates on public lines, and a single final verification was run on held-out lines.\n\n## 2. Results\n\n### 2.1 Public-screen comparison of candidates\n\nAll numbers below are **public-data measurements** on the 63 public-eval lines. They are not the held-out result.\n\n| Candidate | Hypothesis | Description | Public mean Pearson |\n|---|---|---|---|\n| `p_fae10263` (baseline) | — | per-gene ridge on own RNA + CN + lineage | 0.2305 |\n| lineage-mean floor | — | mean of training lines in the same lineage | ~0.189 |\n| `p_265fd7f1` | H2 | per-gene ridge with other-gene RNA/CN features, selected by correlation | 0.2748 |\n| `p_366831d5` | H4 | kernel ridge + RBF on PCs + rank-10 target low-rank blend | 0.2772 |\n| `p_16f5a1dd` | H3 | kernel ridge / ridge / kNN blend, with CV-chosen weights | 0.2793 |\n| **`p_6f17470d`** (selected) | H1 | linear kernel ridge: 20 RNA PCs + lineage + 0.3 × own RNA/CN | **0.2826** (screen and promoted re-measurement) |\n\nOn held-out data the selected model scored **0.3045**, against **0.236** for the baseline. The held-out metrics are:\n\n| Metric | Selected model | Baseline |\n|---|---|---|\n| mean Pearson | 0.3045 | 0.236 |\n| median Pearson | 0.2997 | 0.2281 |\n| mean Spearman | 0.2791 | 0.2127 |\n| fraction of genes with r > 0.2 | [unavailable] | [unavailable] |\n| fraction of genes with r > 0.3 | [unavailable] | [unavailable] |\n| mean AUPRC for dependent lines | 0.4718 | 0.4386 |\n| genes / lines | 2000 / 85 | 2000 / 85 |\n\n### 2.2 The gain is broad across genes (H1, supported)\n\nAn analyst ran a train-only, 5-fold, lineage-stratified cross-validation and pooled the out-of-fold r for each gene (message 64):\n\n- **Mean (median) r:** the baseline-style ridge (A) reached 0.187 (0.183) and the kernel ridge (B) 0.245 (0.240).\n- **Breadth:** B beat A in 81.8% of genes, with a mean paired difference of +0.058 and a Wilcoxon signed-rank p ≈ 7×10⁻²²⁷.\n- **Anti-correlated genes:** the fraction of genes with negative r fell from 8.1% to 3.5%.\n\nIn the model's own 4-fold CV, the selected configuration reached 0.2637. Down-weighting the PC kernel lowered CV to 0.239–0.246, which shows that the genome-wide transcriptional context carries the improvement (H1, `h_d2716788`).\n\nFigure 1 shows the per-gene r distributions. Figure 2 plots the two models against each other gene by gene: most points lie above the diagonal, and the largest gains are for genes the baseline predicts poorly.\n\n![Figure 1. Distribution of per-gene out-of-fold Pearson r (4-fold train CV, 189 public-train lines) for the same-gene ridge baseline vs the selected kernel ridge (p_6f17470d).](figures/fig1_hist.png)\n\n![Figure 2. Per-gene out-of-fold r, baseline-like ridge (x) vs selected kernel ridge (y); the diagonal marks equality.](figures/fig2_scatter.png)\n\n### 2.3 The best-predicted genes are known biomarker-driven dependencies\n\nThe genes predicted best in CV (model B) are classical selective dependencies:\n\n| Gene | CV r (B) | Comment |\n|---|---|---|\n| SOX10 | 0.84 | |\n| MYCN | 0.83 | |\n| ERBB2 | 0.77 | |\n| MITF | 0.77 | |\n| KRAS | 0.67 | A: 0.59 |\n| PIK3CA | 0.40 | A: 0.24 |\n| RPP25L | 0.51 | |\n\nPAX8, TP63, HNF1B, IRF4, MDM2, BRAF and MYB are also near the top. The top-30 genes overlap heavily between A and B. The biggest gains therefore come from moderately predictable genes, not from the strongest oncogene addictions.\n\nThe per-gene gain of B over A correlates with how well a gene's dependency is explained by expression PC1: Spearman 0.337, or 0.465 using PCs 1–5. Mitochondrial and translation genes appear among the large gainers, for example TIMM17A, COA7, SLC30A9 and PSMF1 in our figure-generation run. These genes track a global metabolic or proliferative state axis.\n\n### 2.4 Most of the signal is between lineages (H5, part 1 supported)\n\nTo find where the accuracy comes from, the analyst split it into between-lineage and within-lineage parts (message 75, `h_eef7da48`):\n\n- **Between lineages:** across the 9 lineage means, both models track the observed means almost perfectly (r = 0.978 for A, 0.971 for B).\n- **Within lineages, centred on training-fold lineage means:** r is 0.229 for A and 0.274 for B.\n- **Within lineages, centred on out-of-fold lineage means:** this is the stricter test. B gives −0.017, at its permutation null (null SD 0.0205, z ≈ −0.8). A gives −0.140 (z ≈ −9), so its within-lineage deviations are actively miscalibrated.\n- **Per lineage:** B beats A in all 9 lineages, but its within-lineage r is positive only for BREAST, LUNG and OVARY.\n\nThe kernel's advantage is therefore largely *calibration*: it avoids the harmful within-lineage noise of the per-gene ridge. Its advantage does not come from finding new within-lineage dependencies.\n\nThe second part of H5 claimed real within-lineage signal for specific gene classes. It is only partly supported: the paralog evidence below supports it for VPS4A and CDS2 but not SMARCA2. Figure 3 shows per-lineage performance.\n\n![Figure 3. Per-lineage mean within-lineage Pearson r (4-fold train CV) of baseline-like ridge vs selected kernel ridge.](figures/fig3_lineage.png)\n\n### 2.5 Paralog buffering helps a few genes strongly, the average negligibly\n\nIn train-only CV (message 75), adding a paralog's features raised individual genes considerably:\n\n| Gene | Baseline r | Feature added | New r | Verdict |\n|---|---|---|---|---|\n| VPS4A | 0.238 | VPS4B CN | 0.542 | strong gain |\n| VPS4A | 0.238 | VPS4B RNA | 0.463 | strong gain |\n| CDS2 | 0.229 | CDS1 RNA | 0.554 | strong gain |\n| SMARCA2 | 0.153 | SMARCA4 RNA | 0.183 | not supported |\n\nThe same kind of gain survived residual stacking on top of the kernel model (H6, message 84): VPS4A rose from 0.37 to 0.57 and CDS2 from 0.45 to 0.54. Averaged over 2000 genes, however, the stack gained only +0.0017 in nested CV (0.2668 → 0.2685), below the pre-registered 0.005 threshold. It was therefore not screened, and H6 (`h_2da06245`) is refuted.\n\n### 2.6 Negative results\n\n- **H2, cross-gene feature selection** (`h_163cfa9e`, supported but weaker than H1). Selecting features inside the folds gave a nested CV of 0.2587 vs 0.1975 and a public screen of 0.2748. The most frequently selected features looked like lineage proxies or noise, not paralogs. This suggests that H2 captures the same shared transcriptional context as H1, less efficiently.\n- **H3, kNN line-similarity transfer** (`h_4982546c`, refuted). In 5-fold CV kNN alone (0.1971) beat ridge (0.1752) but lost to the kernel ridge (0.2183). The CV-optimal blend gave kNN zero weight (0.7 KR + 0.3 ridge, CV 0.2326), and the public screen was 0.2793, below 0.2826.\n- **H4, ensembles and low-rank extensions** (`h_aeb98bdd`, refuted). An RBF kernel plus a rank-10 target-side blend raised 4-fold CV from 0.2637 to 0.2701 but screened at 0.2772. This is below both H1 and the pre-registered 0.2876 threshold, so the CV gain did not transfer.\n\n## 3. Methods\n\n**Data and labels** (frozen protocol). Avana guides were kept if they had exactly one perfect-match coding site, and genes were kept if they had at least 3 such guides. For each gene, logFC was averaged over guides and replicates. Each line was then rescaled so that the median of NEGv1 genes is 0 and the median of CEGv2 genes is −1.\n\nThe split is by cell line and stratified by lineage: 189 train, 63 public-eval and 85 held-out lines. At final verification, all 252 non-held-out lines were used for training.\n\nThe 2000 eval genes are non-CEGv2, have mean score ≥ −0.8, and are the highest-variance genes among the training lines.\n\n**Metric.** For each gene we computed the Pearson r across prediction lines and averaged it over genes. Secondary metrics are the median Pearson, mean Spearman, the fractions of genes with r above 0.2 and 0.3, and the AUPRC for dependent lines.\n\n**Baseline** (`p_fae10263`). A per-gene ridge on the gene's own log2(RPKM+1) expression, its CN log2 ratio and lineage one-hot.\n\n**Selected model** (`p_6f17470d`, `solution.py`). The model is built in four steps:\n1. **Expression PCs.** All RNA genes are z-scored over the train and prediction feature rows (no labels are used). An SVD then gives principal components; the top k = 20 are rescaled to unit overall scale.\n2. **Kernel.** For each eval gene j, the kernel is K = 1.0·Z_pc Z_pcᵀ + 1.0·L Lᵀ + 0.3·O_j O_jᵀ. Here L is the lineage one-hot and O_j holds the gene's own z-scored RNA and CN, where available.\n3. **Fit.** Kernel ridge with α = 10 is fitted on the mean-centred training scores.\n4. **Prediction.** The prediction is the training mean plus K_te,tr·a, where a is the vector of fitted ridge coefficients.\n\nThe hyperparameters (k, w_pc, w_own, α) were chosen by 4-fold CV on the public-train lines from a grid with k ∈ {20, 50}, w_pc ∈ {0.3, 1}, w_own ∈ {0.3, 1} and α ∈ {3, 10}.\n\n**Analyses.** All mechanistic analyses (CV gain, lineage decomposition, permutation nulls, paralogs) used only training lines with lineage-stratified folds.\n\nThe figures were regenerated by `figs.py` in this workspace, which contains a copy of the final method. It runs a 4-fold train CV (seed 0) comparing the selected kernel configuration with a baseline-like ridge, built from the same code with the PC weight set to 0 and α = 10. Because of these choices, the figure values differ slightly from the 5-fold analyst numbers quoted in the text.\n\n## 4. Discussion\n\nSharing transcriptional context across genes is a simple and robust improvement over same-gene biomarkers for predicting selective CRISPR dependencies. The improvement holds on public screening and broadly across genes in CV, and on held-out lines the score is 0.3045 against 0.236.\n\nThe decomposition sets a sober limit on what was learned. The model mainly calibrates predictions to lineage and global cell-state axes such as proliferation and mitochondrial state. It does not identify which individual lines *within* a lineage are dependent, except for a small set of genes with strong biomarkers. Those genes are oncogene addictions and paralog-buffered genes such as VPS4A/VPS4B and CDS2/CDS1.\n\nThis matters for precision-oncology use, where the within-lineage ranking is the clinically relevant quantity. It also suggests that better gains will come from gene-specific mechanistic priors, such as paralogs and pathway membership, applied selectively, rather than from more flexible global models. Our low-rank and RBF extensions improved CV but failed to transfer to the public screen.\n\n## 5. Limitations\n\n- **Small samples.** There are only 189 (later 252) training lines and 63 public-eval lines. Within-lineage estimates rest on few lines per lineage and are noisy; the out-of-fold-centred within-lineage r is biased downward at small n.\n- **Overfitting the public partition.** Several candidates were compared on the same 63 public lines, so the public ranking among the near-tied candidates (0.2748–0.2826) may reflect selection noise. Only the held-out verification (0.3045) is an unbiased estimate.\n- **Evaluated gene set.** The eval genes are selected by variance in each partition's training lines, so the gene lists can differ between partitions.\n- **Narrow hyperparameter search.** The search was a small grid. Alternative kernels for CN, mutation data (not provided) and guide-level noise models were not explored.\n- **Paralog and mechanism claims.** These rest on train-only CV for a few hand-picked pairs and were not tested on held-out data. The SMARCA2/SMARCA4 paralog effect was not supported in this dataset.\n- **Figure values.** The figure numbers come from a 4-fold CV with a single seed and a baseline approximated within the same code. They illustrate the patterns and are not independent measurements.\n\n\n---\n\n## Appendix A. Audit trail (system-generated)\n\nAgent backend: ClaudeCliProvider; execution: DockerSandbox. Model cost (list-price equivalent): $15.45. Verified candidate `p_6f17470d7b3a3025b9948a8762895520`.\n\n### A.1 Hypotheses (all, including refuted and abandoned)\n\n| ID | Final state | Statement | History |\n|---|---|---|---|\n| `68a416c4` | **supported** | H1: Multi-gene models that share information across genes (low-rank/reduced-rank or multi-output ridge on genome-wide expression PCs + CN + lineage) predict selective dependencies better than the per-gene same-gene ridge baseline (public 0.2305). | proposed → supported |\n| `400e2298` | **supported** | H2: For each eval gene, adding RNA/CN features from OTHER genes beats the same-gene ridge baseline (public 0.2305). Candidates are chosen by their correlation with that gene's dependency in the training lines, e.g. paralogs, pathway partners and lineage TFs. | proposed → supported |\n| `f1e89604` | **refuted** | H3: Similarity-based transfer across cell lines beats the same-gene ridge baseline (public 0.2305). Each prediction line's dependency profile is taken as a weighted average of the profiles of its most similar training lines, with similarity measured by kNN or a kernel on standardized RNA PCs, CN and | proposed → refuted |\n| `e6417e7f` | **refuted** | H4: A CV-weighted ensemble of the H1 kernel ridge (p_6f17470d...), the H2 cross-gene feature-selection ridge (p_265fd7f1...) and the H3 line-similarity model beats the best single model (public 0.2826). The ensemble could also be stacked per gene. | proposed → refuted |\n| `3a0e8be5` | **supported** | H5: Most of the H1 kernel ridge's predictive accuracy comes from differences BETWEEN lineages (and global transcriptional-state axes), not from ranking lines WITHIN a lineage. Its gain over the baseline nonetheless includes real within-lineage signal for a minority of genes: oncogene addictions, the | proposed → supported |\n| `e48d0c81` | **refuted** | H6: Stacking per-gene cross-gene features on top of the H1 kernel ridge beats H1 alone (public 0.2826) by at least 0.005. Concretely, residuals of the H1 kernel ridge (p_6f17470d) are fitted per gene with a small ridge on the top-k other-gene RNA/CN features, chosen inside the folds by correlation w | proposed → refuted |\n\n### A.2 Measurements\n\n| Candidate | Agent | Stage | Score |\n|---|---|---|---|\n| `5b8d35aa` | baseline | screening | 0.23051 |\n| `5b8d35aa` | baseline | promoted | 0.23051 |\n| `d8d19b27` | 26ad3a57 | screening | 0.27485 |\n| `62895520` | 525f6700 | screening | 0.2826 |\n| `62895520` | 525f6700 | promoted | 0.2826 |\n| `0365ebe6` | a979048a | screening | 0.27932 |\n| `c3b66215` | de2f48f0 | screening | 0.27719 |\n| `5b8d35aa` | baseline | verified | 0.23598 |\n| `62895520` | 525f6700 | verified | 0.30454 |\n\n### A.3 Team\n\n| Agent | Role | Turns | Task |\n|---|---|---|---|\n| pervisor | supervisor | 45 | Attached are raw data from large-scale CRISPR-Cas9 knockout screens in several hundred cancer cell lines, with accompanying genomic and annotation files. Find s |\n| 123fd26b | designer | 32 | Design phase. Use the run action to explore /materials (read-only): list the files, figure out their formats (CRISPR gene-effect/dependency matrices, sgRNA-leve |\n| 926278cf | reviewer | 4 | Design-phase protocol review. Designer a_db287564c3f7e85989c97118123fd26b has written protocol/ (protocol.json, split.py, evaluate.py, baseline/solution.py, REA |\n| 525f6700 | implementer | 13 | Research phase. Public inputs are in /public; read /public/README* and baseline/ first. Goal: predict the CRISPR gene-effect of the predict lines on eval genes. |\n| 26ad3a57 | implementer | 10 | Research phase. Public inputs are in /public. Read /public/README* and baseline/ first. Goal: predict the CRISPR gene-effect of the predict lines on the eval ge |\n| a979048a | implementer | 8 | Research phase. Public inputs are in /public. Read /public/README* and baseline/ first. Goal: predict the CRISPR gene-effect of the predict lines on the eval ge |\n| de2f48f0 | implementer | 7 | Research phase. Public inputs are in /public. Read /public/README* and baseline/ first. Goal: predict the CRISPR gene-effect of the predict lines (63) on the 20 |\n| 75b8271a | analyst | 24 | Finalize /work/output/analysis/report.md (use the run action). (1) Replace the 'H6 residual stacking' placeholder with these numbers from message 84 (do not inv |\n| 38815293 | implementer | 4 | Research phase. Test hypothesis H6 (h_2da0624351fb4a23a32a8277e48d0c81). Public inputs are in /public; read /public/README* first. Your workspace starts from ca |\n| c_writer | writer | 7 | Write the paper-style report of this campaign (see task_contract.report_contract). |\n\n### A.4 Retired agents\n\n- 926278cf: Design phase complete; agent saw unsplit materials\n- 123fd26b: Design phase complete; agent saw unsplit materials\n\nFull records: hypotheses.json, experiments.jsonl, actions.jsonl, messages.jsonl, measurements.json, events.jsonl, cost.json.\n",
+ "research": {
+  "agents": [
+   {
+    "id": "a_00d39cbf4285437ea461a18d19476ddc_supervisor",
+    "role": "supervisor",
+    "state": "done",
+    "task": "Attached are raw data from large-scale CRISPR-Cas9 knockout screens in several hundred cancer cell lines, with accompanying genomic and annotation files. Find something in these data that is worth studying, establish it with evidence, and write a paper-style report.",
+    "turns": 45
+   },
+   {
+    "id": "a_db287564c3f7e85989c97118123fd26b",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "Design phase. Use the run action to explore /materials (read-only): list the files, figure out their formats (CRISPR gene-effect/dependency matrices, sgRNA-level data, mutation/CN/expression files, cell-line annotations), and report back to the supervisor with a concise inventory: file names, shapes, ID schemes, and which cell lines overlap across files. Then propose 2-3 candidate research questio",
+    "turns": 32
+   },
+   {
+    "id": "a_d59b99628fd03c03ac3abe2b926278cf",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "Design-phase protocol review. Designer a_db287564c3f7e85989c97118123fd26b has written protocol/ (protocol.json, split.py, evaluate.py, baseline/solution.py, README) in its workspace. Use the inspect action with {agent: 'a_db287564c3f7e85989c97118123fd26b', path: 'protocol/...'} to read the files, and use the run action against /materials if you need to check anything. Research question: predict he",
+    "turns": 4
+   },
+   {
+    "id": "a_e4ef3445df8a78b45cd5c868525f6700",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "Research phase. Public inputs are in /public; read /public/README* and baseline/ first. Goal: predict the CRISPR gene-effect of the predict lines on eval genes. The score is the mean per-gene Pearson across the 63 predict lines. Baseline ridge scores 0.2305 and the lineage-mean floor is 0.1887. Write output/predictions.npy with shape (n_predict, 2000). Your hypothesis is H1: dependencies share low",
+    "turns": 13
+   },
+   {
+    "id": "a_615698803b5d03e34add13d526ad3a57",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "Research phase. Public inputs are in /public. Read /public/README* and baseline/ first. Goal: predict the CRISPR gene-effect of the predict lines on the eval genes. The score is the mean per-gene Pearson across the 63 predict lines; baseline ridge gets 0.2305 and the lineage-mean floor is 0.1887. Write output/predictions.npy with shape (n_predict, 2000). Your hypothesis is H2: a gene's dependency ",
+    "turns": 10
+   },
+   {
+    "id": "a_f84838805fbdef3e8743a74fa979048a",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "Research phase. Public inputs are in /public. Read /public/README* and baseline/ first. Goal: predict the CRISPR gene-effect of the predict lines on the eval genes. The score is the mean per-gene Pearson across the 63 predict lines. Baseline ridge scores 0.2305 and the lineage-mean floor is 0.1887. Write output/predictions.npy with shape (n_predict, 2000), all finite. Your hypothesis is H3: line-s",
+    "turns": 8
+   },
+   {
+    "id": "a_9868c2f540497014add1edc9de2f48f0",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "Research phase. Public inputs are in /public. Read /public/README* and baseline/ first. Goal: predict the CRISPR gene-effect of the predict lines (63) on the 2000 eval genes. The score is the mean per-gene Pearson across predict lines. Current best is candidate p_6f17470d7b3a3025b9948a8762895520 at 0.2826: per-gene kernel ridge where the kernel is wp*linear kernel on the top-20 RNA PCs (standardiz",
+    "turns": 7
+   },
+   {
+    "id": "a_0e8a2dee45e18c23fcf5c10075b8271a",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "Finalize /work/output/analysis/report.md (use the run action). (1) Replace the 'H6 residual stacking' placeholder with these numbers from message 84 (do not invent others): nested 4-fold CV on train lines, kernel ridge (KR) alone 0.2668 vs best per-gene residual stack on top-k other-gene RNA/CN features 0.2685 (+0.0017, below pre-registered 0.005 threshold; not screened; H6 refuted). Explicit para",
+    "turns": 24
+   },
+   {
+    "id": "a_b49bd8434c2166851e35feb538815293",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "Research phase. Test hypothesis H6 (h_2da0624351fb4a23a32a8277e48d0c81). Public inputs are in /public; read /public/README* first. Your workspace starts from candidate p_6f17470d. That candidate is a kernel ridge on the top-20 RNA PCs + lineage + 0.3*own-gene RNA/CN kernels, alpha 10, and it scored 0.2826 on the public screen. Use the run action for all experiments.\n\nGoal: add a per-gene residual ",
+    "turns": 4
+   },
+   {
+    "id": "a_00d39cbf4285437ea461a18d19476ddc_writer",
+    "role": "writer",
+    "state": "done",
+    "task": "Write the paper-style report of this campaign (see task_contract.report_contract).",
+    "turns": 7
+   }
+  ],
+  "artifacts": [],
+  "benchmark": {
+   "baseline": 0.23598493470358972,
+   "direction": "maximize",
+   "heldout": {
+    "frac_pearson_gt_0.2": 0.7435,
+    "frac_pearson_gt_0.3": 0.4995,
+    "mean_auprc_dep": 0.47179645923384955,
+    "mean_pearson": 0.3045375957401552,
+    "mean_spearman": 0.2790922965215906,
+    "median_pearson": 0.299722519895966,
+    "n_auprc_genes": 1766,
+    "n_genes": 2000,
+    "n_lines": 85,
+    "valid": 1
+   },
+   "heldoutBaseline": {
+    "frac_pearson_gt_0.2": 0.5815,
+    "frac_pearson_gt_0.3": 0.3175,
+    "mean_auprc_dep": 0.43856722791703834,
+    "mean_pearson": 0.23598493470358972,
+    "mean_spearman": 0.2127109757413488,
+    "median_pearson": 0.2281474890899083,
+    "n_auprc_genes": 1766,
+    "n_genes": 2000,
+    "n_lines": 85,
+    "valid": 1
+   },
+   "measurements": [
+    {
+     "candidate": "p_fae102636f",
+     "hyp": "baseline",
+     "metrics": {
+      "frac_pearson_gt_0.2": 0.5635,
+      "frac_pearson_gt_0.3": 0.2995,
+      "mean_auprc_dep": 0.4483231535047391,
+      "mean_pearson": 0.23051414398337214,
+      "mean_spearman": 0.21522384377022868,
+      "median_pearson": 0.22402511664099264,
+      "n_auprc_genes": 1637,
+      "n_genes": 2000,
+      "n_lines": 63,
+      "valid": 1
+     },
+     "score": 0.23051414398337214,
+     "stage": "screening",
+     "t": 670
+    },
+    {
+     "candidate": "p_fae102636f",
+     "hyp": "baseline",
+     "metrics": {
+      "frac_pearson_gt_0.2": 0.5635,
+      "frac_pearson_gt_0.3": 0.2995,
+      "mean_auprc_dep": 0.4483231535047391,
+      "mean_pearson": 0.23051414398337214,
+      "mean_spearman": 0.21522384377022868,
+      "median_pearson": 0.22402511664099264,
+      "n_auprc_genes": 1637,
+      "n_genes": 2000,
+      "n_lines": 63,
+      "valid": 1
+     },
+     "score": 0.23051414398337214,
+     "stage": "promoted",
+     "t": 671
+    },
+    {
+     "candidate": "p_265fd7f1c8",
+     "hyp": "H-001",
+     "metrics": {
+      "frac_pearson_gt_0.2": 0.676,
+      "frac_pearson_gt_0.3": 0.4175,
+      "mean_auprc_dep": 0.47698834755310454,
+      "mean_pearson": 0.2748454585644347,
+      "mean_spearman": 0.2591566951075674,
+      "median_pearson": 0.2707337152822094,
+      "n_auprc_genes": 1637,
+      "n_genes": 2000,
+      "n_lines": 63,
+      "valid": 1
+     },
+     "score": 0.2748454585644347,
+     "stage": "screening",
+     "t": 1085
+    },
+    {
+     "candidate": "p_6f17470d7b",
+     "hyp": "H-002",
+     "metrics": {
+      "frac_pearson_gt_0.2": 0.6865,
+      "frac_pearson_gt_0.3": 0.4375,
+      "mean_auprc_dep": 0.4791503069140812,
+      "mean_pearson": 0.2826033557580475,
+      "mean_spearman": 0.2649117943548387,
+      "median_pearson": 0.2754001165238935,
+      "n_auprc_genes": 1637,
+      "n_genes": 2000,
+      "n_lines": 63,
+      "valid": 1
+     },
+     "score": 0.2826033557580475,
+     "stage": "screening",
+     "t": 1102
+    },
+    {
+     "candidate": "p_6f17470d7b",
+     "hyp": "H-002",
+     "metrics": {
+      "frac_pearson_gt_0.2": 0.6865,
+      "frac_pearson_gt_0.3": 0.4375,
+      "mean_auprc_dep": 0.4791503069140812,
+      "mean_pearson": 0.2826033557580475,
+      "mean_spearman": 0.2649117943548387,
+      "median_pearson": 0.2754001165238935,
+      "n_auprc_genes": 1637,
+      "n_genes": 2000,
+      "n_lines": 63,
+      "valid": 1
+     },
+     "score": 0.2826033557580475,
+     "stage": "promoted",
+     "t": 1319
+    },
+    {
+     "candidate": "p_16f5a1ddaa",
+     "hyp": "H-003",
+     "metrics": {
+      "frac_pearson_gt_0.2": 0.688,
+      "frac_pearson_gt_0.3": 0.4335,
+      "mean_auprc_dep": 0.4824389897165946,
+      "mean_pearson": 0.2793193149581599,
+      "mean_spearman": 0.26490805011520735,
+      "median_pearson": 0.27417910483030106,
+      "n_auprc_genes": 1637,
+      "n_genes": 2000,
+      "n_lines": 63,
+      "valid": 1
+     },
+     "score": 0.2793193149581599,
+     "stage": "screening",
+     "t": 1444
+    },
+    {
+     "candidate": "p_366831d507",
+     "hyp": "H-004",
+     "metrics": {
+      "frac_pearson_gt_0.2": 0.683,
+      "frac_pearson_gt_0.3": 0.436,
+      "mean_auprc_dep": 0.47458163401866293,
+      "mean_pearson": 0.27718580981140395,
+      "mean_spearman": 0.263021001344086,
+      "median_pearson": 0.2731893105773157,
+      "n_auprc_genes": 1637,
+      "n_genes": 2000,
+      "n_lines": 63,
+      "valid": 1
+     },
+     "score": 0.27718580981140395,
+     "stage": "screening",
+     "t": 1780
+    },
+    {
+     "candidate": "p_fae102636f",
+     "hyp": "baseline",
+     "metrics": {
+      "frac_pearson_gt_0.2": 0.5815,
+      "frac_pearson_gt_0.3": 0.3175,
+      "mean_auprc_dep": 0.43856722791703834,
+      "mean_pearson": 0.23598493470358972,
+      "mean_spearman": 0.2127109757413488,
+      "median_pearson": 0.2281474890899083,
+      "n_auprc_genes": 1766,
+      "n_genes": 2000,
+      "n_lines": 85,
+      "valid": 1
+     },
+     "score": 0.23598493470358972,
+     "stage": "verified",
+     "t": 4244
+    },
+    {
+     "candidate": "p_6f17470d7b",
+     "hyp": "H-002",
+     "metrics": {
+      "frac_pearson_gt_0.2": 0.7435,
+      "frac_pearson_gt_0.3": 0.4995,
+      "mean_auprc_dep": 0.47179645923384955,
+      "mean_pearson": 0.3045375957401552,
+      "mean_spearman": 0.2790922965215906,
+      "median_pearson": 0.299722519895966,
+      "n_auprc_genes": 1766,
+      "n_genes": 2000,
+      "n_lines": 85,
+      "valid": 1
+     },
+     "score": 0.3045375957401552,
+     "stage": "verified",
+     "t": 4266
+    }
+   ],
+   "metricText": "mean over 2000 variable non-core-essential genes of the Pearson correlation, across unseen cell lines, between predicted and observed CRISPR (Avana) gene-effect scores",
+   "score": 0.3045375957401552
+  },
+  "caveats": [],
+  "figures": [
+   "fig1_hist.png",
+   "fig2_scatter.png",
+   "fig3_lineage.png"
+  ],
+  "ledger": [
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Dependency profiles are structured: they are low-rank and covary with lineage and expression programs. Using the expression of only the target gene leaves out the transcriptional context, for example lineage TFs and pathway activity.",
+      "state": "proposed",
+      "t": 693
+     },
+     {
+      "by": "supervisor",
+      "note": "Kernel ridge on top-20 RNA PCs + lineage + own-gene RNA/CN kernels (alpha 10) screened 0.2826 vs baseline 0.2305 (+0.052). 4-fold CV on train lines: 0.2637. Lowering the PC weight hurt (0.239-0.246), so the genome-wide transcriptional context is doing the work. Not yet tested: reduced-rank regression and target PCA.",
+      "state": "supported",
+      "t": 1136
+     }
+    ],
+    "id": "h_d2716788ee2148b18894799468a416c4",
+    "rationale": "Dependency profiles are structured: they are low-rank and covary with lineage and expression programs. Using the expression of only the target gene leaves out the transcriptional context, for example lineage TFs and pathway activity.",
+    "state": "supported",
+    "statement": "H1: Multi-gene models that share information across genes (low-rank/reduced-rank or multi-output ridge on genome-wide expression PCs + CN + lineage) predict selective dependencies better than the per-gene same-gene ridge baseline (public 0.2305).",
+    "testPlan": "Implementer a_e4ef3445df8a78b45cd5c868525f6700 builds multi-output ridge/PCR models on genome-wide RNA PCs plus same-gene features, cross-validates on the 189 train lines, and screens the result. Supported if the public screen beats 0.2305 by at least 0.02 and the gain also holds in the internal CV folds."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Known selective dependencies are often explained by other genes: paralog loss (synthetic lethality or buffering), expression of pathway partners, or lineage master regulators. Using only the same gene's own features misses all of these.",
+      "state": "proposed",
+      "t": 715
+     },
+     {
+      "by": "supervisor",
+      "note": "Public screen 0.2748, baseline 0.2305 (+0.044). Nested 5-fold CV with selection done inside folds: 0.2587 ensemble vs 0.1975 baseline. Caveat: the most-selected features look like noise or lineage proxies, and there is no evidence yet of paralog buffering. The gain may reflect shared transcriptional context rather than specific partner genes.",
+      "state": "supported",
+      "t": 1126
+     }
+    ],
+    "id": "h_163cfa9e8c06479b901373e3400e2298",
+    "rationale": "Known selective dependencies are often explained by other genes: paralog loss (synthetic lethality or buffering), expression of pathway partners, or lineage master regulators. Using only the same gene's own features misses all of these.",
+    "state": "supported",
+    "statement": "H2: For each eval gene, adding RNA/CN features from OTHER genes beats the same-gene ridge baseline (public 0.2305). Candidates are chosen by their correlation with that gene's dependency in the training lines, e.g. paralogs, pathway partners and lineage TFs.",
+    "testPlan": "Implementer a_615698803b5d03e34add13d526ad3a57 selects the top-k correlated RNA/CN features per gene. The selection happens inside each CV fold on the 189 train lines, so nothing leaks. It then fits a ridge per gene, cross-validates it and screens it. H2 is supported if the screen beats 0.2305 by at least 0.02 and internal CV agrees. Once both screens exist, compare against H1."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Cell lines with similar transcriptomes often share dependencies, for example lineage programs and oncogene addictions. A nonparametric line-similarity model captures shared structure across many genes at once, and its errors should be complementary to per-gene ridge.",
+      "state": "proposed",
+      "t": 1115
+     },
+     {
+      "by": "supervisor",
+      "note": "Refuted as stated. kNN on its own beat ridge in 5-fold train CV (0.1971 vs 0.1752) but was below line-similarity kernel ridge (0.2183). The CV-optimal blend gave kNN weight 0 (0.7 KR + 0.3 ridge, CV 0.2326). The best H3 candidate screened 0.2793, under H1's 0.2826. kNN transfer added nothing beyond kernel ridge, and adding a lineage bonus made kNN worse. Line-similarity information helps, but it is already captured by the kernel ridge of H1.",
+      "state": "refuted",
+      "t": 1476
+     }
+    ],
+    "id": "h_4982546c62a94a25a2f8ebf2f1e89604",
+    "rationale": "Cell lines with similar transcriptomes often share dependencies, for example lineage programs and oncogene addictions. A nonparametric line-similarity model captures shared structure across many genes at once, and its errors should be complementary to per-gene ridge.",
+    "state": "refuted",
+    "statement": "H3: Similarity-based transfer across cell lines beats the same-gene ridge baseline (public 0.2305). Each prediction line's dependency profile is taken as a weighted average of the profiles of its most similar training lines, with similarity measured by kNN or a kernel on standardized RNA PCs, CN and lineage. Blending this with the ridge baseline gives further gain.",
+    "testPlan": "Implementer a_f84838805fbdef3e8743a74fa979048a builds kNN and kernel-ridge predictors on 189 train lines with internal CV, then screens the predictor alone and blended with the baseline. H3 is supported if the screen exceeds 0.2505 (baseline + 0.02) and CV agrees."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "H1 relies on global transcriptional context, H2 on sparse selected features, and H3 on neighbours in line space. They should make partly uncorrelated errors, so averaging them should reduce variance.",
+      "state": "proposed",
+      "t": 1357
+     },
+     {
+      "by": "supervisor",
+      "note": "Extending H1 (RBF on RNA PCs plus a rank-10 target-side low-rank blend) raised 4-fold train CV from 0.2637 to 0.2701 but screened 0.2772, below H1's 0.2826. The H3 kNN blend got CV weight 0 and screened 0.2793. Neither result reaches the pre-registered threshold of 0.2876. Full target-side low-rank projection hurt (0.17-0.25). The H1/H2 blend was not screened. Conclusion: no ensemble or extension tested so far beats H1 kernel ridge; the CV gains of about 0.005 are within noise.",
+      "state": "refuted",
+      "t": 1808
+     }
+    ],
+    "id": "h_aeb98bdd7b3548ada9843a99e6417e7f",
+    "rationale": "H1 relies on global transcriptional context, H2 on sparse selected features, and H3 on neighbours in line space. They should make partly uncorrelated errors, so averaging them should reduce variance.",
+    "state": "refuted",
+    "statement": "H4: A CV-weighted ensemble of the H1 kernel ridge (p_6f17470d...), the H2 cross-gene feature-selection ridge (p_265fd7f1...) and the H3 line-similarity model beats the best single model (public 0.2826). The ensemble could also be stacked per gene.",
+    "testPlan": "Implementer a_9868c2f540497014add1edc9de2f48f0 builds out-of-fold predictions for each component on the 189 train lines. It chooses blend weights by CV on the train lines only, then screens the result. H4 is supported if the screen is at least 0.2876 (+0.005 over H1) and the CV gain agrees in sign. If the screen improves but CV does not, I will treat the gain as noise."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Analyst msgs 62/64: within-lineage mean r is low or negative for the baseline in all 9 lineages, and positive for kernel ridge only in LUNG, BREAST and OVARY. But pooled out-of-fold predictions with small n can bias within-lineage r downward. The gain from kernel ridge was flat across lineage-R2 quintiles (Spearman -0.004), which suggests some non-lineage signal. A proper decomposition is needed before the report can claim where the signal comes from.",
+      "state": "proposed",
+      "t": 1836
+     },
+     {
+      "by": "supervisor",
+      "note": "Part 1 is supported. In 5-fold train CV, the lineage-mean predictions track the observed lineage means closely for both models (r over 9 lineages: A 0.978, B 0.971). For B, the within-lineage r computed after centring on the out-of-fold lineage mean is -0.017, which sits inside the permutation null (mean 0.000, SD 0.021, z=-0.8). For A it is -0.140 (z=-9), i.e. anti-correlated, likely an artifact of per-gene ridge under leave-out. Part 2 is only partly supported. Genes with clear within-lineage r under B: MDM2 0.65, KRAS 0.40, STX4 0.47, and CDS2 0.33 (driven by CDS1 RNA, Spearman 0.585). VPS4A buffering by VPS4B is real: CN Spearman 0.47, and A+VPS4B CN reaches CV 0.54 vs B's 0.29. SMARCA2/SMARCA4 is NOT supported (Spearman -0.03; the Pearson 0.28 is outlier-driven). Mitochondrial genes are only weakly positive within lineage. Caveats: lineages have 9-26 lines, and the within/between split is only qualitative.",
+      "state": "supported",
+      "t": 2203
+     }
+    ],
+    "id": "h_eef7da48691f4c15ab28659b3a0e8be5",
+    "rationale": "Analyst msgs 62/64: within-lineage mean r is low or negative for the baseline in all 9 lineages, and positive for kernel ridge only in LUNG, BREAST and OVARY. But pooled out-of-fold predictions with small n can bias within-lineage r downward. The gain from kernel ridge was flat across lineage-R2 quintiles (Spearman -0.004), which suggests some non-lineage signal. A proper decomposition is needed before the report can claim where the signal comes from.",
+    "state": "supported",
+    "statement": "H5: Most of the H1 kernel ridge's predictive accuracy comes from differences BETWEEN lineages (and global transcriptional-state axes), not from ranking lines WITHIN a lineage. Its gain over the baseline nonetheless includes real within-lineage signal for a minority of genes: oncogene addictions, the paralog-buffered genes VPS4A, SMARCA2 and CDS2, and mitochondrial-state genes.",
+    "testPlan": "Train lines only, 5-fold lineage-stratified CV, with predictions for all genes. Per gene: (i) total r; (ii) r after subtracting the lineage means fitted on training folds from both predictions and truth (within-lineage residual r), pooled across lineages; (iii) a null from 200 permutations of lines within each lineage. H5 is supported if the mean within-lineage residual r is less than half the total r for both models, and if kernel ridge's within-lineage residual r significantly exceeds the baseline's (paired Wilcoxon) and the permutation null for a named subset of genes. Also re-verify the paralog rows (SMARCA2 vs SMARCA4) that differ between msgs 62 and 64."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Analyst msg 71: for VPS4A, A+VPS4B CN gives CV 0.54 vs kernel ridge 0.29. For CDS2, A+CDS1 RNA gives 0.55 vs 0.49. H2's cross-gene selection ridge (0.2748) and H1's kernel ridge (0.2826) capture different signal: H2 is gene-specific, H1 is global transcriptional state. A residual stack keeps H1's global signal and adds gene-specific predictors. Risk: nested CV showed that most selected features are noise, so shrinkage has to be strong and CV-tuned.",
+      "state": "proposed",
+      "t": 2220
+     },
+     {
+      "by": "supervisor",
+      "note": "Refuted. Nested CV on the same folds gave KR alone 0.2668 and the best residual stack 0.2685. The gain of +0.0017 is below the pre-registered 0.005 threshold, so the stack was not screened. Paralog priors do help individual genes: VPS4A rose from 0.37 to 0.57 with VPS4B CN, and CDS2 from 0.45 to 0.54 with CDS1 RNA. These few genes barely move the 2000-gene mean. Paralog buffering is real but rare, so p_6f17470d stays selected.",
+      "state": "refuted",
+      "t": 4182
+     }
+    ],
+    "id": "h_2da0624351fb4a23a32a8277e48d0c81",
+    "rationale": "Analyst msg 71: for VPS4A, A+VPS4B CN gives CV 0.54 vs kernel ridge 0.29. For CDS2, A+CDS1 RNA gives 0.55 vs 0.49. H2's cross-gene selection ridge (0.2748) and H1's kernel ridge (0.2826) capture different signal: H2 is gene-specific, H1 is global transcriptional state. A residual stack keeps H1's global signal and adds gene-specific predictors. Risk: nested CV showed that most selected features are noise, so shrinkage has to be strong and CV-tuned.",
+    "state": "refuted",
+    "statement": "H6: Stacking per-gene cross-gene features on top of the H1 kernel ridge beats H1 alone (public 0.2826) by at least 0.005. Concretely, residuals of the H1 kernel ridge (p_6f17470d) are fitted per gene with a small ridge on the top-k other-gene RNA/CN features, chosen inside the folds by correlation with the residual. Paralog-buffered genes (VPS4A+VPS4B CN, CDS2+CDS1 RNA) gain the most.",
+    "testPlan": "Implementer: nested 4-fold CV on train lines. Feature selection happens inside folds, on residuals of the out-of-fold kernel ridge. Tune k in {1,3,5,10}, ridge alpha, and blend weight w. Also test a gating rule that adds residual features only when the inner-CV gain exceeds 0. Screen the best config once. H6 is supported if the screen is >= 0.2876 or CV gain is >= 0.005 with a screen > 0.2826, and refuted otherwise. Report the per-gene gains for VPS4A, CDS2 and SMARCA2."
+   }
+  ],
+  "protocol": {
+   "direction": "maximize",
+   "frozenAt": 671,
+   "metric": "mean over 2000 variable non-core-essential genes of the Pearson correlation, across unseen cell lines, between predicted and observed CRISPR (Avana) gene-effect scores",
+   "metricNames": [
+    "frac_pearson_gt_0.2",
+    "frac_pearson_gt_0.3",
+    "mean_auprc_dep",
+    "mean_pearson",
+    "mean_spearman",
+    "median_pearson",
+    "n_auprc_genes",
+    "n_genes",
+    "n_lines",
+    "valid"
+   ],
+   "partitionsSha": "39b1da1e955fa26f0328cadb313787d72db7bb8bf019291a20bef5603956ffaa",
+   "sha": "aa5ee467f2040f119d93494a5801afe99d53cf201b90edb3ad6f15a441bebe25"
+  }
+ }
+}

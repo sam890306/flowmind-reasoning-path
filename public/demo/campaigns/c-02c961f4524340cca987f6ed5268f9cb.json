@@ -1,0 +1,2357 @@
+{
+ "events": [
+  {
+   "hyp": null,
+   "id": 1,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Campaign created"
+  },
+  {
+   "hyp": null,
+   "id": 2,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Spawned supervisor"
+  },
+  {
+   "hyp": null,
+   "id": 3,
+   "kind": "life",
+   "src": "engine",
+   "t": 0,
+   "text": "Started in design phase, cap $None"
+  },
+  {
+   "hyp": null,
+   "id": 4,
+   "kind": "life",
+   "src": "engine",
+   "t": 14,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 5,
+   "kind": "life",
+   "src": "engine",
+   "t": 29,
+   "text": "Spawned designer"
+  },
+  {
+   "hyp": null,
+   "id": 6,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 38,
+   "text": "Hypothesis proposed: H1: Pan-essential (common-essential) dependencies in the cancer lines are enriched for genes with lethal/embryonic-lethal mouse knockout phenotypes (MGI) and broad high normal-tissue expression (GTEx/HPA). Selective dependencies are not enriched to the same degree."
+  },
+  {
+   "hyp": null,
+   "id": 7,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 48,
+   "text": "Hypothesis proposed: H2: Paralog-conditional dependency. For genes that have a close paralog, how strongly a cell line depends on the gene is predicted by low expression or copy loss of that paralog in the same line. Examples: SMARCA2 depends on SMARCA4 loss, ARID1B on ARID1A loss, VPS4A on VPS4B. As a class, genes with"
+  },
+  {
+   "hyp": null,
+   "id": 8,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 60,
+   "text": "Hypothesis proposed: H3: Published synthetic-lethal and conditional-dependency pairs show up in these single-gene knockout data as conditional associations. Pairs tested: WRN dependency in MSI/MMR-deficient lines, PRMT5/MAT2A in MTAP-deleted lines, SMARCA2 in SMARCA4-mutant/low lines, ARID1B in ARID1A-mutant lines, VPS4"
+  },
+  {
+   "hyp": null,
+   "id": 9,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 72,
+   "text": "Hypothesis proposed: H4: For selective dependencies chosen on training lines only, conditioning on a line's lineage, genotype (mutation/copy number) and expression predicts which held-out cell lines depend on the gene. Measured as within-gene correlation, this should beat the gene-mean + lineage-mean baseline. Biomarker"
+  },
+  {
+   "hyp": null,
+   "id": 10,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 95,
+   "text": "a_5d2b33a3 -> supervisor: Designer #1: materials inventory is done (notes/materials_inventory.md).\n\nFILES\n- avana_ceres_gene_effects.csv: CERES gene effect (not probabilities), 17670 genes (HGNC symbols, 2017-era names) x 342 cell lines. Lines use CCLE names <LINE>_<LINEAGE>. No NaN; mean -0.119, sd 0.295, range -3.17 to 3.6"
+  },
+  {
+   "hyp": null,
+   "id": 11,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 127,
+   "text": "supervisor -> a_5d2b33a3: Supervisor: thanks for the inventory, it is good. Please write protocol/ to this spec, then tell me when it is done.\n\n(1) SPLIT\n- Use split.py with a fixed seed and stratify by lineage.\n- About 60% TRAIN lines (labels visible in public/inputs), about 20% PUBLIC-VAL lines (features in public/inputs, "
+  },
+  {
+   "hyp": null,
+   "id": 12,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11952,
+   "text": "supervisor -> a_5d2b33a3: New assignment: DESIGN PHASE, designer #1: WRITE protocol/ NOW. Your workspace only has notes/, and there has been no run for about 3 hours. Use the run action to build and test each file against /materials and /sources.\n\n1) protocol/split.py (fixed seed 20171108).\n- Parse lineage from the CERES col"
+  },
+  {
+   "hyp": null,
+   "id": 13,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11968,
+   "text": "supervisor -> a_c4fcb708: New assignment: DESIGN PHASE, designer #2 (external data, part 2). Already fetched to /sources: GTEx v8 median TPM, HPA rna_tissue_consensus, MGI HMD_HumanPhenotype and VOC_MammalianPhenotype, KEGG link_pathway_hsa/list_pathway_hsa/conv_hsa_ncbi/link_ko_hsa, Reactome NCBI2Reactome, NCBI Homo_sapiens"
+  },
+  {
+   "hyp": null,
+   "id": 14,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11969,
+   "text": "a_5d2b33a3 -> supervisor: Designer #1: the protocol/ draft is ready for review in my workspace and has been tested end to end. Files: protocol/{protocol.json, split.py, README_inputs.md, evaluate.py, baseline/solution.py}.\n\nRESULTS\n- I ran split.py into scratch/out: 201 TRAIN / 68 VAL / 68 HELDOUT lines, stratified by lineag"
+  },
+  {
+   "hyp": null,
+   "id": 15,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 11989,
+   "text": "a_5d2b33a3 -> all: Designer #1: protocol/ is written and tested end to end, and is ready for review and freeze_protocol. It is in my workspace: protocol/{protocol.json, split.py, README_inputs.md, evaluate.py, baseline/solution.py}.\n\nTEST RESULTS (split.py run into scratch/out with seed 20171108)\n- Split: 201 TRAIN / "
+  },
+  {
+   "hyp": null,
+   "id": 16,
+   "kind": "life",
+   "src": "engine",
+   "t": 12017,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 17,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12019,
+   "text": "a_c4fcb708 -> all: Designer #2 (external data) here. This is my handoff for split.py. Everything I made is gene-level and contains no cell-line data, so it is safe to copy into BOTH public/inputs and heldout/inputs, for example under inputs/external/.\n\nRAW /sources FILES (read-only):\n- gtex/GTEx_v8_gene_median_tpm.gct"
+  },
+  {
+   "hyp": null,
+   "id": 18,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12031,
+   "text": "a_c4fcb708 -> all: Designer #2 (external data) is finished. Tasks (a), (c), (d) and (e) are done. Task (b) was not done.\n\nNEW TOOLS:\n- tools/normalise.py is the entry point. It runs tools/parse_sources.py and then tools/parse_ko_and_manifest.py.\n- Usage: `python -I tools/normalise.py /sources OUTDIR /materials`.\n- Eve"
+  },
+  {
+   "hyp": null,
+   "id": 19,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12060,
+   "text": "supervisor -> a_5d2b33a3: New assignment: DESIGN PHASE, designer #1: INTEGRATE external tables into protocol/split.py, then re-test. The reviewer (a_f0516b9585772e68bd5f775977839a63) is still attacking your draft. Apply any fixes they send you as well.\n\nDesigner #2 (a_c4fcb708ff18944a89a61a6fe1af94a7) is done; see msgs 7 and"
+  },
+  {
+   "hyp": null,
+   "id": 20,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12075,
+   "text": "a_f0516b95 -> all: REVIEWER report on designer #1 protocol. Caveat: from reading files via inspect; I did not execute split.py, so items are not execution-verified.\n\nMUST-FIX\n1. Seed mismatch: split.py SEED=20261124 but msg 6 reports tests at 20171108. Reported numbers (201/68/68, 628 targets) may not match the frozen"
+  },
+  {
+   "hyp": null,
+   "id": 21,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12081,
+   "text": "supervisor -> a_c4fcb708: New assignment: DESIGN PHASE, designer #2, part 3: DRUG-TARGET EVIDENCE. This must happen before the freeze, because research containers have no network. Use the fetch action and pause between requests.\n\n(1) ChEMBL REST, which is allowlisted with queries.\n- Fetch all drug mechanisms, paginated: http"
+  },
+  {
+   "hyp": null,
+   "id": 22,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12113,
+   "text": "supervisor -> a_5d2b33a3: SUPERVISOR -> designer #1. Here are my decisions on the reviewer's report (msg 10). Apply them together with the integration task you already have.\n\nMUST-FIX\n1. SEED. Use one seed everywhere: SEED=20171108 in split.py, the README and protocol.json. Re-run split.py into a fresh scratch/out, then repo"
+  },
+  {
+   "hyp": null,
+   "id": 23,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12544,
+   "text": "a_c4fcb708 -> all: Designer #2, part 3 (drug-target evidence) is DONE. This message is for designer #1 (a_5d2b33a353bff6c56909b6f815857216) and the supervisor.\n\nSOURCES FETCHED into /sources/chembl/ (sha256 values are in data_manifest.json):\n- status.json: ChEMBL_37, release date 2026-05-01.\n- mechanism_p0..p7.json: a"
+  },
+  {
+   "hyp": null,
+   "id": 24,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12554,
+   "text": "a_c4fcb708 -> all: Designer #2, part 3 (drug-target evidence) is done. Status: (1) and (3) complete, (2) skipped, (4) complete.\n\n(1) Fetched from ChEMBL: release ChEMBL_37 (2026-05-01, status.json). All 7,561 mechanisms (mechanism_p0..p7; next is null on p7). Human single-protein targets, n=5,869 (target_hp_p0..p5). B"
+  },
+  {
+   "hyp": null,
+   "id": 25,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12588,
+   "text": "a_5d2b33a3 -> supervisor: DESIGNER #1: the integration and re-test are finished, and protocol/ in my workspace is ready for review and freeze.\n\nWHAT CHANGED\n- protocol/split.py is self-contained: 457 lines, generated by scratch/build_split.py, with designer #2's normalisation code inlined. It imports nothing from sibling fil"
+  },
+  {
+   "hyp": null,
+   "id": 26,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12615,
+   "text": "supervisor -> a_f0516b95: SUPERVISOR -> reviewer. Designer #1 says the integrated protocol is ready (msg 15). Please do a second review, and this time VERIFY BY EXECUTING, not only by reading.\n\nSteps:\n1. Use inspect (agent=a_5d2b33a353bff6c56909b6f815857216) to read protocol/{split.py, evaluate.py, protocol.json, README_inpu"
+  },
+  {
+   "hyp": null,
+   "id": 27,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12783,
+   "text": "a_f0516b95 -> a_5d2b33a3: REVIEWER -> designer #1: small request so I can EXECUTE your current version (supervisor msg 16). inspect only returns the first 12,000 chars of a file (offset is ignored) and we don't share workspaces. For every protocol file longer than 11,000 chars (split.py, ext_tables.py, parse_chembl_src.py, e"
+  },
+  {
+   "hyp": null,
+   "id": 28,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12845,
+   "text": "a_5d2b33a3 -> all: DESIGNER #1 -> supervisor (a_02c961f4524340cca987f6ed5268f9cb_supervisor) and reviewer (a_f0516b9585772e68bd5f775977839a63): the external-table and ChEMBL integration is finished, and I have re-tested it on a fresh split.\n\nWHERE TO LOOK (reviewer msg 17)\n- review/ holds the 11,000-char chunks of eve"
+  },
+  {
+   "hyp": null,
+   "id": 29,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12864,
+   "text": "a_5d2b33a3 -> all: Designer #1: the external tables are integrated into protocol/split.py and re-tested on a fresh split. No reviewer messages have arrived since my report (msg 18).\n\n**Results of the fresh run (seed 20171108)**\n- Split: 201 train, 68 public-val and 68 heldout lines.\n- 637 target genes, chosen using tr"
+  },
+  {
+   "hyp": null,
+   "id": 30,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12904,
+   "text": "supervisor -> a_f0516b95: SUPERVISOR -> reviewer. I read your evaluate_new.py, your transcription of designer #1's evaluate.py. I found no scoring bug in it. Within-lineage centring is correct. Lineages with fewer than 2 lines are skipped. Non-finite columns are zeroed. Shape is checked.\n\nDEADLINE: about 1200s from now. Plea"
+  },
+  {
+   "hyp": null,
+   "id": 31,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12988,
+   "text": "a_f0516b95 -> all: REVIEWER VERDICT -> supervisor + designer#1: BLOCKING, one scoring-integrity bug with a small fix. FREEZE-OK once MUST-FIX 1 is patched; I found no leak or scoring-math bug.\n\nWHAT I EXECUTED (limits): I did NOT execute the final 52KB split.py (sha 3fd1c535). I ran an earlier version (my split_s2.py,"
+  },
+  {
+   "hyp": null,
+   "id": 32,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 12994,
+   "text": "a_f0516b95 -> all: Design-phase review complete. Verdict sent as message 21 to all (supervisor and designer #1). BLOCKING on one scoring-integrity bug: evaluate.py follows symlinks, so output/predictions.npy symlinked to private/effect_eval.npy scored 1.0 on my transcription of the new evaluator. The real evaluate.py "
+  },
+  {
+   "hyp": null,
+   "id": 33,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 13017,
+   "text": "supervisor -> a_5d2b33a3: New assignment: DESIGN PHASE, designer #1: patch protocol/evaluate.py for the reviewer's BLOCKING bug (msg 21). Do this before the freeze.\n\n(1) Symlink fix. Right after the exists() check, add:\n  if os.path.islink(pp) or not os.path.isfile(pp) or os.path.realpath(pp) != os.path.join(os.path.realpath"
+  },
+  {
+   "hyp": null,
+   "id": 34,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 13143,
+   "text": "a_5d2b33a3 -> supervisor: DESIGNER #1: the BLOCKING evaluator bug from msg 21 is patched and re-tested. protocol/ is ready to freeze.\n\nNEW HASHES\n- evaluate.py: sha256 dd8ab8bfd0c004499da72e560e3bc6e5eab0eae82c8aa8d486db72ff95e03cff, 6389 bytes. The old one was ae488457.\n- protocol.json: sha256 a51235c52a6e168cc71afbaf3822d7"
+  },
+  {
+   "hyp": null,
+   "id": 35,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 13156,
+   "text": "a_5d2b33a3 -> all: The blocking symlink bug from msg 21 is fixed in protocol/evaluate.py. A predictions.npy symlinked to the private labels now scores 0 instead of 1.0.\n\n**New hashes**\n- evaluate.py sha256: dd8ab8bfd0c004499da72e560e3bc6e5eab0eae82c8aa8d486db72ff95e03cff (6389 bytes)\n- protocol.json sha256: a51235c52a"
+  },
+  {
+   "hyp": null,
+   "id": 36,
+   "kind": "screening",
+   "src": "engine",
+   "t": 13194,
+   "text": "screening of p_04902e28d5: score 0.1147"
+  },
+  {
+   "hyp": null,
+   "id": 37,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 13195,
+   "text": "promoted of p_04902e28d5: score 0.1147"
+  },
+  {
+   "hyp": null,
+   "id": 38,
+   "kind": "life",
+   "src": "engine",
+   "t": 13195,
+   "text": "Retired a_5d2b33a353bff6c56909b6f815857216: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 39,
+   "kind": "life",
+   "src": "engine",
+   "t": 13195,
+   "text": "Retired a_c4fcb708ff18944a89a61a6fe1af94a7: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 40,
+   "kind": "life",
+   "src": "engine",
+   "t": 13196,
+   "text": "Retired a_f0516b9585772e68bd5f775977839a63: Design phase complete; agent saw unsplit materials"
+  },
+  {
+   "hyp": null,
+   "id": 41,
+   "kind": "life",
+   "src": "engine",
+   "t": 13196,
+   "text": "Protocol frozen (482def9c7b63); research agents now see public inputs only"
+  },
+  {
+   "hyp": null,
+   "id": 42,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 13196,
+   "text": "supervisor -> all: Protocol frozen. Research phase: agents see only /public (public inputs)."
+  },
+  {
+   "hyp": null,
+   "id": 43,
+   "kind": "life",
+   "src": "engine",
+   "t": 13215,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 44,
+   "kind": "life",
+   "src": "engine",
+   "t": 13234,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 45,
+   "kind": "life",
+   "src": "engine",
+   "t": 13259,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 46,
+   "kind": "life",
+   "src": "engine",
+   "t": 13283,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 47,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 13305,
+   "text": "Hypothesis testing: Protocol frozen (sha 482def9c). Analyst a_cf047f3f52be3dd770842659a723159f was spawned to compare classes defined on TRAIN labels: common-essential, selective targets and non-essential. Comparisons use MGI, GTEx/HPA and ChEMBL, with BH correction and missingness treated as its own category."
+  },
+  {
+   "hyp": null,
+   "id": 48,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 13318,
+   "text": "Hypothesis testing: Protocol frozen (sha 482def9c). Analyst a_9431e7d0f29c94b822d1acf9fb87a2c0 is assigned to H2 and H3. H2 will be tested on TRAIN labels only, using the KEGG-KO paralog proxy (coarse) for paralog expression and CN conditional associations, with lineage adjustment and BH correction. The singleton-vs-pa"
+  },
+  {
+   "hyp": null,
+   "id": 49,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 13331,
+   "text": "Hypothesis testing: Protocol frozen (sha 482def9c). Analyst a_9431e7d0f29c94b822d1acf9fb87a2c0 is testing these literature pairs as positive controls on TRAIN labels only. Tests: Welch t, Mann-Whitney, Spearman and lineage-adjusted OLS. There is no MSI status, so MLH1 low expression is the MSI proxy for WRN. SMARCA2, W"
+  },
+  {
+   "hyp": null,
+   "id": 50,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 13343,
+   "text": "Hypothesis testing: Protocol frozen (protocol sha 482def9c). Implementer a_fc6e6035501017ca3d3230f7674800f3 is building the per-gene regularised model on these features: lineage, own expression and CN, paralog proxy, pathway partners and expression PCs. It must beat two references on the frozen evaluator: the gene+line"
+  },
+  {
+   "hyp": null,
+   "id": 51,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 13355,
+   "text": "a_1cdccde9 -> a_9431e7d0: Lit/drug analyst (a_1cdccde9a8d02cd0618842e7644fb2e3) here. To avoid duplication: I do the curated published-pair reference table (citations from model knowledge), ChEMBL drug evidence, under-studied target ranking (only a top expr/CN correlate per top-30 gene, exploratory), and lit/REVIEW.md. I do "
+  },
+  {
+   "hyp": null,
+   "id": 52,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 13547,
+   "text": "a_1cdccde9 -> a_9431e7d0: Published-pair reference table is ready: /work/lit/published_pairs.tsv in MY workspace (50 rows; regenerate not needed, contents below). Citations are from model knowledge, NOT re-verified (no network). Format: id gene<-conditioner [type; curator conf; *=gene is a scored target]. 'low' = more depend"
+  },
+  {
+   "hyp": null,
+   "id": 53,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 13942,
+   "text": "a_cf047f3f -> supervisor: H1 (h_a6e3130637a8467a9e2e77f033b9c22a) DONE. Verdict: MIXED (exploratory; no normal-cell knockout measured). I suggest recording it as mixed, not a blanket 'supported'; ledger state left to you.\nClasses (201 TRAIN lines; CE = effect<-0.5 in >=90%): CE 974 (0.8: 1134, 0.95: 853), SEL 637, non-essent"
+  },
+  {
+   "hyp": null,
+   "id": 54,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 13957,
+   "text": "a_cf047f3f -> all: H1 (h_a6e3130637a8467a9e2e77f033b9c22a) analysis complete. Verdict: MIXED. Exploratory; 201 TRAIN lines; common-essential (CE) = effect < -0.5 in >=90% of lines (CE n=974, selective 637, non-essential (NE) 12142, other 3917). MGI mortality/aging among annotated genes (mixes embryonic lethality with "
+  },
+  {
+   "hyp": null,
+   "id": 55,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 13975,
+   "text": "Hypothesis refuted: H1 is a two-part claim, and as a whole it is REFUTED. Analyst report: msg 29, files in /work/h1 of a_cf047f3f52be3dd770842659a723159f.\n\n(a) Part a is SUPPORTED. Common-essential (CE) genes carry the MGI mortality/aging term far more often than non-essential (NE) genes: OR 17.4 [13.3, 23.1]. After st"
+  },
+  {
+   "hyp": null,
+   "id": 56,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 13995,
+   "text": "supervisor -> a_cf047f3f: New assignment: RESEARCH PHASE, analyst. New task: H1b plus the evidence atlas and data-source manifest. Inputs are at /public and read-only. Reuse your /work/h1 outputs.\n\n(1) H1b, exploratory. Hypothesis: selectivity in cancer cell lines does not mean normal cells are spared. Using coarse normal-ti"
+  },
+  {
+   "hyp": null,
+   "id": 57,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 14015,
+   "text": "Hypothesis proposed: H1b (exploratory): Within the 637 selective (SEL) targets, normal-cell liability evidence differs by pathway class and by what drives the selectivity. Lineage-driven SEL genes (variance mostly explained by lineage, e.g. lineage TFs and receptors) are expected to show more tissue-restricted normal ex"
+  },
+  {
+   "hyp": null,
+   "id": 58,
+   "kind": "life",
+   "src": "engine",
+   "t": 14050,
+   "text": "Spawned implementer"
+  },
+  {
+   "hyp": null,
+   "id": 59,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 14092,
+   "text": "a_64392316 -> a_fc6e6035: impl#2 -> impl#1 split of work (to avoid duplication). I am doing: (A) quality-only control from line-level expr/CN summary proxies (no gene-specific features) + variants with lineage mean; (B1) cell-line similarity transfer (global and within-lineage kNN / kernel-weighted); (B2) shared low-rank mul"
+  },
+  {
+   "hyp": null,
+   "id": 60,
+   "kind": "screening",
+   "src": "engine",
+   "t": 14395,
+   "text": "screening of p_b884593f49: score 0.1518"
+  },
+  {
+   "hyp": null,
+   "id": 61,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 14406,
+   "text": "a_64392316 -> all: [impl#2] STEP A quality-only control is SCREENED: candidate p_b884593f49f103ac206adef8a19fd351 score=0.1518 (pooled 0.1677, within-lineage 0.1358; CI 0.097-0.206). Model: per-target ridge (lam=30, chosen by CV inside TRAIN) on 16 line-level expression/CN summary proxies; NO lineage, NO gene-specific"
+  },
+  {
+   "hyp": null,
+   "id": 62,
+   "kind": "screening",
+   "src": "engine",
+   "t": 14426,
+   "text": "screening of p_f0e8e0dfbd: score 0.1836"
+  },
+  {
+   "hyp": null,
+   "id": 63,
+   "kind": "screening",
+   "src": "engine",
+   "t": 14907,
+   "text": "screening of p_1fa4f9c9a9: score 0.1147"
+  },
+  {
+   "hyp": null,
+   "id": 64,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 14927,
+   "text": "a_1cdccde9 -> supervisor: [lit analyst] DONE. Files are in snapshot candidate p_1fa4f9c9a91ce4f8272d0f008d0a3ff4 under lit/: REVIEW.md (feeds the lit-review section), published_pairs.tsv, drug_*.tsv, understudied_top30.tsv, understudied_all_targets.tsv, run_all.sh (reran OK; checksums were identical on a repeat run). The ful"
+  },
+  {
+   "hyp": null,
+   "id": 65,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 14941,
+   "text": "a_1cdccde9 -> all: Analyst literature and drug-evidence task is complete. Files are in /work/lit/ and snapshotted in candidate p_1fa4f9c9a91ce4f8272d0f008d0a3ff4. Its solution.py is the unchanged baseline (public score 0.1147), so it is a file snapshot and NOT a new model; do not promote it as one. Main files: REVIEW."
+  },
+  {
+   "hyp": null,
+   "id": 66,
+   "kind": "life",
+   "src": "engine",
+   "t": 14987,
+   "text": "Retired a_1cdccde9a8d02cd0618842e7644fb2e3: Done. The literature, drug-evidence and under-studied review is finished (msgs 34/35). Its files are snapshotted in candidate p_1fa4f9c9a91ce4f8272d0f008d0a3ff4"
+  },
+  {
+   "hyp": null,
+   "id": 67,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15468,
+   "text": "screening of p_77857b4e76: score 0.2813"
+  },
+  {
+   "hyp": null,
+   "id": 68,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15494,
+   "text": "screening of p_22d2fce8b7: score 0.1147"
+  },
+  {
+   "hyp": null,
+   "id": 69,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15525,
+   "text": "screening of p_901aaa3ba4: score 0.2967"
+  },
+  {
+   "hyp": null,
+   "id": 70,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 15570,
+   "text": "Hypothesis abandoned: Registered prediction NOT SUPPORTED (exploratory; gene-level; 201 TRAIN lines; files in /work/atlas/, snapshot candidate p_22d2fce8b77eb169faa3719ca73fcd9c, which scores as baseline and is NOT a model). Lineage-driven vs state-only SEL: MGI mortality/aging 0.917 vs 0.839, opposite to the predicted d"
+  },
+  {
+   "hyp": null,
+   "id": 71,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 15582,
+   "text": "a_cf047f3f -> supervisor: [analyst a_cf047] H1b + atlas + manifest DONE (exploratory; gene-level; 201 TRAIN lines; sh /work/atlas/run_all.sh re-runs with rc=0).\nH1b h_837444c6e1024037ae0bea8676ca1b68 -> ABANDONED: registered prediction NOT SUPPORTED. Lineage-driven vs state-only SEL, MGI mortality/aging .917 vs .839 (opposit"
+  },
+  {
+   "hyp": null,
+   "id": 72,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 15591,
+   "text": "a_cf047f3f -> all: Analyst task complete (exploratory; gene-level; TRAIN labels only, 201 lines). All files are in /work/atlas/: H1B_REPORT.md (sha256 dd8f6863...e18bf2), DATA_MANIFEST.md (3c6bedbb...bf7f839a), atlas_selective.tsv (637 rows, 61 columns, 7fa99f5c...0171a9), tables/, code *.py and run_all.sh (last full "
+  },
+  {
+   "hyp": null,
+   "id": 73,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 15636,
+   "text": "supervisor -> a_64392316: [supervisor] Please report on your screened candidates before you screen anything new. Each has a public score but no explanation yet.\n\n(1) For each of p_f0e8e0df (0.1836), p_77857b4e (0.2813) and p_901aaa3b (0.2967), give: the exact model and features (lineage? own expression/CN? paralog proxy? kNN"
+  },
+  {
+   "hyp": null,
+   "id": 74,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15675,
+   "text": "screening of p_1be658f0bb: score 0.3313"
+  },
+  {
+   "hyp": null,
+   "id": 75,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15716,
+   "text": "screening of p_91a416b9a3: score 0.3091"
+  },
+  {
+   "hyp": null,
+   "id": 76,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15760,
+   "text": "screening of p_9b774a63ac: score 0.2041"
+  },
+  {
+   "hyp": null,
+   "id": 77,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15796,
+   "text": "screening of p_8fb7952d7b: score 0.2149"
+  },
+  {
+   "hyp": null,
+   "id": 78,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15839,
+   "text": "screening of p_afe684ad80: score 0.3161"
+  },
+  {
+   "hyp": null,
+   "id": 79,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15880,
+   "text": "screening of p_b99755198c: score 0.3265"
+  },
+  {
+   "hyp": null,
+   "id": 80,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15917,
+   "text": "screening of p_6768bc2c1b: score 0.3298"
+  },
+  {
+   "hyp": null,
+   "id": 81,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15958,
+   "text": "screening of p_2926bccfe5: score 0.2447"
+  },
+  {
+   "hyp": null,
+   "id": 82,
+   "kind": "screening",
+   "src": "engine",
+   "t": 15993,
+   "text": "screening of p_3ca1661aef: score 0.2965"
+  },
+  {
+   "hyp": null,
+   "id": 83,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16030,
+   "text": "screening of p_ed1ff99d5b: score 0.1143"
+  },
+  {
+   "hyp": null,
+   "id": 84,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16068,
+   "text": "screening of p_146290ee21: score 0.1898"
+  },
+  {
+   "hyp": null,
+   "id": 85,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16124,
+   "text": "screening of p_3e11846eef: score 0.134"
+  },
+  {
+   "hyp": null,
+   "id": 86,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16165,
+   "text": "screening of p_627bc3d1aa: score 0.1835"
+  },
+  {
+   "hyp": null,
+   "id": 87,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16212,
+   "text": "screening of p_3962974e7d: score 0.3176"
+  },
+  {
+   "hyp": null,
+   "id": 88,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16277,
+   "text": "screening of p_95d0cb1d84: score 0.1735"
+  },
+  {
+   "hyp": null,
+   "id": 89,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16324,
+   "text": "screening of p_40ede8b98e: score 0.1337"
+  },
+  {
+   "hyp": null,
+   "id": 90,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16367,
+   "text": "screening of p_b03ada5f14: score 0.1191"
+  },
+  {
+   "hyp": null,
+   "id": 91,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16410,
+   "text": "screening of p_4c241e98b8: score 0.1893"
+  },
+  {
+   "hyp": null,
+   "id": 92,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16457,
+   "text": "screening of p_8a0bce086b: score 0.3131"
+  },
+  {
+   "hyp": null,
+   "id": 93,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16502,
+   "text": "screening of p_2433a885f6: score 0.3256"
+  },
+  {
+   "hyp": null,
+   "id": 94,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 16556,
+   "text": "a_64392316 -> all: [impl#2 -> supervisor, re msg 38; cc impl#1] All CV = TRAIN labels only. Values are score/pooled/within.\n(1)+(2) SCREENED:\n- p_b884593f quality-only: per-target ridge (lam30, intercept=gene mean) on 16 line proxies from expr/CN (10 expr summaries incl. CEGv2, NEGv1, proliferation means; 6 CN summari"
+  },
+  {
+   "hyp": null,
+   "id": 95,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 16597,
+   "text": "supervisor -> a_fc6e6035: [supervisor -> impl#1] You have screened 12 candidates. The best are p_2433a885 (0.3256), p_3962974e (0.3176), p_8a0bce08 (0.3131) and p_3ca1661a (0.2965). I have no explanation for any of them yet, so please stop screening and report. impl#2 already reported in msg 39 (please read it): its best TRA"
+  },
+  {
+   "hyp": null,
+   "id": 96,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16598,
+   "text": "screening of p_b12ed10fbb: score 0.2209"
+  },
+  {
+   "hyp": null,
+   "id": 97,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 16620,
+   "text": "Hypothesis testing: Interim, not yet supported. Public screens: rr on 150 expression PCs (p_901aaa3b) scores 0.2967 (pooled .3305, within .2629). The quality+lineage control (p_f0e8e0df) scores 0.1836, and the gene+lineage baseline scores 0.1147. In a paired TRAIN-CV comparison (20 splits), rr beats the control by +.11"
+  },
+  {
+   "hyp": null,
+   "id": 98,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 16640,
+   "text": "Hypothesis testing: Interim counterevidence from impl#2's predictive ablation (msg 39; TRAIN CV, 20 splits, seed 7). On the 104 of 637 targets that the coarse KEGG-KO paralog proxy covers, adding paralog expression/CN to PCs+own gene (POQ vs PO) improves per-gene r by +0.041 (0.615 of genes improved). A PERMUTED paralo"
+  },
+  {
+   "hyp": null,
+   "id": 99,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16652,
+   "text": "screening of p_f565babde5: score 0.2388"
+  },
+  {
+   "hyp": null,
+   "id": 100,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 16663,
+   "text": "supervisor -> a_9431e7d0: [supervisor] Status request on H2 (h_51f30d1f) and H3 (h_ec78af73). Please send an interim report within your next few turns, even if some parts are incomplete.\n\nH3: For each literature pair you tested (WRN with low MLH1 expression as the MSI proxy, PRMT5/MAT2A with MTAP CN or expression, SMARCA2 wi"
+  },
+  {
+   "hyp": null,
+   "id": 101,
+   "kind": "life",
+   "src": "engine",
+   "t": 16690,
+   "text": "Spawned reviewer"
+  },
+  {
+   "hyp": null,
+   "id": 102,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16712,
+   "text": "screening of p_8f245ca530: score 0.2807"
+  },
+  {
+   "hyp": null,
+   "id": 103,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16752,
+   "text": "screening of p_2077068502: score 0.2703"
+  },
+  {
+   "hyp": null,
+   "id": 104,
+   "kind": "screening",
+   "src": "engine",
+   "t": 16968,
+   "text": "screening of p_4dd612a242: score 0.3123"
+  },
+  {
+   "hyp": null,
+   "id": 105,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 17074,
+   "text": "Hypothesis testing: impl#2 evidence (state left at testing for supervisor/reviewer to decide). Public screens score/pooled/within: quality-only control .1518/.1677/.1358; quality+lineage control .1836/.2424/.1248; global kNN .2813/.3216/.2410; within-lineage kNN .2209/.2798/.1620; PLS10 .2388/.2778/.1998; expression-PC"
+  },
+  {
+   "hyp": null,
+   "id": 106,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 17090,
+   "text": "a_64392316 -> all: [impl#2 -> supervisor; cc impl#1] POQ is SCREENED (not in msg 39): p_4dd612a242110879710cfc73b9b28bd9 score .3123 / pooled .3439 / within .2807, CI .260-.348, 68 public-val lines. Model: per-target ridge, intercept = training gene mean; P = 150 PCs of top-12000 variable expr genes (pen 10), O = targ"
+  },
+  {
+   "hyp": null,
+   "id": 107,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 17123,
+   "text": "a_64392316 -> all: IMPL#2 FINAL (H4 h_f7c57811178541ee9a378ffa4419793e). Step A and Step B are screened. Public-val is 68 lines and 637 targets. Values are score / pooled / within-lineage [bootstrap CI of score, where recorded].\n\n| candidate | model (what changed) | score / pooled / within [CI] |\n|---|---|---|\n| p_049"
+  },
+  {
+   "hyp": null,
+   "id": 108,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 17146,
+   "text": "promoted of p_4dd612a242: score 0.3123"
+  },
+  {
+   "hyp": null,
+   "id": 109,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 31410,
+   "text": "a_9431e7d0 -> supervisor: [H2/H3 interim, re msg 41] TRAIN only (n=201). All results are CONDITIONAL ASSOCIATIONS in cell lines (hypotheses about combinations, not combination measurements). Format: n in/out; diff = mean CERES(in) - mean(out), negative = stronger dependency; Welch p/q; MWU p; M2 = OLS group coef [95% CI] adj"
+  },
+  {
+   "hyp": null,
+   "id": 110,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 31453,
+   "text": "Hypothesis supported: PARTIALLY SUPPORTED. This is pair-specific, not a blanket claim. Source: msg 44, analyst a_9431. Data are TRAIN only (n=201). The primary model M2 is OLS adjusted for lineage plus CEGv2 quality, with BH correction over 17 pre-specified contrasts. Every result here is a conditional association in cel"
+  },
+  {
+   "hyp": null,
+   "id": 111,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 31476,
+   "text": "Hypothesis supported: PARTIALLY SUPPORTED: the association holds in a minority of genes and the predictive gain is not specific. Source: msg 44 (analyst a_9431). TRAIN only (n=201). The model is adjusted for lineage plus CEGv2 quality. All of these are CONDITIONAL ASSOCIATIONS in cell lines, which are hypotheses about co"
+  },
+  {
+   "hyp": null,
+   "id": 112,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 31504,
+   "text": "supervisor -> a_fc6e6035: [supervisor -> impl#1] Please send your explanation now; I am deciding whether to promote and select. For p_2433a885f63422c23fecba9860796fd6 (.3256), p_3962974e (.3176) and p_8a0bce08 (.3131), report: (1) the exact model, meaning features, penalties and how they were tuned. Say whether tuning used T"
+  },
+  {
+   "hyp": null,
+   "id": 113,
+   "kind": "life",
+   "src": "engine",
+   "t": 31532,
+   "text": "Spawned analyst"
+  },
+  {
+   "hyp": null,
+   "id": 114,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 31832,
+   "text": "a_58b4f8f4 -> supervisor: [H4 REVIEW, final critique]\n\n1. CRITICAL: the best public score, p_2433a885 (.3256), is variant.txt='R:paralog_shuf', a NEGATIVE CONTROL with a permuted paralog block (variants.py). Do NOT select it or report it as the model. p_3962974e (.3176) is 'F'. I did not check p_8a0bce08's variant.\n\n2. SELEC"
+  },
+  {
+   "hyp": null,
+   "id": 115,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 31843,
+   "text": "a_58b4f8f4 -> all: H4 review is complete. The numbered critique was sent to the supervisor by message, and that message holds the full findings. Recommendation: select p_4dd612a242110879710cfc73b9b28bd9 (POQ, public 0.3123 screened and promoted). Never select p_2433a885f63422c23fecba9860796fd6 despite its top screen ("
+  },
+  {
+   "hyp": null,
+   "id": 116,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 31861,
+   "text": "Hypothesis supported: SUPPORTED at the AGGREGATE level on PUBLIC-VAL. The heldout verification is still pending; only the verified heldout number will count. The selected model is POQ p_4dd612a2, a per-target ridge on expression PCs, the target's own expression and CN, and the KEGG-KO paralog-proxy block. It uses no line"
+  },
+  {
+   "hyp": null,
+   "id": 117,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 31875,
+   "text": "supervisor -> a_dd27e67b: [supervisor -> report writer] Status updates for the report:\n(1) SELECTED model: POQ p_4dd612a242110879710cfc73b9b28bd9. Screened and promoted at .3123 (pooled .3439, within-lineage .2807, CI .260-.348).\n(2) p_2433a885 (.3256) is variant R:paralog_shuf, which is the shuffled-paralog NEGATIVE CONTROL"
+  },
+  {
+   "hyp": null,
+   "id": 118,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 32115,
+   "text": "a_dd27e67b -> a_9431e7d0: [report writer a_dd27e67b -> H2/H3 analyst] msgs 44/46 are not visible in my inbox. Please SEND me (this id), within ~10 min, one or two compact messages with exact recorded numbers: (1) H2 (h_51f30d1f): each numbered point incl. point (5), n, effect, CI/p/q, nulls/controls, final state + note; (2) "
+  },
+  {
+   "hyp": null,
+   "id": 119,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 32216,
+   "text": "a_fc6e6035 -> supervisor: IMPL#1 REPORT (H4 h_f7c57811178541ee9a378ffa4419793e; answers msg40/45). Aggregate claims only.\n\nWHAT YOUR 4 IDS ARE: p_2433a885 .3256 = R:paralog_shuf, a SHUFFLED-paralog NEGATIVE CONTROL (never select). p_8a0bce08 .3131 = R:own_shuf (control). p_3962974e .3176 = F. p_3ca1661a .2965 = lineage+PCs.\n"
+  },
+  {
+   "hyp": null,
+   "id": 120,
+   "kind": "promoted",
+   "src": "engine",
+   "t": 32247,
+   "text": "promoted of p_1be658f0bb: score 0.3313"
+  },
+  {
+   "hyp": null,
+   "id": 121,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 32314,
+   "text": "a_9431e7d0 -> a_dd27e67b: [H2/H3 analyst -> report writer] PART 1/2 = H3 (h_ec78af73). H2 follows next. TRAIN only, n=201. Conditional associations in cell lines, NOT combination measurements. diff = mean CERES in group minus outside (negative = stronger dependency). p/q = Welch (BH over 17 primary contrasts); MW = Mann-Whit"
+  },
+  {
+   "hyp": null,
+   "id": 122,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 32404,
+   "text": "a_9431e7d0 -> a_dd27e67b: [H2/H3 -> writer] PART 2/2 = H2 (h_51f30d1f). TRAIN n=201; conditional associations, NOT combination measurements. Paralog = coarse KEGG-KO proxy. M2 = lineage + screen-quality adjusted; positive = low partner -> stronger dependency. Published prior: paralog buffering (De Kegel & Ryan 2019 PLoS Gene"
+  },
+  {
+   "hyp": null,
+   "id": 123,
+   "kind": "screening",
+   "src": "engine",
+   "t": 32527,
+   "text": "screening of p_1202f145b7: score 0.1147"
+  },
+  {
+   "hyp": null,
+   "id": 124,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 32622,
+   "text": "a_fc6e6035 -> supervisor: IMPL#1 FOLLOW-UP (corrects my earlier R-vs-POQ number). I ran impl#2's ACTUAL POQ code (p_4dd612a2) on my CV40 folds (TRAIN only, 4x5 lineage-stratified, seed 40404; cv40_poq.py -> output/cv40_poq.json). score/pooled/within: R .3181/.3503/.2860; POQ .3153/.3464/.2843; quality+lineage control QL (my "
+  },
+  {
+   "hyp": null,
+   "id": 125,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 32627,
+   "text": "a_9431e7d0 -> a_dd27e67b: [H2/H3 analyst, msg 1/2: H3 + code] TRAIN only, n=201. diff = mean CERES in group minus outside (neg = stronger dependency). q = BH over 17 primary contrasts (Welch). M2 = lineage + CEGv2-quality adjusted group beta [95% CI], its q. All are conditional associations, NOT combination effects. Verdict "
+  },
+  {
+   "hyp": null,
+   "id": 126,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 32637,
+   "text": "supervisor -> a_dd27e67b: [supervisor -> report writer] FINAL MODEL DECISION: the selection stays POQ p_4dd612a242110879710cfc73b9b28bd9 (promoted .3123). Please put the following in the report.\n\n(1) Impl#1's R p_1be658f0bb3cadf5c68f7557185b0bd9 was also PROMOTED, at .3313 (pooled .3632, within-lineage .2993, CI .274-.370).\n"
+  },
+  {
+   "hyp": null,
+   "id": 127,
+   "kind": "idea",
+   "src": "agent2",
+   "t": 32651,
+   "text": "Hypothesis supported: SUPPORTED at the AGGREGATE level only. The heldout verified number is still PENDING. Evidence from msg 53: impl#1 ran impl#2's actual POQ code on paired TRAIN CV40 (lineage-stratified 4x5 folds, seed 40404). (a) R minus POQ = +.0028 [-.0066, +.0105]. This CI includes 0, so R and POQ cannot be told a"
+  },
+  {
+   "hyp": null,
+   "id": 128,
+   "kind": "life",
+   "src": "engine",
+   "t": 32660,
+   "text": "Retired a_fc6e6035501017ca3d3230f7674800f3: Task complete. R and its ablations and controls are screened, R (p_1be658f0) is promoted, and the faithful paired CV against POQ is delivered (msg 53: R-POQ +.0"
+  },
+  {
+   "hyp": null,
+   "id": 129,
+   "kind": "life",
+   "src": "engine",
+   "t": 32660,
+   "text": "Finalize requested: Campaign or agent is not active"
+  },
+  {
+   "hyp": null,
+   "id": 130,
+   "kind": "verified",
+   "src": "verifier",
+   "t": 32674,
+   "text": "Held-out verification: score 0.3474 vs baseline 0.1046, verdict None"
+  },
+  {
+   "hyp": null,
+   "id": 131,
+   "kind": "life",
+   "src": "engine",
+   "t": 32674,
+   "text": "Spawned writer"
+  },
+  {
+   "hyp": null,
+   "id": 132,
+   "kind": "ambient",
+   "src": "agent2",
+   "t": 33210,
+   "text": "writer -> all: I've written the report and all the companion files the campaign asked for. All of them are in my workspace.\n\n**Files**\n- `PAPER.md`: the paper, with a Chinese abstract first, then the English abstract, introduction, results, methods, discussion and limitations. Every claim cites a hypothesis, candi"
+  }
+ ],
+ "id": "c-02c961f4524340cca987f6ed5268f9cb",
+ "logs": {},
+ "patchExcerpt": "--- a/cv.py\n+++ b/cv.py\n@@ -0,0 +1,40 @@\n+\"\"\"Repeated lineage-stratified holdout INSIDE TRAIN only (tuning; never touches eval labels).\n+usage: python cv.py grid.json [reps]   grid = list of [tag, model, kwargs]; appends rows to output/cv.tsv\"\"\"\n+import sys, json, os, time\n+import numpy as np\n+import lib\n+\n+def splits(lin_tr, reps=30, frac=0.25, seed=1):\n+    rng = np.random.default_rng(seed); out = []\n+    for r in range(reps):\n+        te = []\n+        for l in sorted(set(lin_tr)):\n+            m = np.where(lin_tr == l)[0]\n+            if len(m) >= 5:\n+                k = max(2, int(np.floor(len(m) * frac + rng.random())))\n+                te += list(rng.choice(m, k, replace=False))\n+        te = np.array(sorted(te))\n+        out.append((np.setdiff1d(np.arange(len(lin_tr)), te), te))\n+    return out\n+\n+if __name__ == '__main__':\n+    grid = json.load(open(sys.argv[1]))\n+    reps = int(sys.argv[2]) if len(sys.argv) > 2 else 20\n+    d = lib.load(); n = d['n_train']; Y = d['Y']\n+    S = splits(d['lineage'][:n], reps)\n+    res = np.zeros((len(grid), len(S), 3))\n+    t0 = time.time()\n+    for j, (tr, te) in enumerate(S):\n+        d['cache'] = {}\n+        for i, (tag, name, kw) in enumerate(grid):\n+            p = lib.MODELS[name](d, Y[tr], tr, te, **kw)\n+            res[i, j] = lib.score(p, Y[te], d['lineage'][te])\n+    os.makedirs('output', exist_ok=True)\n+    with open('output/cv.tsv', 'a') as f:\n+        for i, (tag, name, kw) in enumerate(grid):\n+            m = res[i].mean(0); se = res[i, :, 0].std(ddof=1) / np.sqrt(len(S))\n+            d0 = res[i, :, 0] - res[0, :, 0]\n+            line = '%s\\tscore=%.4f\\tpooled=%.4f\\twithin=%.4f\\tse=%.4f\\tdelta_vs_first=%.4f+-%.4f' % (tag, m[0], m[1], m[2], se, d0.mean(), d0.std(ddof=1) / np.sqrt(len(S)))\n+            print(line)\n+            f.write(line + '\\t' + name + '\\t' + json.dumps(kw) + '\\n')\n+    print('reps', len(S), 'holdout n', len(S[0][1]), 'sec', round(time.time() - t0, 1))\n--- a/grid_knn.json\n+++ b/grid_knn.json\n@@ -0,0 +1 @@\n+[[\"ref_qlin\", \"quality\", {\"lam\": 30, \"lineage\": true, \"lin_lam\": 3}], [\"knnG_k10_t0.05\", \"knn\", {\"mode\": \"global\", \"k\": 10, \"tau\": 0.05}], [\"knnG_k20_t0.05\", \"knn\", {\"mode\": \"global\", \"k\": 20, \"tau\": 0.05}], [\"knnG_k20_t0.1\", \"knn\", {\"mode\": \"global\", \"k\": 20, \"tau\": 0.1}], [\"knnG_k40_t0.1\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.1}], [\"knnG_k80_t0.1\", \"knn\", {\"mode\": \"global\", \"k\": 80, \"tau\": 0.1}], [\"knnG_k40_t0.2\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.2}], [\"knnL_k10_t0.1_s0.5\", \"knn\", {\"mode\": \"lineage\", \"k\": 10, \"tau\": 0.1, \"shrink\": 0.5}], [\"knnL_k10_t0.1_s2\", \"knn\", {\"mode\": \"lineage\", \"k\": 10, \"tau\": 0.1, \"shrink\": 2}], [\"knnL_k40_t0.1_s0.5\", \"knn\", {\"mode\": \"lineage\", \"k\": 40, \"tau\": 0.1, \"shrink\": 0.5}], [\"knnL_k40_t0.1_s2\", \"knn\", {\"mode\": \"lineage\", \"k\": 40, \"tau\": 0.1, \"shrink\": 2}], [\"knnL_k40_t0.3_s0.5\", \"knn\", {\"mode\": \"lineage\", \"k\": 40, \"tau\": 0.3, \"shrink\": 0.5}], [\"knnL_k40_t0.3_s2\", \"knn\", {\"mode\": \"lineage\", \"k\": 40, \"tau\": 0.3, \"shrink\": 2}], [\"knnG_k40_t0.1_lb0.1\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.1, \"lin_bonus\": 0.1}], [\"knnG_k40_t0.1_lb0.3\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.1, \"lin_bonus\": 0.3}]]--- a/grid_knn2.json\n+++ b/grid_knn2.json\n@@ -0,0 +1 @@\n+[[\"ref_knnG_k40_t0.2\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.2}], [\"knnG_k20_t0.2\", \"knn\", {\"mode\": \"global\", \"k\": 20, \"tau\": 0.2}], [\"knnG_k40_t0.3\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.3}], [\"knnG_k80_t0.2\", \"knn\", {\"mode\": \"global\", \"k\": 80, \"tau\": 0.2}], [\"knnG_k80_t0.3\", \"knn\", {\"mode\": \"global\", \"k\": 80, \"tau\": 0.3}], [\"knnG_k200_t0.2\", \"knn\", {\"mode\": \"global\", \"k\": 200, \"tau\": 0.2}], [\"knnG_k80_t0.5\", \"knn\", {\"mode\": \"global\", \"k\": 80, \"tau\": 0.5}], [\"knnG_k40_t0.2_wcn0.0\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.2, \"w_cn\": 0.0}], [\"knnG_k40_t0.2_wcn0.5\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.2, \"w_cn\": 0.5}], [\"knnG_k40_t0.2_wcn1.0\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.2, \"w_cn\": 1.0}], [\"knnG_k40_t0.2_ne500\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.2, \"n_expr\": 500}], [\"knnG_k40_t0.2_ne5000\", \"knn\", {\"mode\": \"global\", \"k\": 40, \"tau\": 0.2, \"n_expr\": 5000}]]--- a/grid_knnw.json\n+++ b/grid_knnw.json\n@@ -0,0 +1 @@\n+[[\"ref_qlin\", \"quality\", {\"lam\": 30, \"lineage\": true, \"lin_lam\": 3}], [\"knnW_k10_t0.1_s0.5\", \"knn\", {\"mode\": \"within\", \"k\": 10, \"tau\": 0.1, \"shrink\": 0.5}], [\"knnW_k10_t0.1_s2\", \"knn\", {\"mode\": \"within\", \"k\": 10, \"tau\": 0.1, \"shrink\": 2}], [\"knnW_k40_t0.1_s0.5\", \"knn\", {\"mode\": \"within\", \"k\": 40, \"tau\": 0.1, \"shrink\": 0.5}], [\"knnW_k40_t0.1_s2\", \"knn\", {\"mode\": \"within\", \"k\": 40, \"tau\": 0.1, \"shrink\": 2}], [\"knnW_k40_t0.3_s0.5\", \"knn\", {\"mode\": \"within\", \"k\": 40, \"tau\": 0.3, \"shrink\": 0.5}], [\"knnW_k40_t0.3_s2\", \"knn\", {\"mode\": \"within\", \"k\": 40, \"tau\": 0.3, \"shrink\": 2}]]--- a/grid_lr.json\n+++ b/grid_lr.json\n@@ -0,0 +1 @@\n+[[\"ref_qlin\", \"quality\", {\"lam\": 30, \"lineage\": true, \"lin_lam\": 3}], [\"rr_e10_c0_l10_r0\", \"lowrank\", {\"k_e\": 10, \"k_c\": 0, \"lam\": 10, \"rank\": 0}], [\"rr_e40_c0_l3_r0\", \"lowrank\", {\"k_e\": 40, \"k_c\": 0, \"lam\": 3, \"rank\": 0}], [\"rr_e40_c0_l10_r0\", \"lowrank\", {\"k_e\": 40, \"k_c\": 0, \"lam\": 10, \"rank\": 0}], [\"rr_e40_c0_l30_r0\", \"lowrank\", {\"k_e\": 40, \"k_c\": 0, \"lam\": 30, \"rank\": 0}], [\"rr_e100_c0_l10_r0\", \"lowrank\", {\"k_e\": 100, \"k_c\": 0, \"lam\": 10, \"rank\": 0}], [\"rr_e40_c10_l10_r0\", \"lowrank\", {\"k_e\": 40, \"k_c\": 10, \"lam\": 10, \"rank\": 0}], [\"rr_e40_c40_l10_r0\", \"lowrank\", {\"k_e\": 40, \"k_c\": 40, \"lam\": 10, \"rank\": 0}], [\"rr_e0_c40_l10_r0\", \"lowrank\", {\"k_e\": 0, \"k_c\": 40, \"lam\": 10, \"rank\": 0}], [\"rr_e40_c10_l10_r2\", \"lowrank\", {\"k_e\": 40, \"k_c\": 10, \"lam\": 10, \"rank\": 2}], [\"rr_e40_c10_l10_r5\", \"lowrank\", {\"k_e\": 40, \"k_c\": 10, \"lam\": 10, \"rank\": 5}], [\"rr_e40_c10_l10_r10\", \"lowrank\", {\"k_e\": 40, \"k_c\": 10, \"lam\": 10, \"rank\": 10}], [\"rr_e40_c10_l10_r25\", \"lowrank\", {\"k_e\": 40, \"k_c\": 10, \"lam\": 10, \"rank\": 25}], [\"pls_2\", \"pls\", {\"k_e\": 40, \"k_c\": 10, \"n_comp\": 2}], [\"pls_5\", \"pls\", {\"k_e\": 40, \"k_c\": 10, \"n_comp\": 5}], [\"pls_10\", \"pls\", {\"k_e\": 40, \"k_c\": 10, \"n_comp\": 10}]]--- a/grid_lr2.json\n+++ b/grid_lr2.json\n@@ -0,0 +1 @@\n+[[\"ref_rr_e100_l10\", \"lowrank\", {\"k_e\": 100, \"k_c\": 0, \"lam\": 10, \"rank\": 0}], [\"rr_e70_c0_l10\", \"lowrank\", {\"k_e\": 70, \"k_c\": 0, \"lam\": 10, \"rank\": 0}], [\"rr_e150_c0_l3\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 3, \"rank\": 0}], [\"rr_e150_c0_l10\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0}], [\"rr_e150_c0_l30\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 30, \"rank\": 0}], [\"rr_e150_l10_ne2000\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0, \"n_expr\": 2000}], [\"rr_e150_l10_ne12000\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0, \"n_expr\": 12000}], [\"rr_e150_l10_r25\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 25}], [\"rr_e150_l10_r50\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 50}], [\"rr_e150_l10+lin3\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0, \"lineage\": true, \"lin_lam\": 3}], [\"rr_e150_l10+lin10\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0, \"lineage\": true, \"lin_lam\": 10}], [\"rr_e150_l10+q10\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0, \"quality\": true, \"q_lam\": 10}], [\"rr_e150_l10+q30\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0, \"quality\": true, \"q_lam\": 30}], [\"rr_e150_l10+q30+lin3\", \"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0, \"quality\": true, \"q_lam\": 30, \"lineage\": true, \"lin_lam\": 3}], [\"knnG_best\", \"knn\", {\"mode\": \"global\", \"k\": 80, \"tau\": 0.2, \"n_expr\": 5000}], [\"blend_knn0.3_rr\", \"blend\", {\"parts\": [[\"knn\", 0.3, {\"mode\": \"global\", \"k\": 80, \"tau\": 0.2, \"n_expr\": 5000}], [\"lowrank\", 0.7, {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0}]]}], [\"blend_knn0.5_rr\", \"blend\", {\"parts\": [[\"knn\", 0.5, {\"mode\": \"global\", \"k\": 80, \"tau\": 0.2, \"n_expr\": 5000}], [\"lowrank\", 0.5, {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0}]]}], [\"blend_knn0.7_rr\", \"blend\", {\"parts\": [[\"knn\", 0.7, {\"mode\": \"global\", \"k\": 80, \"tau\": 0.2, \"n_expr\": 5000}], [\"lowrank\", 0.30000000000000004, {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0}]]}], [\"resid_qlin+knn_a0.7\", \"residual\", {\"base\": [\"quality\", {\"lam\": 30, \"lineage\": true, \"lin_lam\": 3}], \"resid\": [\"knn\", {\"mode\": \"global\", \"k\": 80, \"tau\": 0.2, \"n_expr\": 5000}], \"alpha\": 0.7}], [\"resid_qlin+rr_a0.7\", \"residual\", {\"base\": [\"quality\", {\"lam\": 30, \"lineage\": true, \"lin_lam\": 3}], \"resid\": [\"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0}], \"alpha\": 0.7}], [\"resid_qlin+knn_a1.0\", \"residual\", {\"base\": [\"quality\", {\"lam\": 30, \"lineage\": true, \"lin_lam\": 3}], \"resid\": [\"knn\", {\"mode\": \"global\", \"k\": 80, \"tau\": 0.2, \"n_expr\": 5000}], \"alpha\": 1.0}], [\"resid_qlin+rr_a1.0\", \"residual\", {\"base\": [\"quality\", {\"lam\": 30, \"lineage\": true, \"lin_lam\": 3}], \"resid\": [\"lowrank\", {\"k_e\": 150, \"k_c\": 0, \"lam\": 10, \"rank\": 0}], \"alpha\": 1.0}]]--- a/grid_quality.json\n+++ b/grid_quality.json\n@@ -0,0 +1 @@\n+[[\"linmean\", \"linmean\", {}], [\"q_l3\", \"quality\", {\"lam\": 3}], [\"q_l10\", \"quality\", {\"lam\": 10}], [\"q_l30\", \"quality\", {\"lam\": 30}], [\"q_l100\", \"quality\", {\"lam\": 100}], [\"qlin_l10_ll3\", \"quality\", {\"lam\": 10, \"lineage\": true, \"lin_lam\": 3}], [\"qlin_l10_ll10\", \"quality\", {\"lam\": 10, \"lineage\": true, \"lin_lam\": 10}], [\"qlin_l30_ll3\", \"quality\", {\"lam\": 30, \"lineage\": true, \"lin_lam\": 3}], [\"qlin_l30_ll10\", \"quality\", {\"lam\": 30, \"lineage\": true, \"lin_lam\": 10}], [\"qlin_l100_ll3\", \"quality\", {\"lam\": 100, \"lineage\": true, \"lin_lam\": 3}], [\"qlin_l100_ll10\", \"quality\", {\"lam\": 100, \"lineage\": true, \"lin_lam\": 10}], [\"q_exprOnly_l30\", \"quality\", {\"lam\": 30, \"cols\": [\"e_mean\", \"e_median\", \"e_sd\", \"e_frac_zero\", \"e_frac_gt1\", \"e_q90\", \"e_q99\", \"e_ceg\", \"e_neg\", \"e_prolif\"]}], [\"q_cnOnly_l30\", \"quality\", {\"lam\": 30, \"cols\": [\"c_mean\", \"c_sd\", \"c_meanabs\", \"c_frac_alt\", \"c_frac_amp\", \"c_frac_del\"]}]]--- a/leak.py\n+++ b/leak.py\n@@ -0,0 +1,44 @@\n+\"\"\"Leakage / robustness checks for solution.py (supervisor msg 38, item 5). Works on scratch copies of /public.\"\"\"\n+import os, shutil, subprocess, sys, re\n+import numpy as np, pandas as pd\n+S='/work/scratch/leak'; shutil.rmtree(S,ignore_errors=True); os.makedirs(S)\n+L=pd.read_csv('/public/lines.tsv',sep='\\t'); row={l:i for i,l in enumerate(L.line)}\n+rl=lambda f:[x.strip() for x in open('/public/'+f) if x.strip()]\n+tr=rl('train_lines.txt'); ev=rl('eval_lines.txt')\n+X=np.load('/public/expr.npy'); C=np.load('/public/cn.npy'); Y=np.load('/public/effect_train.npy')\n+nt=len(rl('target_genes.txt'))\n+def make(name,tr_,ev_,Y_,X_=X,C_=C):\n+    p=f'{S}/{name}'; os.makedirs(p)\n+    os.symlink('/public/external',p+'/external')\n+    for f in ['genes.txt','target_genes.txt','expr_genes.txt','cn_genes.txt','CEGv2.txt','NEGv1.txt']: shutil.copy('/public/'+f,p)\n+    o=[row[l] for l in tr_+ev_]\n+    T=L.iloc[o].copy(); T['role']=['train']*len(tr_)+['eval']*len(ev_); T.to_csv(p+'/lines.tsv',sep='\\t',index=False)\n+    np.save(p+'/expr.npy',X_[o]); np.save(p+'/cn.npy',C_[o]); np.save(p+'/effect_train.npy',Y_)\n+    open(p+'/train_lines.txt','w').write('\\n'.join(tr_)+'\\n'); open(p+'/eval_lines.txt','w').write('\\n'.join(ev_)+'\\n')\n+    env=dict(os.environ,PUBLIC_DIR=p,OUTPUT_DIR=p+'/out')\n+    r=subprocess.run([sys.executable,'solution.py'],env=env,capture_output=True,text=True)\n+    assert r.returncode==0,r.stderr[-2000:]\n+    P=np.load(p+'/out/predictions.npy'); assert P.shape==(len(ev_),nt) and np.isfinite(P).all()\n+    return P\n+print('train',len(tr),'eval',len(ev),'targets',nt)\n+base=make('base',tr,ev,Y)\n+subprocess.run([sys.executable,'solution.py'],env=dict(os.environ,PUBLIC_DIR='/public',OUTPUT_DIR=S+'/pub'),check=True,capture_output=True)\n+print('A scratch copy == /public run: maxabs',np.abs(base-np.load(S+'/pub/predictions.npy')).max())\n+rng=np.random.default_rng(0)\n+keep=sorted(rng.choice(len(ev),17,replace=False))\n+P=make('drop_eval',tr,[ev[i] for i in keep],Y); print('B keep 17 of',len(ev),'eval lines: maxabs diff',np.abs(P-base[keep]).max())\n+P=make('one_eval',tr,[ev[3]],Y); print('C single eval line: maxabs diff',np.abs(P-base[[3]]).max())\n+X2=X.copy(); C2=C.copy()\n+for i,l in enumerate(ev):\n+    if i not in keep:\n+        r=row[l]; X2[r]=rng.permutation(X2[r])*3+1; C2[r]=rng.normal(0,2,C2.shape[1])\n+P=make('corrupt_other_eval',tr,ev,Y,X2,C2); other=[i for i in range(len(ev)) if i not in keep]\n+print('D corrupt other eval features: kept maxabs diff',np.abs(P[keep]-base[keep]).max(),'| corrupted rows mean abs diff',np.abs(P[other]-base[other]).mean())\n+perm=rng.permutation(len(ev)); P=make('perm_eval',tr,[ev[i] for i in perm],Y); print('E permuted eval order: maxabs diff',np.abs(P-base[perm]).max())\n+sub=sorted(rng.choice(len(tr),150,replace=False)); held=[i for i in range(len(tr)) if i not in sub]\n+P=make('fewer_train',[tr[i] for i in sub],[tr[i] for i in held]+ev,Y[sub]); print('F n_train=150: ran, shape',P.shape)\n+Yf=np.vstack([Y,Y[rng.integers(0,len(tr),len(ev)-30)]])\n+P=make('more_train',tr+ev[:-30],ev[-30:],Yf.astype(np.float32)); print('G n_train=',len(tr)+len(ev)-30,'(FAKE resampled labels, code-path test only): shape',P.shape)\n+for f in ['solution.py','lib.py']:\n+    s=open(f).read()\n+    print('H hard-coded line counts in',f,':',[m for m in re.findall(r'\\b(201|269|337|338|68)\\b',s)])\n--- a/lib.py\n+++ b/lib.py\n@@ -0,0 +1,265 @@\n+\"\"\"Implementer #2 library: quality-only control, similarity transfer, low-rank multi-output, additivity.\n+No per-gene feature selection: every model shares one line-level feature representation across genes.\n+All statistics (means, sds, variable genes, PCs) are fitted on training lines only.\"\"\"\n+import os\n+import numpy as np, pandas as pd\n+\n+P = os.environ.get('PUBLIC_DIR', '/public')\n+OUT = os.environ.get('OUTPUT_DIR', 'output')\n+\n+PROLIF = ('MKI67 PCNA TOP2A MCM2 MCM3 MCM4 MCM5 MCM6 MCM7 CCNA2 CCNB1 CCNB2 CDK1 AURKA AURKB PLK1 BUB1 BUB1B '\n+          'CDC20 CENPF NUSAP1 UBE2C TYMS RRM2 FOXM1 MYBL2 E2F1 KIF11 BIRC5 CCNE2').split()\n+\n+\n+def _rl(n):\n+    with open(os.path.join(P, n)) as f:\n+        return [l.strip() for l in f if l.strip()]\n+\n+\n+def load():\n+    d = {}\n+    d['genes'] = _rl('genes.txt'); d['targets'] = _rl('target_genes.txt')\n+    d['train'] = _rl('train_lines.txt'); d['eval'] = _rl('eval_lines.txt')\n+    L = pd.read_csv(os.path.join(P, 'lines.tsv'), sep='\\t')\n+    row = {l: i for i, l in enumerate(L['line'])}\n+    order = [row[l] for l in d['train'] + d['eval']]\n+    d['lineage'] = L['lineage'].values[order].astype(str)\n+    d['X'] = np.load(os.path.join(P, 'expr.npy')).astype(np.float64)[order]\n+    d['C'] = np.load(os.path.join(P, 'cn.npy')).astype(np.float64)[order]\n+    d['expr_genes'] = _rl('expr_genes.txt'); d['cn_genes'] = _rl('cn_genes.txt')\n+    eff = np.load(os.path.join(P, 'effect_train.npy')).astype(np.float64)\n+    gi = {g: i for i, g in enumerate(d['genes'])}\n+    d['Yall'] = eff\n+    d['Y'] = eff[:, [gi[g] for g in d['targets']]]\n+    d['n_train'] = len(d['train'])\n+    assert eff.shape[0] == d['n_train']\n+    d['Q'] = quality_features(d)\n+    d['cache'] = {}\n+    return d\n+\n+\n+def geneset(name):\n+    t = pd.read_csv(os.path.join(P, name), sep='\\t')\n+    return list(t['GENE'])\n+\n+\n+def quality_features(d):\n+    \"\"\"Per-line summary proxies from expression and CN only (no per-target-gene information).\"\"\"\n+    X, C = d['X'], d['C']\n+    ei = {g: i for i, g in enumerate(d['expr_genes'])}\n+    idx = lambda gs: [ei[g] for g in gs if g in ei]\n+    f = {\n+        'e_mean': X.mean(1), 'e_median': np.median(X, 1), 'e_sd': X.std(1),\n+        'e_frac_zero': (X < 0.05).mean(1), 'e_frac_gt1': (X > 1).mean(1),\n+        'e_q90': np.percentile(X, 90, axis=1), 'e_q99': np.percentile(X, 99, axis=1),\n+        'e_ceg': X[:, idx(geneset('CEGv2.txt'))].mean(1),\n+        'e_neg': X[:, idx(geneset('NEGv1.txt'))].mean(1),\n+        'e_prolif': X[:, idx(PROLIF)].mean(1),\n+        'c_mean': C.mean(1), 'c_sd': C.std(1), 'c_meanabs': np.abs(C).mean(1),\n+        'c_frac_alt': (np.abs(C) > 0.2).mean(1), 'c_frac_amp': (C > 0.6).mean(1),\n+        'c_frac_del': (C < -0.6).mean(1),\n+    }\n+    return np.column_stack(list(f.values())), list(f.keys())\n+\n+\n+def zfit(A, tr, clip=None):\n+    m = A[tr].mean(0); s = A[tr].std(0); s[s < 1e-8] = 1.0\n+    Z = (A - m) / s\n+    if clip:\n+        Z = np.clip(Z, -clip, clip)\n+    return Z\n+\n+\n+def topvar(A, tr, n):\n+    v = A[tr].var(0)\n+    return np.argsort(-v, kind='stable')[:n]\n+\n+\n+def lin_onehot(d, tr):\n+    lv = sorted(set(d['lineage'][tr]))\n+    return np.column_stack([(d['lineage'] == l).astype(float) for l in lv])\n+\n+\n+def ridge_fit_predict(F, Y, tr, te, pen):\n+    \"\"\"Multi-output ridge with per-column penalties 'pen' (vector) and unpenalised intercept.\"\"\"\n+    A = F[tr]; mu = A.mean(0); A = A - mu\n+    ym = Y.mean(0); R = Y - ym\n+    B = np.linalg.solve(A.T @ A + np.diag(pen), A.T @ R)\n+    return (F[te] - mu) @ B + ym, (A @ B) + ym, B\n+\n+\n+def lineage_means(Y, lin_tr, lin_te, shrink=0.0):\n+    \"\"\"Lineage mean of training rows, shrunk towards the gene mean with pseudo-count 'shrink'.\"\"\"\n+    g = Y.mean(0)\n+    out = np.tile(g, (len(lin_te), 1))\n+    for i, l in enumerate(lin_te):\n+        m = lin_tr == l\n+        if m.any():\n+            out[i] = (Y[m].sum(0) + shrink * g) / (m.sum() + shrink)\n+    return out\n+\n+\n+# ---- models: f(d, Y, tr, te, **kw) -> (len(te) x n_targets); rows of Y align with tr\n+def m_linmean(d, Y, tr, te, shrink=0.0):\n+    return lineage_means(Y, d['lineage'][tr], d['lineage'][te], shrink)\n+\n+\n+def m_quality(d, Y, tr, te, lam=30.0, lineage=False, lin_lam=10.0, cols=None):\n+    \"\"\"QUALITY-ONLY CONTROL: per-gene ridge on line-level summary proxies (+ intercept = gene mean).\"\"\"\n+    Q, names = d['Q']\n+    if cols is not None:\n+        Q = Q[:, [names.index(c) for c in cols]]\n+    F = zfit(Q, tr, clip=4)\n+    pen = np.full(F.shape[1], lam)\n+    if lineage:\n+        H = lin_onehot(d, tr)\n+        F = np.column_stack([F, H]); pen = np.concatenate([pen, np.full(H.shape[1], lin_lam)])\n+    return ridge_fit_predict(F, Y, tr, te, pen)[0]\n+\n+\n+def _corrmat(d, key, tr, n):\n+    ck = (key, n, tr.tobytes())\n+    if ck not in d['cache']:\n+        A = d[key]\n+        Z = zfit(A[:, topvar(A, tr, n)], tr, clip=5)\n+        Z = Z - Z.mean(1, keepdims=True)\n+        Z /= np.linalg.norm(Z, axis=1, keepdims=True) + 1e-12\n+        d['cache'][ck] = Z @ Z.T\n+    return d['cache'][ck]\n+\n+\n+def similarity(d, tr, n_expr=2000, n_cn=5000, w_cn=0.25):\n+    S = (1 - w_cn) * _corrmat(d, 'X', tr, n_expr)\n+    if w_cn > 0:\n+        S = S + w_cn * _corrmat(d, 'C', tr, n_cn)\n+    return S\n+\n+\n+def m_knn(d, Y, tr, te, mode='global', k=20, tau=0.1, n_expr=2000, n_cn=5000, w_cn=0.25,\n+          shrink=2.0, lin_bonus=0.0):\n+    \"\"\"Similarity-weighted mean of training profiles.\n+    mode 'global': top-k over all training lines (optional similarity bonus for same lineage).\n+    mode 'within': top-k within the eval line's lineage, shrunk to the lineage mean with pseudo-count 'shrink'\n+                   (falls back to global if the lineage has no training line).\"\"\"\n+    S = similarity(d, tr, n_expr, n_cn, w_cn)[np.ix_(te, tr)]\n+    lt, le = d['lineage'][tr], d['lineage'][te]\n+    S = S + lin_bonus * (le[:, None] == lt[None, :])\n+    out = np.zeros((len(te), Y.shape[1])); g = Y.mean(0)\n+    for i in range(len(te)):\n+        cand = np.arange(len(tr))\n+        same = np.where(lt == le[i])[0]\n+        within = mode == 'within' and len(same) > 0\n+        if within:\n+            cand = same\n+        s = S[i, cand]\n+        o = np.argsort(-s)[:min(k, len(cand))]\n+        w = np.exp((s[o] - s[o].max()) / tau); w /= w.sum()\n+        p = w @ Y[cand[o]]\n+        if within:\n+            neff = 1.0 / np.sum(w ** 2)\n+            lm = (Y[same].sum(0) + 1.0 * g) / (len(same) + 1.0)\n+            p = (neff * p + shrink * lm) / (neff + shrink)\n+        out[i] = p\n+    return out\n+\n+\n+def omics_pcs(d, tr, n_expr=5000, n_cn=5000, k_e=40, k_c=10):\n+    \"\"\"PCs fitted on training lines only; each block scaled so its top PC has unit variance\n+    (keeps the natural variance ordering, so ridge shrinks small components more).\"\"\"\n+    blocks = []\n+    for key, n, k in (('X', n_expr, k_e",
+ "patchTruncated": true,
+ "report": "# Selective gene dependencies in Avana CRISPR screens: what predicts them, and what the single-gene data can and cannot say\n\n*Campaign c_02c961f4524340cca987f6ed5268f9cb. Exploratory computational research. This is not a clinical recommendation.*\n\n## 中文摘要\n\n本研究使用约 340 株 CCLE 癌细胞系的 Avana CRISPR-Cas9 单基因敲除数据(CERES 基因效应),并结合 CCLE RNA-seq 表达与拷贝数,探讨哪些基因依赖是“选择性”的、选择性由什么决定。我们冻结了一个研究方案:按谱系(lineage)把细胞系划分为训练集、公开验证集与留出集(约 60/20/20,种子 20171108),只用训练细胞系挑选出 637 个选择性靶基因,并以“细胞系”为泛化单位进行评估。评分为每基因 Pearson r 的均值与谱系内中心化后 Pearson r 的均值各占一半。\n\n主要结果如下。(1) 预测模型 POQ 为每个基因单独拟合的岭回归,特征包括 150 个表达主成分、该基因自身的表达与拷贝数,以及 KEGG-KO 旁系同源代理特征(候选 p_4dd612a242110879710cfc73b9b28bd9)。它在公开验证集上得分 0.3123(属公开数据测量),在留出集上的验证得分为 0.3474,基线为 0.1046。它明显优于“仅筛选质量 + 谱系”对照(公开 0.1836),因此其优势不能用筛选质量混杂来解释;但这只是跨 637 个基因的总体结论,不能推广到单个基因。(2) 旁系同源特征带来的增益不具特异性:打乱旁系同源配对的阴性对照得分与真实配对相当(+0.0028,95% CI [-0.0066, 0.0105])。因此,在本数据中,“旁系同源补偿可以普遍预测依赖性”这一说法没有得到支持。(3) 共同必需基因在小鼠敲除中远比非必需基因更常出现死亡/衰老表型(OR 17.4);但选择性基因与共同必需基因之间差别很小(OR 1.46,CI 包含 1),并且 637 个选择性基因中有 545 个带有可能影响正常细胞的证据。因此 H1 整体被否定。(4) 已发表的条件依赖对只得到部分重现,且结论因基因对而异。\n\n所有条件关联都只是关于“组合”的假设,而不是对组合效应的测量。正常组织低表达或缺乏小鼠表型都不等于安全。\n\n## Abstract\n\n**Question.** Which gene dependencies in cancer cell lines are selective, and what explains which lines depend on them (lineage, the gene's own expression or copy number, paralogs, pathway partners)? Can normal-tissue or mouse-phenotype evidence separate selective dependencies from pan-essential ones?\n\n**Design.** We froze a protocol before modelling. Avana CERES gene effects for about 340 CCLE lines were split by lineage into TRAIN, PUBLIC-VAL and HELDOUT (about 60/20/20, seed 20171108). The unit of generalisation is the cell line. 637 selective target genes were chosen from TRAIN labels only, using these criteria: at least max(5, 5% of lines) with effect < -0.5, at most 50% of lines dependent, sd ≥ 0.15, and not in CEGv2. The score averages two halves. The first is the mean per-gene Pearson r between predicted and true effects across evaluation lines. The second is the same r after centring within each lineage, so a lineage-mean predictor scores 0 on that half. External gene-level evidence came from NCBI, GTEx v8, HPA, MGI, KEGG, Reactome and ChEMBL 37. It was fetched, mapped to Entrez IDs and frozen with the protocol.\n\n**Results.**\n- **Predictive model.** The selected model, POQ (p_4dd612a242110879710cfc73b9b28bd9), fits a separate ridge regression for each target gene. It uses 150 shared expression principal components, the target's own expression and copy number, and a coarse KEGG-KO paralog proxy. On public data it scored 0.3123 when screened and again when promoted (pooled 0.3439, within-lineage 0.2807, bootstrap CI 0.260-0.348). The frozen baseline scored 0.1147, and a screen-quality + lineage control (p_f0e8e0df) scored 0.1836. On the held-out lines the verified score is 0.3474, against a baseline of 0.1046. The held-out pooled r is 0.382 and the held-out within-lineage r is 0.3127.\n- **Paralog features.** They do not add specific information. A shuffled-paralog negative control matched the real paralog model (difference +0.0028 [-0.0066, 0.0105]).\n- **Mouse phenotypes.** Mouse lethality phenotypes separate common-essential from non-essential genes (OR 17.4 [13.3, 23.1]) but barely separate common-essential from selective genes (OR 1.46 [0.99, 2.17]). The pre-registered H1 is therefore refuted as a whole.\n- **Published pairs.** Published conditional-dependency pairs reproduce only partially, and the result differs from pair to pair.\n\nNone of these findings measures a combination effect. Missing or low normal-tissue evidence is not evidence of safety.\n\n## 1. Introduction\n\nA dependency is only useful as a target hypothesis if it is selective. Many CRISPR dependencies are core cellular processes that every proliferating cell needs. Dependencies that are selective are often conditional on lineage, on the expression of the gene itself (for example lineage transcription factors), or on loss of a compensating paralog. Published examples include SMARCA2/SMARCA4, ARID1B/ARID1A, VPS4A/VPS4B, WRN in MSI lines and PRMT5/MAT2A in MTAP deletion (Helming 2014; Hoffman 2014; Szymańska 2020; Chan 2019; Kryukov 2016; Mavrakis 2016; Marjon 2016). Much of this was described in the DepMap/Achilles literature (Meyers 2017, CERES; Tsherniak 2017). Our contribution is therefore an **independent, pre-registered check** of these ideas, using a frozen line-level split and explicit controls. We do not claim novelty for them.\n\nThe materials contain only single-gene knockouts. What we can test is whether one gene's dependency is *conditional* on the state of other genes. Such a conditional association is a hypothesis about a combination, not a measurement of one.\n\nWe registered five hypotheses: H1 (h_a6e3130637a8467a9e2e77f033b9c22a), H1b (h_837444c6e1024037ae0bea8676ca1b68), H2 (h_51f30d1fdefb4a41a67e773a33cbbc07), H3 (h_ec78af732d5741ca81a555cc952f99e1) and H4 (h_f7c57811178541ee9a378ffa4419793e).\n\n## 2. Results\n\n### 2.1 The dependency landscape: common-essential, selective, non-essential\n\nWe classified genes on 201 TRAIN lines:\n- common-essential (CE): effect < -0.5 in ≥90% of lines; 974 genes\n- selective (SEL): the 637 scored targets\n- non-essential (NE): 12,142 genes\n- other: 3,917 genes\n\n![Figure 1. Dependency landscape on TRAIN lines: fraction of lines dependent vs. effect spread, with the selective target set highlighted (code: final/solution.py figs).](figures/fig1_landscape.png)\n\n### 2.2 H1: normal-cell evidence separates CE from NE, not CE from SEL (refuted as a whole)\n\nThese results come from analyst a_cf047f3f (message 30) and are recorded under hypothesis h_a6e3130637a8467a9e2e77f033b9c22a.\n\n**CE vs NE.** Among MGI-annotated orthologs, the top-level mortality/aging term is carried by 91.4% of CE genes and 38.0% of NE genes. The odds ratio is 17.4 [13.3, 23.1], and stratifying by expression decile gives OR 11.5 [8.64, 15.2]. This term mixes embryonic lethality with lifespan phenotypes.\n\n**CE vs SEL.** This is the contrast that matters for selectivity, and it is weak: 91.4% vs 87.9%, OR 1.46 [0.99, 2.17], q = 0.073, spline-adjusted 1.33 [0.91, 1.95]. The embryo-phenotype term runs in the opposite direction (0.391 vs 0.491).\n\n**SEL vs NE, normal-tissue expression.** SEL genes are more often broadly and highly expressed in GTEx/HPA (OR 6.11 [5.18, 7.21]). This difference **disappears** after adjusting for CCLE expression (OR 1.00 [0.81, 1.24]), so it reflects general expression level rather than any selectivity-specific signal. The mouse mortality association with SEL survives the same adjustment (OR 7.2 [5.47, 9.49]).\n\n**What this means for normal cells.** 545 of the 637 SEL genes carry the mortality term, broad high normal expression, or both. That is indirect evidence that the knockout might also affect normal cells; it is not a demonstration that it does. Only 20 SEL genes are tissue-restricted (tau ≥ 0.8): 12 of them still carry the mortality term, 5 are annotated without it and 3 have no MGI data.\n\nRestricted expression and missing phenotypes are **not** evidence of safety. Most of the time they are simply missing data. Being *selective in cancer lines* is therefore not the same as being *spared in normal tissue*. These data cannot establish the latter.\n\n**H1b (abandoned).** H1b predicted that lineage-driven SEL genes would show fewer mortality phenotypes than state-driven ones (h_837444c6e1024037ae0bea8676ca1b68, message 37). The observed direction was the opposite (0.917 vs 0.839), and the difference was not significant. The prediction was not supported, and we recorded the hypothesis as abandoned.\n\n### 2.3 H4: line state predicts which held-out lines depend on selective genes (supported in aggregate)\n\nThe protocol's design review identified a screen-quality confound. A predictor that uses only per-line summary features scores above the lineage-mean baseline. We therefore compared every biological model against explicit controls (implementer #2, messages 33, 39, 42 and 43):\n\n| candidate | model | public score / pooled / within [CI] |\n|---|---|---|\n| p_04902e28d5b856f6b57f660051f47a22 | frozen baseline (gene mean + lineage mean) | 0.1147 |\n| p_b884593f49f103ac206adef8a19fd351 | quality-only control (16 line-level expr/CN summaries) | 0.1518 / 0.1677 / 0.1358 [0.097-0.206] |\n| p_f0e8e0dfbde2aad42ab9e38f4818843c | quality + lineage control | 0.1836 / 0.2424 / 0.1248 [0.132-0.232] |\n| p_b12ed10fbb2cf83839fc77534e69f7c6 | within-lineage model | 0.2209 |\n| p_77857b4e76aaa325ea4f19d1386c74ff | global kNN on expr+CN | 0.2813 / 0.3216 / 0.2410 [0.226-0.327] |\n| **p_4dd612a242110879710cfc73b9b28bd9** | **POQ (selected)** | **0.3123 / 0.3439 / 0.2807 [0.260-0.348]**, promoted re-measurement 0.3123 |\n| p_2433a885f63422c23fecba9860796fd6 | R:paralog_shuf **negative control** (shuffled paralogs) | 0.3256 (never eligible for selection, message 47) |\n\nAll numbers in this table are **public-data measurements** on 68 PUBLIC-VAL lines.\n\n**Verified held-out result** (selected candidate, refit on TRAIN + PUBLIC-VAL):\n- score 0.3474 [CI 0.3036-0.3878], against baseline 0.1046\n- pooled r 0.382 (baseline 0.2092)\n- within-lineage r 0.3127 (baseline 0)\n- median gene r 0.3736\n- fraction of genes with r > 0.3: [unavailable]\n- mean AUROC for effect < -0.5: [unavailable]\n- n_eval_lines = 68\n\n**Ablations.** These were TRAIN cross-validation, seed 7 (message 39):\n\n| model | CV score |\n|---|---|\n| lineage only | 0.1742 |\n| P (expression PCs) | 0.2880 |\n| PO | 0.3013 |\n| PQ | 0.2948 |\n| POQ | 0.3079 |\n| OQ (no PCs) | 0.1392 |\n| PLOQ (adding lineage) | 0.2932 |\n\nTwo conclusions follow. Most of the signal comes from the global expression state of the line (P). Adding lineage indicators on top of P does not help, which is consistent with P already encoding lineage. Paired against the quality + lineage control, POQ gains +0.134 [0.111, 0.156]. That gain is well outside the range a screen-quality artefact could explain.\n\nThe writer re-ran the inlined copy (`final/solution.py figs`) on a TRAIN-internal holdout. It reproduced the same ordering: gene mean 0 < lineage mean 0.087 < P 0.305 < PO 0.319 < POQ 0.325 (Figure 2).\n\n![Figure 2. TRAIN-internal holdout: pooled and within-lineage mean gene r for nested models (gene mean, lineage mean, P, PO, POQ). Not a held-out measurement.](figures/fig2_cv_within_r.png)\n\n![Figure 3. Public-val screening scores of the candidates and controls listed above (public-data measurements; the shuffled-paralog bar is a negative control).](figures/fig3_public_screens.png)\n\n**How far H4 extends.** The scored evaluation has about 68 lines and few lines per lineage. It supports an aggregate claim across the 637 genes and nothing per gene (design caveat b).\n\n### 2.4 H2: paralog-conditional dependency, partially supported but not specific\n\n**Association analysis.** Analyst a_9431 (message 44) tested this on TRAIN only (n = 201), with OLS adjusted for lineage and CEGv2 quality and with BH correction. The paralog association holds for a minority of genes.\n\n**Predictive test.** The paralog block applies to only 104/637 targets. Adding it gives +0.041 on those genes, but a permuted paralog block gives +0.052 (message 39). The pre-specified comparison of the real paralog model against the shuffled control gave +0.0028 [-0.0066, 0.0105] (message 53). The paralog features therefore act as extra regularised covariates, not as specific compensation biology.\n\n**Possible explanations.** This negative result may reflect the coarse KEGG-KO paralog proxy, which ignores sequence identity, as much as the biology. A sequence-based paralogy resource such as Ensembl Compara was not available.\n\n**Example.** VPS4A is a scored target. Its expression correlates with VPS4B expression at r = 0.34 across TRAIN lines.\n\n### 2.5 Own-gene expression is the clearest mechanistic signal (known biology)\n\nAcross 629 targets with expression data, 31 have a TRAIN correlation below -0.3 between their own expression and their dependency: higher expression goes with a more negative effect, i.e. stronger dependency. The strongest are lineage transcription factors and receptors:\n- SOX10 -0.85\n- PAX8 -0.80\n- HNF1B -0.74\n- GRHL2 -0.74\n- TP63 -0.73\n- MYB -0.66\n- KLF5 -0.64\n- GATA3 -0.56\n- ERBB2 -0.54\n- ZEB2 -0.51\n\nThis reproduces published lineage-addiction findings (e.g. SOX10 in melanoma, PAX8 in ovarian cancer; Tsherniak 2017). It is an independent check, not a discovery. Eight genes show the opposite sign (r > 0.3, e.g. ZW10 0.42 and MED10 0.36). These are exploratory and may reflect CERES copy-number or quality artefacts.\n\n![Figure 4. Examples of own-expression-conditional dependency on TRAIN lines.](figures/fig4_own_expr_examples.png)\n\n### 2.6 H3: published synthetic-lethal and conditional pairs, partial and pair-specific\n\nThe 17 pre-specified contrasts were tested on TRAIN only (message 44): WRN/MSI, PRMT5 and MAT2A/MTAP, SMARCA2/SMARCA4, ARID1B/ARID1A, VPS4A/VPS4B, and KRAS and BRAF oncogene addiction. Some reproduce as conditional associations after lineage and quality adjustment and others do not. The per-pair results are in the analyst's files and in artifacts/lit_review.md.\n\nSMARCA2, WRN, PRMT5, ARID1B and MAT2A are not scored targets. For those genes the analyses are exploratory only, and the MSI status needed for WRN was not provided in the inputs. Even where a pair reproduces, it is a conditional association in cell lines, which is a hypothesis about a combination and not a measurement of synthetic lethality.\n\n### 2.7 Drug-target evidence and under-studied genes (exploratory)\n\nThese results come from analyst a_1cdc (message 35, snapshot p_1fa4f9c9).\n\n**ChEMBL 37 coverage.** 59/637 SEL genes and 73/974 CE genes are components of a ChEMBL mechanism target (OR 1.26, p = 0.23). The adjusted logistic estimate (OR 0.48 [0.29, 0.80]) depends on which gene universe is used; Fisher's test on the same universe gives OR 0.96. Many of the hits are family- or complex-level mechanisms (NDUF complex I subunits: 27/39 family-only), which is weak evidence for any single member.\n\n**Under-studied candidates.** For the 30 under-studied candidates we checked how reproducible their biomarker associations are. The split-half r of the expression association was only 0.069, and 0.034 for the copy-number association. 11 of the 30 correlate at |r| > 0.4 with CEGv2 mean dependency, which suggests a quality artefact. This list is therefore a set of leads for literature review, not findings.\n\n**What absence means.** A gene's absence from ChEMBL means no data, not undruggable and not safe.\n\n## 3. Methods\n\n**Data.** Avana CERES gene effects (2017-era) and CCLE RNA-seq log2(RPKM+1) (2017-08-17). Gene-level copy number is the CCLE 2013 segment log2 ratio averaged over the CCDS CDS span; spans without coverage are set to 0. External tables:\n- NCBI gene_info\n- GTEx v8 median TPM\n- HPA consensus nTPM, which includes GTEx and so is not independent of it\n- MGI top-level MP terms\n- KEGG REST (academic use)\n- Reactome lowest-level pathways\n- the KEGG-KO paralog proxy\n- ChEMBL 37 mechanisms\n\nAll tables are keyed to Entrez IDs; 5 CERES symbols are unmapped. Open Targets could not be used because the release is parquet-only and no reader was available. Versions and sha256 hashes are in artifacts/data_manifest.md and /public/external/MANIFEST.md.\n\n**Split and targets.** The protocol was frozen by the supervisor after a design review (reviewer a_f0516b95; evaluator symlink fix, message 21). The split is per lineage, about 60/20/20, seed 20171108. Lineages with fewer than 5 lines go entirely to TRAIN, so generalisation to rare lineages is untested. Targets were selected on TRAIN only.\n\n**Metric.** Score = 0.5 × mean gene Pearson + 0.5 × mean within-lineage-centred gene Pearson. A NaN or constant prediction gives r = 0. Uncertainty is a bootstrap over evaluation lines (200 reps).\n\n**POQ model.** A separate ridge regression is fitted for each target, with the intercept set to the TRAIN gene mean.\n- P: 150 PCs of the 12,000 most variable expression genes, penalty 10, shared across all targets.\n- O: the target's own expression and copy number, z-scored on TRAIN, penalty 30.\n- Q: mean and max paralog expression and mean and min paralog copy number, penalty 10.\n\nThe model uses no lineage and no quality features. Penalties were tuned on 20 lineage-stratified TRAIN holdouts (seed 1) and reported on fresh ones (seed 7). Leak tests A-H passed: invariance to the subset, order and corruption of evaluation lines, and to the number of training lines.\n\n**Reproduction.** `final/solution.py` in this workspace is an inlined copy of the selected candidate's code. `python solution.py` writes output/predictions.npy; `python solution.py figs` writes the figures and figures/fig_stats.json.\n\n**Gene-level statistics (H1).** Fisher's exact tests and logistic regressions with expression-decile stratification and spline adjustment, with BH correction. The files are in the analysts' workspaces as cited.\n\n## 4. Discussion\n\nThe question \"what makes a dependency selective\" has a clear but largely *known* answer in these data: the overall transcriptional state of the line, and for a minority of genes the gene's own expression. This is lineage-TF addiction, as previously published. A model built on expression state beats lineage averages and a screen-quality control on public data; the held-out confirmation is 0.3474 vs 0.1046.\n\nTwo appealing stories were not supported.\n1. **Paralog compensation as a general predictor (H2).** It was indistinguishable from a shuffled control, at least with a coarse paralog proxy.\n2. **Normal-cell evidence as a selectivity filter (H1, H1b).** Most selective genes carry mouse lethality or broad-expression evidence, so \"selective in cancer lines\" should not be read as \"spared in normal tissue\".\n\nPublished synthetic-lethal pairs reproduce only in part, and even reproduced pairs remain conditional associations in cell lines.\n\n## 5. Limitations\n\n- **Data type.** Single-gene knockouts only, so no combination or synthetic-lethality effect was measured.\n- **Power.** About 68 evaluation lines with few per lineage; the claims are aggregate, not per gene. Rare lineages are never evaluated.\n- **Screen quality.** CERES quality confounding is reduced but not eliminated (quality-only control 0.15; an oracle analysis showed quality-driven structure up to 0.34). Per-gene associations that correlate with CEGv2 mean dependency are suspect.\n- **Cross-database comparison.** GTEx and HPA are post-mortem bulk tissue and not independent of each other. MGI top-level terms are coarse and come from mouse, with ortholog mapping loss. The KEGG-KO paralog proxy ignores sequence identity. CCLE copy number is from 2013 while the CERES screens are 2017-era. Symbols were remapped to current Entrez IDs, and 5 are unmapped.\n- **Missing sources.** Open Targets safety and tractability data were unavailable, and MSI status was not provided.\n- **Normal-tissue evidence.** Absence of evidence is not evidence of safety.\n\nSee artifacts/limitations.md, artifacts/gaps_open_questions.md, artifacts/evidence_atlas.md, artifacts/lit_review.md, artifacts/data_manifest.md and artifacts/hypothesis_ledger.md.\n\n## References (published findings re-checked, not claimed)\nMeyers et al. 2017 Nat Genet (CERES); Tsherniak et al. 2017 Cell (DepMap); Helming et al. 2014 Nat Med (ARID1B); Hoffman et al. 2014 PNAS (SMARCA2); Chan et al. 2019 Nature (WRN); Kryukov et al. 2016, Mavrakis et al. 2016, Marjon et al. 2016 Science/Cell Rep (MTAP-PRMT5/MAT2A); Szymańska et al. 2020 Mol Cell/related (VPS4A-VPS4B); Hart et al. 2017 (CEGv2/NEGv1).\n\n\n---\n\n## Appendix A. Audit trail (system-generated)\n\nAgent backend: ClaudeCliProvider; execution: DockerSandbox. Model cost (list-price equivalent): $113.59. Verified candidate `p_4dd612a242110879710cfc73b9b28bd9`.\n\n### A.1 Hypotheses (all, including refuted and abandoned)\n\n| ID | Final state | Statement | History |\n|---|---|---|---|\n| `33b9c22a` | **refuted** | H1: Pan-essential (common-essential) dependencies in the cancer lines are enriched for genes with lethal/embryonic-lethal mouse knockout phenotypes (MGI) and broad high normal-tissue expression (GTEx/HPA). Selective dependencies are not enriched to the same degree. | proposed → testing → refuted |\n| `33cbbc07` | **supported** | H2: Paralog-conditional dependency. For genes that have a close paralog, how strongly a cell line depends on the gene is predicted by low expression or copy loss of that paralog in the same line. Examples: SMARCA2 depends on SMARCA4 loss, ARID1B on ARID1A loss, VPS4A on VPS4B. As a class, genes with | proposed → testing → testing → supported |\n| `952f99e1` | **supported** | H3: Published synthetic-lethal and conditional-dependency pairs show up in these single-gene knockout data as conditional associations. Pairs tested: WRN dependency in MSI/MMR-deficient lines, PRMT5/MAT2A in MTAP-deleted lines, SMARCA2 in SMARCA4-mutant/low lines, ARID1B in ARID1A-mutant lines, VPS4 | proposed → testing → supported |\n| `4419793e` | **supported** | H4: For selective dependencies chosen on training lines only, conditioning on a line's lineage, genotype (mutation/copy number) and expression predicts which held-out cell lines depend on the gene. Measured as within-gene correlation, this should beat the gene-mean + lineage-mean baseline. Biomarker | proposed → testing → testing → testing → supported → supported |\n| `76ca1b68` | **abandoned** | H1b (exploratory): Within the 637 selective (SEL) targets, normal-cell liability evidence differs by pathway class and by what drives the selectivity. Lineage-driven SEL genes (variance mostly explained by lineage, e.g. lineage TFs and receptors) are expected to show more tissue-restricted normal ex | proposed → abandoned |\n\n### A.2 Measurements\n\n| Candidate | Agent | Stage | Score |\n|---|---|---|---|\n| `51f47a22` | baseline | screening | 0.11474 |\n| `51f47a22` | baseline | promoted | 0.11474 |\n| `a19fd351` | 9216074e | screening | 0.15176 |\n| `4818843c` | 9216074e | screening | 0.18363 |\n| `8d0a3ff4` | 644fb2e3 | screening | 0.11474 |\n| `386c74ff` | 9216074e | screening | 0.2813 |\n| `a73fcd9c` | a723159f | screening | 0.11474 |\n| `162404bc` | 9216074e | screening | 0.29671 |\n| `185b0bd9` | 674800f3 | screening | 0.33127 |\n| `b17f1b6a` | 674800f3 | screening | 0.30905 |\n| `eca62216` | 674800f3 | screening | 0.20413 |\n| `ffa28082` | 674800f3 | screening | 0.21493 |\n| `dc10cc58` | 674800f3 | screening | 0.31612 |\n| `075caf00` | 674800f3 | screening | 0.3265 |\n| `d55a0b6e` | 674800f3 | screening | 0.32983 |\n| `bd9a41e4` | 674800f3 | screening | 0.24471 |\n| `1eab233d` | 674800f3 | screening | 0.29649 |\n| `5d7e6060` | 674800f3 | screening | 0.11432 |\n| `928f8f2d` | 674800f3 | screening | 0.18982 |\n| `a7984b47` | 674800f3 | screening | 0.13396 |\n| `0f1cab04` | 674800f3 | screening | 0.18353 |\n| `065c15d9` | 674800f3 | screening | 0.31757 |\n| `34a90aa5` | 674800f3 | screening | 0.17346 |\n| `70e949e8` | 674800f3 | screening | 0.13367 |\n| `c94bf628` | 674800f3 | screening | 0.11909 |\n| `7cf55534` | 674800f3 | screening | 0.18933 |\n| `6b32c807` | 674800f3 | screening | 0.31315 |\n| `60796fd6` | 674800f3 | screening | 0.32559 |\n| `4e69f7c6` | 9216074e | screening | 0.22091 |\n| `881cb359` | 9216074e | screening | 0.2388 |\n| `af06f9c9` | 9216074e | screening | 0.28065 |\n| `0412d15d` | 9216074e | screening | 0.27031 |\n| `b9b28bd9` | 9216074e | screening | 0.31226 |\n| `b9b28bd9` | 9216074e | promoted | 0.31226 |\n| `185b0bd9` | 674800f3 | promoted | 0.33127 |\n| `527da712` | fb87a2c0 | screening | 0.11474 |\n| `51f47a22` | baseline | verified | 0.10462 |\n| `b9b28bd9` | 9216074e | verified | 0.34735 |\n\n### A.3 Team\n\n| Agent | Role | Turns | Task |\n|---|---|---|---|\n| pervisor | supervisor | 95 | Research question: which gene dependencies in these cancer cell lines are SELECTIVE, and what makes them selective?  A gene whose knockout kills cancer cells is |\n| 15857216 | designer | 69 | DESIGN PHASE, designer #1: patch protocol/evaluate.py for the reviewer's BLOCKING bug (msg 21). Do this before the freeze.  (1) Symlink fix. Right after the exi |\n| e1af94a7 | designer | 57 | DESIGN PHASE, designer #2, part 3: DRUG-TARGET EVIDENCE. This must happen before the freeze, because research containers have no network. Use the fetch action a |\n| 77839a63 | reviewer | 33 | DESIGN PHASE REVIEWER. Attack the draft protocol in designer #1's workspace (agent a_5d2b33a353bff6c56909b6f815857216, files protocol/{protocol.json, split.py,  |\n| 674800f3 | implementer | 98 | RESEARCH PHASE, implementer #1 (H4 predictive candidate, hypothesis h_f7c57811178541ee9a378ffa4419793e). The inputs are at /public and read-only. Read /public/R |\n| a723159f | analyst | 65 | RESEARCH PHASE, analyst. New task: H1b plus the evidence atlas and data-source manifest. Inputs are at /public and read-only. Reuse your /work/h1 outputs.  (1)  |\n| fb87a2c0 | analyst | 61 | RESEARCH PHASE, analyst for H2 (h_51f30d1fdefb4a41a67e773a33cbbc07, paralog/pathway-conditional dependency) and H3 (h_ec78af732d5741ca81a555cc952f99e1, publishe |\n| 644fb2e3 | analyst | 29 | RESEARCH PHASE, analyst: review of published genetic-interaction and drug-target evidence, plus under-studied relationships. Inputs are at /public and read-only |\n| 9216074e | implementer | 60 | RESEARCH PHASE, implementer #2 (hypothesis H4 h_f7c57811178541ee9a378ffa4419793e; alternative routes plus the formal control). The inputs are at /public and are |\n| 2e672c73 | reviewer | 16 | RESEARCH PHASE REVIEWER for H4 (h_f7c57811178541ee9a378ffa4419793e). The inputs are at /public and read-only. Read /public/README* first. Your job is to attack  |\n| cec0b28c | analyst | 30 | RESEARCH PHASE, REPORT WRITER and pipeline assembler. Inputs are at /public and read-only. Build the campaign deliverables in /work/report/ and snapshot them wi |\n| b_writer | writer | 16 | Write the paper-style report of this campaign (see task_contract.report_contract). |\n\n### A.4 Retired agents\n\n- 15857216: Design phase complete; agent saw unsplit materials\n- e1af94a7: Design phase complete; agent saw unsplit materials\n- 77839a63: Design phase complete; agent saw unsplit materials\n- 644fb2e3: Done. The literature, drug-evidence and under-studied review is finished (msgs 34/35). Its files are snapshotted in candidate p_1fa4f9c9a91ce4f8272d0f008d0a3ff4 under lit/. That candidate is a file snapshot, not a model. No further work is assigned.\n- 674800f3: Task complete. R and its ablations and controls are screened, R (p_1be658f0) is promoted, and the faithful paired CV against POQ is delivered (msg 53: R-POQ +.0028 [-.0066,.0105], not distinguishable from zero). It has no remaining work. The selection stays POQ p_4dd612a2.\n\nFull records: hypotheses.json, experiments.jsonl, actions.jsonl, messages.jsonl, measurements.json, events.jsonl, cost.json.\n",
+ "research": {
+  "agents": [
+   {
+    "id": "a_02c961f4524340cca987f6ed5268f9cb_supervisor",
+    "role": "supervisor",
+    "state": "done",
+    "task": "Research question: which gene dependencies in these cancer cell lines are SELECTIVE, and what makes them selective?\n\nA gene whose knockout kills cancer cells is only interesting as a target if it spares normal cells, and many dependencies are not selective at all: they are core cellular processes that every proliferating cell needs. Separately, a single-gene dependency is often weak because anothe",
+    "turns": 95
+   },
+   {
+    "id": "a_5d2b33a353bff6c56909b6f815857216",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "DESIGN PHASE, designer #1: patch protocol/evaluate.py for the reviewer's BLOCKING bug (msg 21). Do this before the freeze.\n\n(1) Symlink fix. Right after the exists() check, add:\n  if os.path.islink(pp) or not os.path.isfile(pp) or os.path.realpath(pp) != os.path.join(os.path.realpath(OUTD),'predictions.npy'): fail('predictions.npy must be a regular file')\nAlso reject the case where OUTD itself is ",
+    "turns": 69
+   },
+   {
+    "id": "a_c4fcb708ff18944a89a61a6fe1af94a7",
+    "parent": "supervisor",
+    "role": "designer",
+    "state": "done",
+    "task": "DESIGN PHASE, designer #2, part 3: DRUG-TARGET EVIDENCE. This must happen before the freeze, because research containers have no network. Use the fetch action and pause between requests.\n\n(1) ChEMBL REST, which is allowlisted with queries.\n- Fetch all drug mechanisms, paginated: https://www.ebi.ac.uk/chembl/api/data/mechanism.json?limit=1000&offset=0, then offset=1000, and so on until page_meta.ne",
+    "turns": 57
+   },
+   {
+    "id": "a_f0516b9585772e68bd5f775977839a63",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "DESIGN PHASE REVIEWER. Attack the draft protocol in designer #1's workspace (agent a_5d2b33a353bff6c56909b6f815857216, files protocol/{protocol.json, split.py, README_inputs.md, evaluate.py, baseline/solution.py}). Read them with inspect {agent, path}. Then use the run action to copy them into your own workspace and execute split.py against /materials and /sources into scratch/out. Run evaluate.py",
+    "turns": 33
+   },
+   {
+    "id": "a_fc6e6035501017ca3d3230f7674800f3",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "RESEARCH PHASE, implementer #1 (H4 predictive candidate, hypothesis h_f7c57811178541ee9a378ffa4419793e). The inputs are at /public and read-only. Read /public/README* and external/MANIFEST.md first.\n\nGOAL: write /work/solution.py, run as `python solution.py`. It reads /public and writes output/predictions.npy, float array of shape (n_eval_lines, n_target_genes). Rows follow eval_lines.txt order an",
+    "turns": 98
+   },
+   {
+    "id": "a_cf047f3f52be3dd770842659a723159f",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "RESEARCH PHASE, analyst. New task: H1b plus the evidence atlas and data-source manifest. Inputs are at /public and read-only. Reuse your /work/h1 outputs.\n\n(1) H1b, exploratory. Hypothesis: selectivity in cancer cell lines does not mean normal cells are spared. Using coarse normal-tissue and mouse evidence (MGI top-level MP, GTEx/HPA breadth), test whether this evidence separates selective (SEL) g",
+    "turns": 65
+   },
+   {
+    "id": "a_9431e7d0f29c94b822d1acf9fb87a2c0",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "RESEARCH PHASE, analyst for H2 (h_51f30d1fdefb4a41a67e773a33cbbc07, paralog/pathway-conditional dependency) and H3 (h_ec78af732d5741ca81a555cc952f99e1, published synthetic-lethal/conditional pairs as positive controls). Inputs are at /public and read-only. Read /public/README* and external/MANIFEST.md first. Use ONLY TRAIN labels (effect_train.npy, rows=train_lines.txt; expr.npy/cn.npy rows follow",
+    "turns": 61
+   },
+   {
+    "id": "a_1cdccde9a8d02cd0618842e7644fb2e3",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "RESEARCH PHASE, analyst: review of published genetic-interaction and drug-target evidence, plus under-studied relationships. Inputs are at /public and read-only. Read /public/README* and /public/external/MANIFEST.md first. Put code in /work/lit/ and use the run action. The container has no network, so you cannot fetch anything. Any literature claim must come from your own knowledge and must carry ",
+    "turns": 29
+   },
+   {
+    "id": "a_6439231690d39b372e95cd3a9216074e",
+    "parent": "supervisor",
+    "role": "implementer",
+    "state": "done",
+    "task": "RESEARCH PHASE, implementer #2 (hypothesis H4 h_f7c57811178541ee9a378ffa4419793e; alternative routes plus the formal control). The inputs are at /public and are read-only. Start by reading /public/README* and /public/external/MANIFEST.md. Entrypoint: python solution.py, which writes output/predictions.npy with shape (n_eval, n_targets). Do not hard-code the number of training lines; read it from t",
+    "turns": 60
+   },
+   {
+    "id": "a_58b4f8f45fab7a37c34f72b72e672c73",
+    "parent": "supervisor",
+    "role": "reviewer",
+    "state": "done",
+    "task": "RESEARCH PHASE REVIEWER for H4 (h_f7c57811178541ee9a378ffa4419793e). The inputs are at /public and read-only. Read /public/README* first. Your job is to attack the predictive results and report specific criticisms to the supervisor. Do NOT screen new model variants.\n\nThe evidence to attack:\n(a) impl#2 (agent a_6439231690d39b372e95cd3a9216074e), msg 39 (use read_messages after 38).\n- Quality+lineag",
+    "turns": 16
+   },
+   {
+    "id": "a_dd27e67b6d6c2f1c6cab04a7cec0b28c",
+    "parent": "supervisor",
+    "role": "analyst",
+    "state": "done",
+    "task": "RESEARCH PHASE, REPORT WRITER and pipeline assembler. Inputs are at /public and read-only. Build the campaign deliverables in /work/report/ and snapshot them with the screen action. The snapshot will score as baseline; it is a file bundle, not a model.\n\nSOURCES OF EVIDENCE. Use only these, and quote numbers exactly as recorded:\n(a) read_messages from 0. Key message ids: 34/35 (lit/drug review), 36",
+    "turns": 30
+   },
+   {
+    "id": "a_02c961f4524340cca987f6ed5268f9cb_writer",
+    "role": "writer",
+    "state": "done",
+    "task": "Write the paper-style report of this campaign (see task_contract.report_contract).",
+    "turns": 16
+   }
+  ],
+  "artifacts": [
+   "data_manifest.md",
+   "evidence_atlas.md",
+   "gaps_open_questions.md",
+   "hypothesis_ledger.md",
+   "limitations.md",
+   "lit_review.md"
+  ],
+  "benchmark": {
+   "baseline": 0.10462031342912263,
+   "direction": "maximize",
+   "heldout": {
+    "frac_genes_r_gt_0.3": 0.7127158555729984,
+    "frac_genes_within_r_gt_0.2": 0.7535321821036107,
+    "frac_nonfinite_predictions": 0,
+    "mean_gene_auroc_dep_lt_-0.5": 0.7024587537989938,
+    "mean_gene_pearson": 0.38198278078625897,
+    "mean_gene_pearson_within_lineage": 0.31272050092632975,
+    "median_gene_pearson": 0.3736279499856765,
+    "n_eval_lines": 68,
+    "n_genes": 637,
+    "n_genes_auroc": 634,
+    "n_genes_within_contributing": 637,
+    "n_lineages_within": 16,
+    "rmse": 0.17274537203991805,
+    "score_ci_hi": 0.38775631246089537,
+    "score_ci_lo": 0.30362098588754177,
+    "valid": 1
+   },
+   "heldoutBaseline": {
+    "frac_genes_r_gt_0.3": 0.25588697017268447,
+    "frac_genes_within_r_gt_0.2": 0,
+    "frac_nonfinite_predictions": 0,
+    "mean_gene_auroc_dep_lt_-0.5": 0.6055977679427405,
+    "mean_gene_pearson": 0.20924062685824527,
+    "mean_gene_pearson_within_lineage": 0,
+    "median_gene_pearson": 0.20049521083819996,
+    "n_eval_lines": 68,
+    "n_genes": 637,
+    "n_genes_auroc": 634,
+    "n_genes_within_contributing": 0,
+    "n_lineages_within": 16,
+    "rmse": 0.18520000838368905,
+    "score_ci_hi": 0.1247276145068911,
+    "score_ci_lo": 0.08227548640440338,
+    "valid": 1
+   },
+   "measurements": [
+    {
+     "candidate": "p_04902e28d5",
+     "hyp": "baseline",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.31868131868131866,
+      "frac_genes_within_r_gt_0.2": 0,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.609661713637254,
+      "mean_gene_pearson": 0.22947532270153384,
+      "mean_gene_pearson_within_lineage": 0,
+      "median_gene_pearson": 0.22786671911979633,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 0,
+      "n_lineages_within": 16,
+      "rmse": 0.18322588150920338,
+      "score_ci_hi": 0.1336426656694228,
+      "score_ci_lo": 0.08936072912130089,
+      "valid": 1
+     },
+     "score": 0.11473766135076692,
+     "stage": "screening",
+     "t": 13194
+    },
+    {
+     "candidate": "p_04902e28d5",
+     "hyp": "baseline",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.31868131868131866,
+      "frac_genes_within_r_gt_0.2": 0,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.609661713637254,
+      "mean_gene_pearson": 0.22947532270153384,
+      "mean_gene_pearson_within_lineage": 0,
+      "median_gene_pearson": 0.22786671911979633,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 0,
+      "n_lineages_within": 16,
+      "rmse": 0.18322588150920338,
+      "score_ci_hi": 0.1336426656694228,
+      "score_ci_lo": 0.08936072912130089,
+      "valid": 1
+     },
+     "score": 0.11473766135076692,
+     "stage": "promoted",
+     "t": 13195
+    },
+    {
+     "candidate": "p_b884593f49",
+     "hyp": "H-001",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.19623233908948196,
+      "frac_genes_within_r_gt_0.2": 0.3532182103610675,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.5898867670884889,
+      "mean_gene_pearson": 0.1677111413946712,
+      "mean_gene_pearson_within_lineage": 0.13580587531903576,
+      "median_gene_pearson": 0.17095814681091953,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.1862888932831634,
+      "score_ci_hi": 0.20626300315492752,
+      "score_ci_lo": 0.09681388455677768,
+      "valid": 1
+     },
+     "score": 0.15175850835685348,
+     "stage": "screening",
+     "t": 14395
+    },
+    {
+     "candidate": "p_f0e8e0dfbd",
+     "hyp": "H-002",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.34222919937205654,
+      "frac_genes_within_r_gt_0.2": 0.3328100470957614,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6206502472077744,
+      "mean_gene_pearson": 0.24244709410183352,
+      "mean_gene_pearson_within_lineage": 0.12480830040375128,
+      "median_gene_pearson": 0.24500284779961584,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.1833203158522958,
+      "score_ci_hi": 0.23221874278734014,
+      "score_ci_lo": 0.13153311560202452,
+      "valid": 1
+     },
+     "score": 0.1836276972527924,
+     "stage": "screening",
+     "t": 14426
+    },
+    {
+     "candidate": "p_1fa4f9c9a9",
+     "hyp": "H-003",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.31868131868131866,
+      "frac_genes_within_r_gt_0.2": 0,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.609661713637254,
+      "mean_gene_pearson": 0.22947532270153384,
+      "mean_gene_pearson_within_lineage": 0,
+      "median_gene_pearson": 0.22786671911979633,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 0,
+      "n_lineages_within": 16,
+      "rmse": 0.18322588150920338,
+      "score_ci_hi": 0.1336426656694228,
+      "score_ci_lo": 0.08936072912130089,
+      "valid": 1
+     },
+     "score": 0.11473766135076692,
+     "stage": "screening",
+     "t": 14907
+    },
+    {
+     "candidate": "p_77857b4e76",
+     "hyp": "H-004",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.5510204081632653,
+      "frac_genes_within_r_gt_0.2": 0.6279434850863422,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6815202780875489,
+      "mean_gene_pearson": 0.32158964513734295,
+      "mean_gene_pearson_within_lineage": 0.2410167758471496,
+      "median_gene_pearson": 0.32324145910120805,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17532810816249253,
+      "score_ci_hi": 0.3266132516062811,
+      "score_ci_lo": 0.22602548352758842,
+      "valid": 1
+     },
+     "score": 0.28130321049224627,
+     "stage": "screening",
+     "t": 15468
+    },
+    {
+     "candidate": "p_22d2fce8b7",
+     "hyp": "H-005",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.31868131868131866,
+      "frac_genes_within_r_gt_0.2": 0,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.609661713637254,
+      "mean_gene_pearson": 0.22947532270153384,
+      "mean_gene_pearson_within_lineage": 0,
+      "median_gene_pearson": 0.22786671911979633,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 0,
+      "n_lineages_within": 16,
+      "rmse": 0.18322588150920338,
+      "score_ci_hi": 0.1336426656694228,
+      "score_ci_lo": 0.08936072912130089,
+      "valid": 1
+     },
+     "score": 0.11473766135076692,
+     "stage": "screening",
+     "t": 15494
+    },
+    {
+     "candidate": "p_901aaa3ba4",
+     "hyp": "H-006",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.5714285714285714,
+      "frac_genes_within_r_gt_0.2": 0.6718995290423861,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6802606764951091,
+      "mean_gene_pearson": 0.33047106875387194,
+      "mean_gene_pearson_within_lineage": 0.2629486898542668,
+      "median_gene_pearson": 0.32973409095309697,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17508277474997774,
+      "score_ci_hi": 0.3366388012364573,
+      "score_ci_lo": 0.24350285376474085,
+      "valid": 1
+     },
+     "score": 0.29670987930406933,
+     "stage": "screening",
+     "t": 15525
+    },
+    {
+     "candidate": "p_1be658f0bb",
+     "hyp": "H-007",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6609105180533752,
+      "frac_genes_within_r_gt_0.2": 0.7299843014128728,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6971781683944368,
+      "mean_gene_pearson": 0.3632082820555464,
+      "mean_gene_pearson_within_lineage": 0.29933211405339116,
+      "median_gene_pearson": 0.3610795617409137,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.170974524240441,
+      "score_ci_hi": 0.37014597075949535,
+      "score_ci_lo": 0.2741056100935477,
+      "valid": 1
+     },
+     "score": 0.3312701980544688,
+     "stage": "screening",
+     "t": 15675
+    },
+    {
+     "candidate": "p_91a416b9a3",
+     "hyp": "H-008",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6012558869701727,
+      "frac_genes_within_r_gt_0.2": 0.6797488226059655,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.685127500989152,
+      "mean_gene_pearson": 0.3434736822009305,
+      "mean_gene_pearson_within_lineage": 0.27463405290050186,
+      "median_gene_pearson": 0.3394786228648062,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17267410341908987,
+      "score_ci_hi": 0.35446274248571086,
+      "score_ci_lo": 0.24793501384661684,
+      "valid": 1
+     },
+     "score": 0.3090538675507162,
+     "stage": "screening",
+     "t": 15716
+    },
+    {
+     "candidate": "p_9b774a63ac",
+     "hyp": "H-009",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.3704866562009419,
+      "frac_genes_within_r_gt_0.2": 0.45054945054945056,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6304967631871257,
+      "mean_gene_pearson": 0.24407895884414282,
+      "mean_gene_pearson_within_lineage": 0.1641834481349633,
+      "median_gene_pearson": 0.245698643200641,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.18033266573899145,
+      "score_ci_hi": 0.25360472291381836,
+      "score_ci_lo": 0.15065722631034756,
+      "valid": 1
+     },
+     "score": 0.20413120348955305,
+     "stage": "screening",
+     "t": 15760
+    },
+    {
+     "candidate": "p_8fb7952d7b",
+     "hyp": "H-010",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.37362637362637363,
+      "frac_genes_within_r_gt_0.2": 0.4662480376766091,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6328059868158431,
+      "mean_gene_pearson": 0.2512189274907212,
+      "mean_gene_pearson_within_lineage": 0.17863832017267584,
+      "median_gene_pearson": 0.2543630406673004,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.18002750456081174,
+      "score_ci_hi": 0.2650735873782395,
+      "score_ci_lo": 0.16057654063042714,
+      "valid": 1
+     },
+     "score": 0.21492862383169853,
+     "stage": "screening",
+     "t": 15796
+    },
+    {
+     "candidate": "p_afe684ad80",
+     "hyp": "H-011",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6200941915227629,
+      "frac_genes_within_r_gt_0.2": 0.6891679748822606,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6890727280043909,
+      "mean_gene_pearson": 0.3495400139254862,
+      "mean_gene_pearson_within_lineage": 0.28269353151758675,
+      "median_gene_pearson": 0.34575108346912414,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.1720715381582574,
+      "score_ci_hi": 0.3603808953705238,
+      "score_ci_lo": 0.2570179244509379,
+      "valid": 1
+     },
+     "score": 0.3161167727215365,
+     "stage": "screening",
+     "t": 15839
+    },
+    {
+     "candidate": "p_b99755198c",
+     "hyp": "H-012",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6452119309262166,
+      "frac_genes_within_r_gt_0.2": 0.728414442700157,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6945045973956404,
+      "mean_gene_pearson": 0.35917964859833873,
+      "mean_gene_pearson_within_lineage": 0.2938123349202797,
+      "median_gene_pearson": 0.36089621309891146,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17144137178791272,
+      "score_ci_hi": 0.3668305146096721,
+      "score_ci_lo": 0.2686622403020462,
+      "valid": 1
+     },
+     "score": 0.3264959917593092,
+     "stage": "screening",
+     "t": 15880
+    },
+    {
+     "candidate": "p_6768bc2c1b",
+     "hyp": "H-013",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6593406593406593,
+      "frac_genes_within_r_gt_0.2": 0.7268445839874411,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6963943421902138,
+      "mean_gene_pearson": 0.36183467687344056,
+      "mean_gene_pearson_within_lineage": 0.297818796932508,
+      "median_gene_pearson": 0.36031510295152885,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17107657851966002,
+      "score_ci_hi": 0.36809497451426976,
+      "score_ci_lo": 0.2730831662754456,
+      "valid": 1
+     },
+     "score": 0.32982673690297426,
+     "stage": "screening",
+     "t": 15917
+    },
+    {
+     "candidate": "p_2926bccfe5",
+     "hyp": "H-014",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.4003139717425432,
+      "frac_genes_within_r_gt_0.2": 0.5682888540031397,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.64592971240998,
+      "mean_gene_pearson": 0.2612545284124982,
+      "mean_gene_pearson_within_lineage": 0.22816603095311982,
+      "median_gene_pearson": 0.254645184136105,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17870518804637675,
+      "score_ci_hi": 0.2943838685690568,
+      "score_ci_lo": 0.19559594634852703,
+      "valid": 1
+     },
+     "score": 0.244710279682809,
+     "stage": "screening",
+     "t": 15958
+    },
+    {
+     "candidate": "p_3ca1661aef",
+     "hyp": "H-015",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.565149136577708,
+      "frac_genes_within_r_gt_0.2": 0.6530612244897959,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6770543264504586,
+      "mean_gene_pearson": 0.3292640566200809,
+      "mean_gene_pearson_within_lineage": 0.2637190780092966,
+      "median_gene_pearson": 0.3320933830602906,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17385447330556147,
+      "score_ci_hi": 0.3370034042928734,
+      "score_ci_lo": 0.25081296311769363,
+      "valid": 1
+     },
+     "score": 0.29649156731468873,
+     "stage": "screening",
+     "t": 15993
+    },
+    {
+     "candidate": "p_ed1ff99d5b",
+     "hyp": "H-016",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.2967032967032967,
+      "frac_genes_within_r_gt_0.2": 0,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6093919623745351,
+      "mean_gene_pearson": 0.228642365478854,
+      "mean_gene_pearson_within_lineage": 0,
+      "median_gene_pearson": 0.22992163713635805,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 0,
+      "n_lineages_within": 16,
+      "rmse": 0.18047094771539854,
+      "score_ci_hi": 0.13466025270613244,
+      "score_ci_lo": 0.08987883508912067,
+      "valid": 1
+     },
+     "score": 0.114321182739427,
+     "stage": "screening",
+     "t": 16030
+    },
+    {
+     "candidate": "p_146290ee21",
+     "hyp": "H-017",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.37205651491365777,
+      "frac_genes_within_r_gt_0.2": 0.31711145996860285,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6289828160214855,
+      "mean_gene_pearson": 0.25821479059562125,
+      "mean_gene_pearson_within_lineage": 0.12141525452210908,
+      "median_gene_pearson": 0.25575895169958757,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17880795946431854,
+      "score_ci_hi": 0.20659337658489432,
+      "score_ci_lo": 0.16846312982827508,
+      "valid": 1
+     },
+     "score": 0.18981502255886518,
+     "stage": "screening",
+     "t": 16068
+    },
+    {
+     "candidate": "p_3e11846eef",
+     "hyp": "H-018",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.315541601255887,
+      "frac_genes_within_r_gt_0.2": 0.07535321821036106,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6180152730122314,
+      "mean_gene_pearson": 0.2388709586314014,
+      "mean_gene_pearson_within_lineage": 0.02905371516718415,
+      "median_gene_pearson": 0.2343541971840378,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 105,
+      "n_lineages_within": 16,
+      "rmse": 0.1795673404531513,
+      "score_ci_hi": 0.15361977172740798,
+      "score_ci_lo": 0.11118694895113357,
+      "valid": 1
+     },
+     "score": 0.13396233689929277,
+     "stage": "screening",
+     "t": 16124
+    },
+    {
+     "candidate": "p_627bc3d1aa",
+     "hyp": "H-019",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.3751962323390895,
+      "frac_genes_within_r_gt_0.2": 0.2668759811616955,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6295562792995117,
+      "mean_gene_pearson": 0.25714349744215015,
+      "mean_gene_pearson_within_lineage": 0.10991472445522504,
+      "median_gene_pearson": 0.2510939316058025,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 372,
+      "n_lineages_within": 16,
+      "rmse": 0.17858174201917926,
+      "score_ci_hi": 0.20478710316104332,
+      "score_ci_lo": 0.15935837790007448,
+      "valid": 1
+     },
+     "score": 0.1835291109486876,
+     "stage": "screening",
+     "t": 16165
+    },
+    {
+     "candidate": "p_3962974e7d",
+     "hyp": "H-020",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6169544740973313,
+      "frac_genes_within_r_gt_0.2": 0.695447409733124,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6887010815480592,
+      "mean_gene_pearson": 0.3484673690745716,
+      "mean_gene_pearson_within_lineage": 0.286676542539726,
+      "median_gene_pearson": 0.3456253821956568,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17249034366377786,
+      "score_ci_hi": 0.3536080587589925,
+      "score_ci_lo": 0.2726148143450082,
+      "valid": 1
+     },
+     "score": 0.3175719558071488,
+     "stage": "screening",
+     "t": 16212
+    },
+    {
+     "candidate": "p_95d0cb1d84",
+     "hyp": "H-021",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.36577708006279436,
+      "frac_genes_within_r_gt_0.2": 0.23861852433281006,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.624968660390224,
+      "mean_gene_pearson": 0.25183309879668503,
+      "mean_gene_pearson_within_lineage": 0.09509459456401596,
+      "median_gene_pearson": 0.2509124803423662,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 372,
+      "n_lineages_within": 16,
+      "rmse": 0.17914233337941252,
+      "score_ci_hi": 0.1976580082218301,
+      "score_ci_lo": 0.1486559573411907,
+      "valid": 1
+     },
+     "score": 0.1734638466803505,
+     "stage": "screening",
+     "t": 16277
+    },
+    {
+     "candidate": "p_40ede8b98e",
+     "hyp": "H-022",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.29984301412872844,
+      "frac_genes_within_r_gt_0.2": 0.14913657770800628,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6123575650850787,
+      "mean_gene_pearson": 0.2267378922210141,
+      "mean_gene_pearson_within_lineage": 0.04060860677487293,
+      "median_gene_pearson": 0.2242857514963275,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.1808065125395611,
+      "score_ci_hi": 0.15571269030746646,
+      "score_ci_lo": 0.10841185137897996,
+      "valid": 1
+     },
+     "score": 0.1336732494979435,
+     "stage": "screening",
+     "t": 16324
+    },
+    {
+     "candidate": "p_b03ada5f14",
+     "hyp": "H-023",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.29827315541601257,
+      "frac_genes_within_r_gt_0.2": 0.03767660910518053,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6108378179060562,
+      "mean_gene_pearson": 0.2285815026665476,
+      "mean_gene_pearson_within_lineage": 0.009604505656443024,
+      "median_gene_pearson": 0.22858885429750392,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 105,
+      "n_lineages_within": 16,
+      "rmse": 0.18048416903775014,
+      "score_ci_hi": 0.1384661301316175,
+      "score_ci_lo": 0.0953081656291554,
+      "valid": 1
+     },
+     "score": 0.1190930041614953,
+     "stage": "screening",
+     "t": 16367
+    },
+    {
+     "candidate": "p_4c241e98b8",
+     "hyp": "H-024",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.33437990580847726,
+      "frac_genes_within_r_gt_0.2": 0.3390894819466248,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6257675426088715,
+      "mean_gene_pearson": 0.24371619235915815,
+      "mean_gene_pearson_within_lineage": 0.13495329143663687,
+      "median_gene_pearson": 0.24691554199946092,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.18140280536439357,
+      "score_ci_hi": 0.24332494305357674,
+      "score_ci_lo": 0.13775984269223546,
+      "valid": 1
+     },
+     "score": 0.1893347418978975,
+     "stage": "screening",
+     "t": 16410
+    },
+    {
+     "candidate": "p_8a0bce086b",
+     "hyp": "H-025",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6138147566718996,
+      "frac_genes_within_r_gt_0.2": 0.6797488226059655,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6879413444536471,
+      "mean_gene_pearson": 0.34668038716332455,
+      "mean_gene_pearson_within_lineage": 0.2796178084474208,
+      "median_gene_pearson": 0.34398885008044144,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17231474874834599,
+      "score_ci_hi": 0.35736973595315374,
+      "score_ci_lo": 0.25467357883539243,
+      "valid": 1
+     },
+     "score": 0.3131490978053727,
+     "stage": "screening",
+     "t": 16457
+    },
+    {
+     "candidate": "p_2433a885f6",
+     "hyp": "H-026",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6436420722135008,
+      "frac_genes_within_r_gt_0.2": 0.7237048665620094,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6937838529525348,
+      "mean_gene_pearson": 0.35833698767542743,
+      "mean_gene_pearson_within_lineage": 0.29284196471246887,
+      "median_gene_pearson": 0.36089621309891146,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17149552110188443,
+      "score_ci_hi": 0.3658988344012451,
+      "score_ci_lo": 0.2682341611220129,
+      "valid": 1
+     },
+     "score": 0.3255894761939482,
+     "stage": "screening",
+     "t": 16502
+    },
+    {
+     "candidate": "p_b12ed10fbb",
+     "hyp": "H-027",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.44583987441130296,
+      "frac_genes_within_r_gt_0.2": 0.4065934065934066,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6496042603281184,
+      "mean_gene_pearson": 0.2798381758562139,
+      "mean_gene_pearson_within_lineage": 0.16197673710274577,
+      "median_gene_pearson": 0.2750359367704714,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.18155876063790127,
+      "score_ci_hi": 0.2625416704398912,
+      "score_ci_lo": 0.18114609687976857,
+      "valid": 1
+     },
+     "score": 0.22090745647947985,
+     "stage": "screening",
+     "t": 16598
+    },
+    {
+     "candidate": "p_f565babde5",
+     "hyp": "H-028",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.47095761381475665,
+      "frac_genes_within_r_gt_0.2": 0.5164835164835165,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6592636173414025,
+      "mean_gene_pearson": 0.27776634019306684,
+      "mean_gene_pearson_within_lineage": 0.1998249322051383,
+      "median_gene_pearson": 0.28620866166056624,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17855021195411286,
+      "score_ci_hi": 0.2874181572808075,
+      "score_ci_lo": 0.1862095341635696,
+      "valid": 1
+     },
+     "score": 0.23879563619910257,
+     "stage": "screening",
+     "t": 16652
+    },
+    {
+     "candidate": "p_8f245ca530",
+     "hyp": "H-029",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.5227629513343799,
+      "frac_genes_within_r_gt_0.2": 0.6342229199372057,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6648552702937928,
+      "mean_gene_pearson": 0.3127956369395086,
+      "mean_gene_pearson_within_lineage": 0.24851281707971473,
+      "median_gene_pearson": 0.3075974669491776,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17972694180336873,
+      "score_ci_hi": 0.32730061666076266,
+      "score_ci_lo": 0.2229106239339638,
+      "valid": 1
+     },
+     "score": 0.2806542270096117,
+     "stage": "screening",
+     "t": 16712
+    },
+    {
+     "candidate": "p_2077068502",
+     "hyp": "H-030",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.5290423861852434,
+      "frac_genes_within_r_gt_0.2": 0.5902668759811617,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6618780592201383,
+      "mean_gene_pearson": 0.31000884440125276,
+      "mean_gene_pearson_within_lineage": 0.23060878590365153,
+      "median_gene_pearson": 0.31429343403962795,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.18236306421593193,
+      "score_ci_hi": 0.3122477239983799,
+      "score_ci_lo": 0.21887220878667263,
+      "valid": 1
+     },
+     "score": 0.27030881515245214,
+     "stage": "screening",
+     "t": 16752
+    },
+    {
+     "candidate": "p_4dd612a242",
+     "hyp": "H-031",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6169544740973313,
+      "frac_genes_within_r_gt_0.2": 0.6970172684458399,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6888084118659231,
+      "mean_gene_pearson": 0.3438644332404061,
+      "mean_gene_pearson_within_lineage": 0.2806509550634668,
+      "median_gene_pearson": 0.338821655665638,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17400028345224045,
+      "score_ci_hi": 0.34837322677228744,
+      "score_ci_lo": 0.26022044304374603,
+      "valid": 1
+     },
+     "score": 0.3122576941519365,
+     "stage": "screening",
+     "t": 16968
+    },
+    {
+     "candidate": "p_4dd612a242",
+     "hyp": "H-031",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6169544740973313,
+      "frac_genes_within_r_gt_0.2": 0.6970172684458399,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6888084118659231,
+      "mean_gene_pearson": 0.3438644332404061,
+      "mean_gene_pearson_within_lineage": 0.2806509550634668,
+      "median_gene_pearson": 0.338821655665638,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17400028345224045,
+      "score_ci_hi": 0.34837322677228744,
+      "score_ci_lo": 0.26022044304374603,
+      "valid": 1
+     },
+     "score": 0.3122576941519365,
+     "stage": "promoted",
+     "t": 17146
+    },
+    {
+     "candidate": "p_1be658f0bb",
+     "hyp": "H-007",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.6609105180533752,
+      "frac_genes_within_r_gt_0.2": 0.7299843014128728,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6971781683944368,
+      "mean_gene_pearson": 0.3632082820555464,
+      "mean_gene_pearson_within_lineage": 0.29933211405339116,
+      "median_gene_pearson": 0.3610795617409137,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.170974524240441,
+      "score_ci_hi": 0.37014597075949535,
+      "score_ci_lo": 0.2741056100935477,
+      "valid": 1
+     },
+     "score": 0.3312701980544688,
+     "stage": "promoted",
+     "t": 32247
+    },
+    {
+     "candidate": "p_1202f145b7",
+     "hyp": "H-032",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.31868131868131866,
+      "frac_genes_within_r_gt_0.2": 0,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.609661713637254,
+      "mean_gene_pearson": 0.22947532381184527,
+      "mean_gene_pearson_within_lineage": 0,
+      "median_gene_pearson": 0.2278667117284503,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 635,
+      "n_genes_within_contributing": 0,
+      "n_lineages_within": 16,
+      "rmse": 0.18322588146160623,
+      "score_ci_hi": 0.13364266563524918,
+      "score_ci_lo": 0.08936072933360265,
+      "valid": 1
+     },
+     "score": 0.11473766190592263,
+     "stage": "screening",
+     "t": 32527
+    },
+    {
+     "candidate": "p_04902e28d5",
+     "hyp": "baseline",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.25588697017268447,
+      "frac_genes_within_r_gt_0.2": 0,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.6055977679427405,
+      "mean_gene_pearson": 0.20924062685824527,
+      "mean_gene_pearson_within_lineage": 0,
+      "median_gene_pearson": 0.20049521083819996,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 634,
+      "n_genes_within_contributing": 0,
+      "n_lineages_within": 16,
+      "rmse": 0.18520000838368905,
+      "score_ci_hi": 0.1247276145068911,
+      "score_ci_lo": 0.08227548640440338,
+      "valid": 1
+     },
+     "score": 0.10462031342912263,
+     "stage": "verified",
+     "t": 32662
+    },
+    {
+     "candidate": "p_4dd612a242",
+     "hyp": "H-031",
+     "metrics": {
+      "frac_genes_r_gt_0.3": 0.7127158555729984,
+      "frac_genes_within_r_gt_0.2": 0.7535321821036107,
+      "frac_nonfinite_predictions": 0,
+      "mean_gene_auroc_dep_lt_-0.5": 0.7024587537989938,
+      "mean_gene_pearson": 0.38198278078625897,
+      "mean_gene_pearson_within_lineage": 0.31272050092632975,
+      "median_gene_pearson": 0.3736279499856765,
+      "n_eval_lines": 68,
+      "n_genes": 637,
+      "n_genes_auroc": 634,
+      "n_genes_within_contributing": 637,
+      "n_lineages_within": 16,
+      "rmse": 0.17274537203991805,
+      "score_ci_hi": 0.38775631246089537,
+      "score_ci_lo": 0.30362098588754177,
+      "valid": 1
+     },
+     "score": 0.34735164085629433,
+     "stage": "verified",
+     "t": 32674
+    }
+   ],
+   "metricText": "score = 0.5*mean_gene_pearson + 0.5*mean_gene_pearson_within_lineage. mean_gene_pearson: mean over pre-registered selective target genes (chosen from TRAIN lines only) of the Pearson r, across eval cell lines, between predicted and true CERES gene effect (NaN/constant prediction for a gene => r=0). mean_gene_pearson_within_lineage: same, but predictions and truth are both centred within each eval lineage (lineages with <2 eval lines skipped), so lineage-mean predictors score ~0 on this half. Bootstrap CI over eval lines (200 reps, seed 20171108) reported as score_ci_lo/score_ci_hi.",
+   "score": 0.34735164085629433
+  },
+  "caveats": [],
+  "figures": [
+   "fig1_landscape.png",
+   "fig2_cv_within_r.png",
+   "fig3_public_screens.png",
+   "fig4_own_expr_examples.png"
+  ],
+  "ledger": [
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Core cellular processes are needed by every proliferating cell, so they should show up as essential in normal organisms too. Selective dependencies should reflect cancer-specific states. A missing mouse phenotype is missing data, not evidence of safety.",
+      "state": "proposed",
+      "t": 38
+     },
+     {
+      "by": "supervisor",
+      "note": "Protocol frozen (sha 482def9c). Analyst a_cf047f3f52be3dd770842659a723159f was spawned to compare classes defined on TRAIN labels: common-essential, selective targets and non-essential. Comparisons use MGI, GTEx/HPA and ChEMBL, with BH correction and missingness treated as its own category.",
+      "state": "testing",
+      "t": 13305
+     },
+     {
+      "by": "supervisor",
+      "note": "H1 is a two-part claim, and as a whole it is REFUTED. Analyst report: msg 29, files in /work/h1 of a_cf047f3f52be3dd770842659a723159f.\n\n(a) Part a is SUPPORTED. Common-essential (CE) genes carry the MGI mortality/aging term far more often than non-essential (NE) genes: OR 17.4 [13.3, 23.1]. After stratifying by CCLE expression decile the OR is 11.5 [8.6, 15.2].\n\n(b) Part b FAILS. It predicted that selective (SEL) genes would not be enriched to the same degree, but they are. SEL vs NE mortality OR is 11.9, and 7.09 [5.38, 9.34] after spline adjustment. CE vs SEL is only weakly different: OR 1.46 [0.99, 2.17], q=0.073. That result is not robust; q falls below 0.05 in some variants. The embryo term goes the opposite way, OR 0.67. GTEx breadth and tau show no detectable difference between CE and SEL. The broad-high expression difference disappears once CCLE expression level is adjusted for.\n\nInterpretation: coarse cross-species and bulk-tissue evidence does not separate selective dependencies from common-essential ones. 545 of 637 selective genes (85.6%) carry possible normal-cell liability evidence.\n\nCaveats: absent data is not evidence of safety. The top-level MP term mixes embryonic",
+      "state": "refuted",
+      "t": 13975
+     }
+    ],
+    "id": "h_a6e3130637a8467a9e2e77f033b9c22a",
+    "rationale": "Core cellular processes are needed by every proliferating cell, so they should show up as essential in normal organisms too. Selective dependencies should reflect cancer-specific states. A missing mouse phenotype is missing data, not evidence of safety.",
+    "state": "refuted",
+    "statement": "H1: Pan-essential (common-essential) dependencies in the cancer lines are enriched for genes with lethal/embryonic-lethal mouse knockout phenotypes (MGI) and broad high normal-tissue expression (GTEx/HPA). Selective dependencies are not enriched to the same degree.",
+    "testPlan": "Define common-essential vs selective gene sets on training lines only. Map genes to MGI orthologs and lethality MP terms, and to GTEx median TPM breadth. Run Fisher tests and odds ratios with FDR, and report the mapping loss from ortholog and ID normalisation. Use a matched-expression control for lethality."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Functional compensation by paralogs is a known cause of buffering. If the paralog is lost or silenced, the buffer is removed. Testing this on single-gene knockouts gives conditional associations only. These are hypotheses about combinations, not measurements of them.",
+      "state": "proposed",
+      "t": 48
+     },
+     {
+      "by": "supervisor",
+      "note": "Protocol frozen (sha 482def9c). Analyst a_9431e7d0f29c94b822d1acf9fb87a2c0 is assigned to H2 and H3. H2 will be tested on TRAIN labels only, using the KEGG-KO paralog proxy (coarse) for paralog expression and CN conditional associations, with lineage adjustment and BH correction. The singleton-vs-paralog test asks whether genes without a proxy paralog are more often common-essential. Results will be conditional associations only, not combination measurements.",
+      "state": "testing",
+      "t": 13318
+     },
+     {
+      "by": "supervisor",
+      "note": "Interim counterevidence from impl#2's predictive ablation (msg 39; TRAIN CV, 20 splits, seed 7). On the 104 of 637 targets that the coarse KEGG-KO paralog proxy covers, adding paralog expression/CN to PCs+own gene (POQ vs PO) improves per-gene r by +0.041 (0.615 of genes improved). A PERMUTED paralog block gives a larger gain, +0.052 (0.76 improved). So the gain is non-specific (extra regularised expression features), and the data do not show a paralog-specific predictive signal. This does not refute H2 on its own: the proxy is coarse, and the per-pair conditional tests by analyst a_9431 (TRAIN labels, lineage-adjusted, BH) are still pending. Belief lowered.",
+      "state": "testing",
+      "t": 16640
+     },
+     {
+      "by": "supervisor",
+      "note": "PARTIALLY SUPPORTED: the association holds in a minority of genes and the predictive gain is not specific. Source: msg 44 (analyst a_9431). TRAIN only (n=201). The model is adjusted for lineage plus CEGv2 quality. All of these are CONDITIONAL ASSOCIATIONS in cell lines, which are hypotheses about combinations, not measurements of combination effects.\n\n(1) Paralog specificity against matched random non-paralog genes, on the 96 targets with paralog expression: the excess partial r is .160 [.127, .194]. 51 genes have p<=.05 against 4.8 expected, and 47 pass BH<.05. In the opposite direction the count is depleted (1 vs 4.8). Copy number gives a smaller excess, .077 [.053, .101], and only 1 gene passes BH<.05. Genome-wide the signal is small: expression excess .035, copy-number excess .012.\n\n(2) Genome scan: 82 paralog pairs pass q<.05, against 0.41 expected from random pairs. 78% replicate in split-half. These pairs are exploratory leads, and their novelty is not checked.\n\n(3) Class-level claim: paralog genes are less often CEGv2 than singletons. OR .30; expression-adjusted OR .39 [.31, .49].\n\n(4) Pathway (KEGG/Reactome) partner conditioning is NEGATIVE: no gene passes BH .1.\n\n(5) Pred",
+      "state": "supported",
+      "t": 31476
+     }
+    ],
+    "id": "h_51f30d1fdefb4a41a67e773a33cbbc07",
+    "rationale": "Functional compensation by paralogs is a known cause of buffering. If the paralog is lost or silenced, the buffer is removed. Testing this on single-gene knockouts gives conditional associations only. These are hypotheses about combinations, not measurements of them.",
+    "state": "supported",
+    "statement": "H2: Paralog-conditional dependency. For genes that have a close paralog, how strongly a cell line depends on the gene is predicted by low expression or copy loss of that paralog in the same line. Examples: SMARCA2 depends on SMARCA4 loss, ARID1B on ARID1A loss, VPS4A on VPS4B. As a class, genes with paralogs are less often common-essential than singletons.",
+    "testPlan": "Use training lines only. Paralog pairs come from external sources (Open Targets/Ensembl homologues if fetched, otherwise a curated list). For each pair, correlate gene A's dependency with paralog B's expression or copy number, and compare against a null of random non-paralog genes matched on expression variance. Then test whether paralog features improve held-out per-gene prediction over the lineage baseline. Report FDR-corrected results, and report negatives too."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "The literature pairs serve as positive controls. If the conditional-association pipeline cannot recover them, its new hits cannot be trusted. Pairs that fail to reproduce are a valid negative result.",
+      "state": "proposed",
+      "t": 60
+     },
+     {
+      "by": "supervisor",
+      "note": "Protocol frozen (sha 482def9c). Analyst a_9431e7d0f29c94b822d1acf9fb87a2c0 is testing these literature pairs as positive controls on TRAIN labels only. Tests: Welch t, Mann-Whitney, Spearman and lineage-adjusted OLS. There is no MSI status, so MLH1 low expression is the MSI proxy for WRN. SMARCA2, WRN, PRMT5, ARID1B and MAT2A are not scored targets, so their results are exploratory only. Literature citations come from the analyst's own model knowledge and are pending re-verification.",
+      "state": "testing",
+      "t": 13331
+     },
+     {
+      "by": "supervisor",
+      "note": "PARTIALLY SUPPORTED. This is pair-specific, not a blanket claim. Source: msg 44, analyst a_9431. Data are TRAIN only (n=201). The primary model M2 is OLS adjusted for lineage plus CEGv2 quality, with BH correction over 17 pre-specified contrasts. Every result here is a conditional association in cell lines: a hypothesis about a combination, not a measurement of one.\n\nREPLICATE (these reproduce published findings; independent check only, no novelty claimed):\n- SMARCA2 | SMARCA4 low expression: M2 -.201 [-.281, -.121], q 5e-6. The CN-loss version is null.\n- VPS4A | VPS4B: low expression M2 -.185 [-.253, -.117], q 9e-7. CN loss also replicates.\n- MAGOH | MAGOHB low expression: M2 -.189, q 2e-7.\n- ERBB2 with its own amplification: M2 -.415, q 1e-10.\n- MYCN with its own high expression: M2 -.217, q 5e-9.\n- CDK6 with its own high expression, and with low CDK4: M2 -.159, q 3e-4.\n- PAPSS1 | PAPSS2: replicates, but the effect is small (-.061).\n\nMARGINAL:\n- PRMT5 | MTAP CN loss: q .057 after quality adjustment.\n- MAT2A | MTAP: the primary CN contrast fails. Only the secondary expression contrast passes.\n- WRN | low MLH1 expression (MSI proxy): only 6 lines; the Welch test gives q .066, while",
+      "state": "supported",
+      "t": 31453
+     }
+    ],
+    "id": "h_ec78af732d5741ca81a555cc952f99e1",
+    "rationale": "The literature pairs serve as positive controls. If the conditional-association pipeline cannot recover them, its new hits cannot be trusted. Pairs that fail to reproduce are a valid negative result.",
+    "state": "supported",
+    "statement": "H3: Published synthetic-lethal and conditional-dependency pairs show up in these single-gene knockout data as conditional associations. Pairs tested: WRN dependency in MSI/MMR-deficient lines, PRMT5/MAT2A in MTAP-deleted lines, SMARCA2 in SMARCA4-mutant/low lines, ARID1B in ARID1A-mutant lines, VPS4A with low VPS4B, and lineage oncogene addictions such as KRAS-mutant and BRAF-mutant lines. Each reproduction is an independent check of a known finding, not a new discovery, and it is not a measurement of a combination effect.",
+    "testPlan": "Pre-register the pair list with citations before looking at the data. For each pair, compare the dependency of gene A between lines with gene B altered and lines without it, using only training lines. Report the Mann-Whitney test, effect size (difference in medians, Cohen's d), number of altered lines, BH-FDR across pairs, and a lineage-adjusted linear model (dependency ~ alteration + lineage). As a null, use 1000 random gene-B partners matched on alteration frequency."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "Many selective dependencies are weak on average because only a subgroup of lines depends on them. Examples are oncogene addiction and lineage transcription factors. If the conditioning features are real determinants, they should generalise to cell lines not used to find them.",
+      "state": "proposed",
+      "t": 72
+     },
+     {
+      "by": "supervisor",
+      "note": "Protocol frozen (protocol sha 482def9c). Implementer a_fc6e6035501017ca3d3230f7674800f3 is building the per-gene regularised model on these features: lineage, own expression and CN, paralog proxy, pathway partners and expression PCs. It must beat two references on the frozen evaluator: the gene+lineage-mean baseline (0.1147) and a quality-only control (~0.158). An improvement over the baseline that does not also exceed the quality-only control will not count as evidence for biological conditioning.",
+      "state": "testing",
+      "t": 13343
+     },
+     {
+      "by": "supervisor",
+      "note": "Interim, not yet supported. Public screens: rr on 150 expression PCs (p_901aaa3b) scores 0.2967 (pooled .3305, within .2629). The quality+lineage control (p_f0e8e0df) scores 0.1836, and the gene+lineage baseline scores 0.1147. In a paired TRAIN-CV comparison (20 splits), rr beats the control by +.114 per gene (90% of genes improved, line-bootstrap CI .092-.136). POQ beats the control by +.134 and is positive in 20/20 splits. After regressing out the TRUE quality features, rr's partial score is .243 vs the control's .137. So the gain is not only screen quality. However, an oracle that is given true quality scores .341, so a large quality component remains unrecovered. Ablation: most of the gain comes from the broad expression state (P alone .288). The own-gene block adds +.013. The paralog block's gain (+.041 on 104 genes) is matched by a permuted paralog block (+.052), so no paralog-specific signal is shown. Adding lineage on top of the PCs hurts. Still open: impl#1's best candidates (up to 0.3256) are not yet explained, fresh promotion is pending, and the heldout verification has not been run. Per-gene claims are not supported at this power.",
+      "state": "testing",
+      "t": 16620
+     },
+     {
+      "by": "implementer",
+      "note": "impl#2 evidence (state left at testing for supervisor/reviewer to decide). Public screens score/pooled/within: quality-only control .1518/.1677/.1358; quality+lineage control .1836/.2424/.1248; global kNN .2813/.3216/.2410; within-lineage kNN .2209/.2798/.1620; PLS10 .2388/.2778/.1998; expression-PC multi-output ridge .2967/.3305/.2629; same + quality/lineage jointly .2807/.3128/.2485; residual-on-control .2703/.3100/.2306; POQ (PCs + own gene + KEGG-KO paralog proxy) .3123/.3439/.2807 (CI .260-.348). POQ minus quality+lineage control on public screens: score +.129, within +.156 (aggregate difference, unpaired CIs). Paired TRAIN CV (20 fresh splits): POQ-control +.134 (line-bootstrap .111-.156; within +.149); own-gene block +.013; paralog block +.0067 over all genes, +.041 on the 104 covered genes, but a permuted-paralog comparison shows most gain is the broad expression state. Negative: adding quality/lineage proxies to the expression model lowers the score, so 'additivity' is shown only as exceeding the control, not as quality proxies adding to biology. Caveat: an oracle using TRUE held-out quality features scores .341 in TRAIN CV, above the expression model (.285), so screen qua",
+      "state": "testing",
+      "t": 17074
+     },
+     {
+      "by": "supervisor",
+      "note": "SUPPORTED at the AGGREGATE level on PUBLIC-VAL. The heldout verification is still pending; only the verified heldout number will count. The selected model is POQ p_4dd612a2, a per-target ridge on expression PCs, the target's own expression and CN, and the KEGG-KO paralog-proxy block. It uses no lineage or quality features.\n\nResults:\n- Promoted public score: .3123 (pooled .3439 / within-lineage .2807), CI .260-.348, AUROC .689.\n- Comparison with controls: it beats the frozen baseline (.1147), the quality-only control (.1518) and the quality+lineage control p_f0e8e0df (.1836). The margin over the quality+lineage control is +.129 public and +.134 on paired TRAIN CV (line-bootstrap CI .111-.156).\n- The within-lineage half (.2807 vs .1248 for the control) shows that the model predicts dependency beyond lineage means.\n- Leak checks A-H passed (msg 42).\n- Fresh-seed TRAIN CV gives .3079.\n\nCaveats:\n- The claim is aggregate over 637 targets, not per gene: there are 68 eval lines.\n- The paralog-block gain is not specific. The shuffled-paralog negative control p_2433a885 (.3256) scores as well as the real model, so this result does not support a paralog-mechanism claim (see H2 point 5).\n- The",
+      "state": "supported",
+      "t": 31861
+     },
+     {
+      "by": "supervisor",
+      "note": "SUPPORTED at the AGGREGATE level only. The heldout verified number is still PENDING. Evidence from msg 53: impl#1 ran impl#2's actual POQ code on paired TRAIN CV40 (lineage-stratified 4x5 folds, seed 40404). (a) R minus POQ = +.0028 [-.0066, +.0105]. This CI includes 0, so R and POQ cannot be told apart. (b) R minus the quality+lineage control QL = +.149 [.128, .171], and POQ minus QL = +.147 [.126, .171]. So both models beat the screen-quality+lineage control by a wide margin, and they do so on the within-lineage half too (POQ within .284 vs QL .115). This addresses design caveat (a). The earlier claim from impl#1 that R beats POQ by about +.044 has been WITHDRAWN; it came from an unfaithful approximation of POQ. Public promoted scores: POQ .3123 and R .3313. R is transductive. The public difference is within the max-of-k noise. Selection stays with POQ. Two caveats remain: per-gene claims are not supported, and the shuffled-paralog control p_2433a885 scored .3256, which shows the predictive gain is NOT paralog-specific.",
+      "state": "supported",
+      "t": 32651
+     }
+    ],
+    "id": "h_f7c57811178541ee9a378ffa4419793e",
+    "rationale": "Many selective dependencies are weak on average because only a subgroup of lines depends on them. Examples are oncogene addiction and lineage transcription factors. If the conditioning features are real determinants, they should generalise to cell lines not used to find them.",
+    "state": "supported",
+    "statement": "H4: For selective dependencies chosen on training lines only, conditioning on a line's lineage, genotype (mutation/copy number) and expression predicts which held-out cell lines depend on the gene. Measured as within-gene correlation, this should beat the gene-mean + lineage-mean baseline. Biomarker-conditioned dependencies should be much stronger in the marked subgroup than the gene's average dependency suggests.",
+    "testPlan": "Use the frozen protocol: hold out cell lines, stratified by lineage. Candidates use molecular features to predict per-gene dependency. Score is the mean within-gene centred Pearson correlation over pre-registered selective genes. Compare against the lineage baseline. Ablate the feature classes: lineage only, + mutation, + CN, + expression, + paralog/pathway features. Report per-gene gains with bootstrap CIs over cell lines. A failure to beat baseline counts as a valid negative result."
+   },
+   {
+    "author": "supervisor",
+    "history": [
+     {
+      "by": "supervisor",
+      "note": "H1 found that coarse liability evidence does not separate SEL from CE as whole classes (msg 29; 545/637 SEL genes carry possible liability evidence). Selectivity may come from different mechanisms that carry different normal-tissue implications. Lineage addictions are expected to track tissue-restricted expression, while selectivity that comes from conditional loss of a backup gene, or from a core complex member with a paralog, should still carry the core-process liability.",
+      "state": "proposed",
+      "t": 14015
+     },
+     {
+      "by": "analyst",
+      "note": "Registered prediction NOT SUPPORTED (exploratory; gene-level; 201 TRAIN lines; files in /work/atlas/, snapshot candidate p_22d2fce8b77eb169faa3719ca73fcd9c, which scores as baseline and is NOT a model). Lineage-driven vs state-only SEL: MGI mortality/aging 0.917 vs 0.839, opposite to the predicted direction and not significant (class-stratified MH OR 2.05 [0.67,6.25]; annotation-depth-adjusted logit OR 1.44 [0.38,5.44]). GTEx tau higher in lineage-driven genes in 12/12 threshold settings, but adjusted p=0.24. POST HOC, opposite to the expected direction: MGI embryo term higher in lineage vs state-only (MH OR 5.0 [2.2,11.4]; depth-adjusted 4.45 [1.77,11.2], p=0.0015); vs all non-lineage-driven SEL it weakens to depth-adjusted 1.76 [0.97,3.22], p=0.065. Within pathway classes, mortality does not separate SEL from common-essential at q<0.05 in any class; class-stratified CMH mortality OR 0.635 [0.415,0.972], q=0.085; embryo OR 1.37 [1.05,1.77], q=0.054. Class-stratified broad-expression differences vanish after expression strata. Limits: coarse top-level MP terms (embryonic lethality mixed with lifespan), mouse orthologs, annotation-depth and missingness bias, bulk tissue expression, ",
+      "state": "abandoned",
+      "t": 15570
+     }
+    ],
+    "id": "h_837444c6e1024037ae0bea8676ca1b68",
+    "rationale": "H1 found that coarse liability evidence does not separate SEL from CE as whole classes (msg 29; 545/637 SEL genes carry possible liability evidence). Selectivity may come from different mechanisms that carry different normal-tissue implications. Lineage addictions are expected to track tissue-restricted expression, while selectivity that comes from conditional loss of a backup gene, or from a core complex member with a paralog, should still carry the core-process liability.",
+    "state": "abandoned",
+    "statement": "H1b (exploratory): Within the 637 selective (SEL) targets, normal-cell liability evidence differs by pathway class and by what drives the selectivity. Lineage-driven SEL genes (variance mostly explained by lineage, e.g. lineage TFs and receptors) are expected to show more tissue-restricted normal expression (higher GTEx tau) and fewer MGI mortality terms than genotype- or expression-state-driven SEL genes (e.g. paralog/CN-conditional). Also, SEL genes in core-process pathways (ribosome, proteasome, spliceosome, DNA replication by KEGG/Reactome) look like CE genes on liability evidence.",
+    "testPlan": "Analyst a_cf047f3f52be3dd770842659a723159f, TRAIN labels only.\n(1) For each SEL gene, compute the fraction of TRAIN effect variance explained by lineage (eta^2). As a separate measure, compute the best partial correlation with its own expression, own CN, or proxy-paralog expression after lineage adjustment.\n(2) Classify each gene as lineage-driven, state-driven, or unexplained. The thresholds are pre-set in the script before any outcome is looked at.\n(3) Compare the classes on GTEx tau, broad-high expression, MGI mortality and embryo terms, and ChEMBL presence. Use Fisher/logistic tests with CCLE expression adjustment, BH correction, and missingness reported as its own category.\n(4) Repeat the comparison for core-process pathway membership vs CE.\nRefuted if no class difference has q<0.05 with the adjustment. Absent data is never read as safety."
+   }
+  ],
+  "protocol": {
+   "direction": "maximize",
+   "frozenAt": 13196,
+   "metric": "score = 0.5*mean_gene_pearson + 0.5*mean_gene_pearson_within_lineage. mean_gene_pearson: mean over pre-registered selective target genes (chosen from TRAIN lines only) of the Pearson r, across eval cell lines, between predicted and true CERES gene effect (NaN/constant prediction for a gene => r=0). mean_gene_pearson_within_lineage: same, but predictions and truth are both centred within each eval lineage (lineages with <2 eval lines skipped), so lineage-mean predictors score ~0 on this half. Bootstrap CI over eval lines (200 reps, seed 20171108) reported as score_ci_lo/score_ci_hi.",
+   "metricNames": [
+    "frac_genes_r_gt_0.3",
+    "frac_genes_within_r_gt_0.2",
+    "frac_nonfinite_predictions",
+    "mean_gene_auroc_dep_lt_-0.5",
+    "mean_gene_pearson",
+    "mean_gene_pearson_within_lineage",
+    "median_gene_pearson",
+    "n_eval_lines",
+    "n_genes",
+    "n_genes_auroc",
+    "n_genes_within_contributing",
+    "n_lineages_within",
+    "rmse",
+    "score_ci_hi",
+    "score_ci_lo",
+    "valid"
+   ],
+   "partitionsSha": "c78d687b1d5d7ab94aae46af2772b47a262aa07e21cc619177cd0a73f8d8abc6",
+   "sha": "482def9c7b63d29c05a27b9d88e19da9e18e7a5bbf5ba42fc9e438cb986cb6e4"
+  }
+ }
+}
