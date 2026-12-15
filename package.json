@@ -10,7 +10,8 @@
     "db:migrate": "node --env-file-if-exists=.env server/migrate.js",
     "autoresearch": "node cli/autoresearch.js",
     "demo:export": "node --env-file-if-exists=.env cli/demo-export.js",
-    "build:demo": "vite build --config vite.demo.config.js"
+    "build:demo": "vite build --config vite.demo.config.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@emotion/react": "^11.11.1",
@@ -19,6 +20,7 @@
     "@fortawesome/free-solid-svg-icons": "^6.5.0",
     "@fortawesome/react-fontawesome": "^0.2.0",
     "@mui/material": "^5.14.2",
+    "driver.js": "1.14.0",
     "framer-motion": "^10.12.16",
     "katex": "0.19.1",
     "pg": "^8.23.1",

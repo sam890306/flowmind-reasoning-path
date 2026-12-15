@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSim, act, boot, watchCampaign, agentUp, ago, DEMO, DEMO_WHY } from './store'
 import { Icon, Pill, Avatar } from './ui'
@@ -8,6 +8,9 @@ import Fleet from './Fleet'
 import Campaign from './Campaign'
 import Results from './Results'
 import { Access, Usage } from './Admin'
+import { HelpMenu, Welcome } from './tours/onboarding'
+
+const Manual = lazy(() => import('./Manual')) // its own chunk: the manual's pages load when it is first opened
 
 const NAV = [
   ['fleet', 'Campaigns', 'fleet'],
@@ -68,7 +71,8 @@ export default function App() {
   const go = (r) => { location.hash = r; setRoute(r); window.scrollTo(0, 0) }
   const camp = route.startsWith('c-') ? s.campaigns.find((c) => 'c-' + c.id === route) : null
   const res = route.startsWith('r-') ? s.campaigns.find((c) => 'r-' + c.id === route) : null
-  const section = camp ? 'fleet' : res ? 'results' : NAV.some((n) => n[0] === route) ? route : 'fleet'
+  const manual = route === 'manual' || route.startsWith('manual/')
+  const section = manual ? 'manual' : camp ? 'fleet' : res ? 'results' : NAV.some((n) => n[0] === route) ? route : 'fleet'
   const running = s.campaigns.filter((c) => c.live).length
   const asks = s.campaigns.reduce((a, c) => a + (c.live ? c.questions.filter((q) => !q.answer).length : 0), 0)
   const asksResearchOnly = s.campaigns.filter((c) => c.live && c.questions.some((q) => !q.answer)).every(isResearch)
@@ -83,7 +87,7 @@ export default function App() {
           <span className="logo"><i /><i /><i /></span>
           <span className="brand-t">AutoResearch<small>{s.lab.name}</small></span>
         </a>
-        <div className="rail-nav">
+        <div className="rail-nav" data-tour="nav-sections">
           {NAV.map(([k, label, icon]) => (
             <button key={k} type="button" className={`rail-i${section === k ? ' on' : ''}`} onClick={() => go(k)} aria-current={section === k ? 'page' : undefined}>
               <Icon n={icon} s={18} /><span>{label}</span>
@@ -91,6 +95,7 @@ export default function App() {
               {k === 'access' && s.role === 'operator' && s.enrollments.length > 0 && <b className="count warn">{s.enrollments.length}</b>}
             </button>
           ))}
+          <HelpMenu go={go} />
         </div>
         <div className="rail-foot">
           <div className="host" title={DEMO ? 'A frozen snapshot: no agent service is connected' : s.agentSeenAt ? `Last contact ${new Date(s.agentSeenAt).toLocaleString()}` : 'The agent service has not connected to this console yet'}>
@@ -118,11 +123,14 @@ export default function App() {
             {camp ? <Campaign c={camp} go={go} />
               : section === 'fleet' ? <Fleet go={go} />
               : section === 'results' ? <Results go={go} pick={res} />
+              : section === 'manual' ? <Suspense fallback={<p className="muted">Loading the manual…</p>}><Manual route={route} /></Suspense>
               : section === 'usage' ? <Usage go={go} />
               : <Access />}
           </motion.main>
         </AnimatePresence>
       </div>
+
+      <Welcome go={go} />
 
       <AnimatePresence>
         {s.toast && (
