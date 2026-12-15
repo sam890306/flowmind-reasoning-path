@@ -1,10 +1,14 @@
 // Agent → console. One idempotent batch endpoint plus the command queue the agent polls.
 import { tx, q, bump } from './db.js'
 import { HttpError } from './auth.js'
+import { mergeResearch, isoDate } from './research.js'
 
 export const PHASES = ['create', 'provision', 'setup', 'research', 'finalize', 'verify', 'delivered']
 const STAGES = ['idea', 'plan', 'implement', 'screen', 'promote', 'kept', 'discarded']
 const TIMED = ['plan', 'implement', 'screen', 'promote']
+export const FATES = ['NO_GAIN', 'REGRESSION', 'CORRECTNESS', 'CONSTRAINT', 'TIMEOUT', 'BUILD', 'EVALUATOR', 'BUDGET', 'NOT_REPRODUCED', 'CUT']
+// State fields whose column accepts NULL. For every other field a null means "not sent": the stored value (or the column default) stays.
+const NULLABLE = new Set(['slot', 'stopWhy', 'evalSha', 'verified', 'patch', 'report'])
 const str = (v, max = 4000) => (v == null ? null : String(v).slice(0, max))
 const num = (v) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v))
 
@@ -52,7 +56,22 @@ export async function applyBatch(auth, body) {
     /* campaign state */
     const sets = [], vals = [id]
     const set = (col, v) => { vals.push(v); sets.push(`${col} = $${vals.length}`) }
-    for (const [k, [col, coerce]] of Object.entries(STATE_COLS)) if (state[k] !== undefined) set(col, coerce(state[k]))
+    if (state.metric != null && (typeof state.metric !== 'object' || Array.isArray(state.metric))) throw new HttpError(400, 'state.metric must be an object like { "label": "…", "unit": "×", "baseline": 1, "dir": "up", "digits": 2 }')
+    for (const [k, [col, coerce]] of Object.entries(STATE_COLS)) {
+      if (state[k] === undefined) continue
+      const v = state[k] === null ? null : coerce(state[k])
+      if (v == null && !NULLABLE.has(k)) continue // e.g. "cap": null on a new campaign keeps the default instead of failing the insert
+      set(col, v)
+    }
+
+    /* open research: one optional document, shallow-merged; real start / delivery times for back-filled runs */
+    let deliveredAt = null
+    if (state.research != null) {
+      const research = mergeResearch(c.research, state.research)
+      set('research', JSON.stringify(research))
+      if (state.research.startedAt != null) set('created_at', research.startedAt)
+      if (state.research.deliveredAt != null) { deliveredAt = research.deliveredAt; set('delivered_at', deliveredAt) }
+    }
     if (state.status !== undefined) {
       if (!['running', 'failed', 'cancelled'].includes(state.status)) throw new HttpError(400, 'state.status must be running, failed or cancelled')
       set('status', state.status)
@@ -61,7 +80,7 @@ export async function applyBatch(auth, body) {
       if (!PHASES.includes(state.phase)) throw new HttpError(400, `state.phase must be one of ${PHASES.join(', ')}`)
       set('phase', state.phase)
       if (state.phase !== c.phase && state.phaseProgress === undefined) set('phase_progress', 0)
-      if (state.phase === 'delivered' && c.phase !== 'delivered') sets.push('delivered_at = now()')
+      if (state.phase === 'delivered' && c.phase !== 'delivered' && !deliveredAt && !c.research?.deliveredAt) sets.push('delivered_at = now()')
     }
     if (state.best !== undefined) { set('best', num(state.best) ?? 0); sets.push('best_reported = true') }
     const phase = state.phase ?? c.phase, status = state.status ?? c.status
@@ -82,6 +101,10 @@ export async function applyBatch(auth, body) {
       if (!n) {
         n = Number(/(\d+)$/.exec(hid)?.[1])
         if (!n) n = (await run('select count(*)::int as k from hypotheses where campaign_id = $1', [id]))[0].k + 1
+      }
+      if (h.fate != null) {
+        h.fate = String(h.fate).trim().toUpperCase().replace(/[^A-Z0-9]+/g, '_')
+        if (!FATES.includes(h.fate)) throw new HttpError(400, `hypothesis ${hid}: fate must be one of ${FATES.join(', ')}`)
       }
       const doc = {
         id: hid, n, parent: null, title: hid, why: '', plan: [], files: [], stage: 'idea', progress: 0, cost: 0,
@@ -160,9 +183,10 @@ export async function applyBatch(auth, body) {
       const callId = str(u.id, 80)
       if (!callId) throw new HttpError(400, 'every usage row needs a unique "id" (the proxy call id)')
       const usd = num(u.usd) ?? 0, status = num(u.status) ?? 200, role = str(u.role, 40) || 'agent2'
+      const at = u.at == null ? null : isoDate(u.at, `usage ${callId}: "at"`) // when the call really happened; defaults to now
       const r = await run(
-        `insert into usage (campaign_id, call_id, owner_id, role, hyp, tokens, usd, status) values ($1,$2,$3,$4,$5,$6,$7,$8) on conflict do nothing returning call_id`,
-        [id, callId, c.owner_id, role, str(u.hyp, 40), num(u.tokens) ?? 0, usd, status])
+        `insert into usage (campaign_id, call_id, owner_id, role, hyp, tokens, usd, status, at) values ($1,$2,$3,$4,$5,$6,$7,$8, least(coalesce($9::timestamptz, now()), now())) on conflict do nothing returning call_id`,
+        [id, callId, c.owner_id, role, str(u.hyp, 40), num(u.tokens) ?? 0, usd, status, at])
       if (!r.length) continue
       counts.usage++
       if (status !== 200) continue

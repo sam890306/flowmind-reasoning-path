@@ -1,6 +1,7 @@
 // Read side: everything the console renders, shaped per role.
 import { q } from './db.js'
 import { HttpError } from './auth.js'
+import { RESEARCH_HEAVY } from './research.js'
 
 const pubUser = (u, used, full) => ({
   id: u.id, name: u.name, handle: u.handle, role: u.role, picture: u.picture,
@@ -12,12 +13,20 @@ const pubCampaign = (c) => ({
   cap: c.cap_usd, clockH: c.clock_h, slot: c.slot, par: c.par, phase: c.phase, phaseProgress: c.phase_progress, status: c.status, paused: c.paused,
   activity: c.activity, stopWhy: c.stop_why, evalSha: c.eval_sha, elapsed: c.elapsed_s, best: c.best, screenTotal: c.screen_total, verified: c.verified,
   spend: c.spend, series: c.series, hasPatch: c.has_patch, hasReport: c.has_report, createdAt: c.created_at, updatedAt: c.updated_at, deliveredAt: c.delivered_at,
-  hypotheses: [], questions: [], pendingCommands: 0,
+  research: c.research, hypotheses: [], questions: [], pendingCommands: 0,
 })
 
 const CAMP_COLS = `id, owner_id, name, repo, sha, goal, metric, node, job, gpus, cap_usd, clock_h, slot, par, phase, phase_progress, status, paused,
   activity, stop_why, eval_sha, elapsed_s, best, screen_total, verified, spend, series, created_at, updated_at, delivered_at,
-  patch is not null as has_patch, report is not null as has_report`
+  patch is not null as has_patch, report is not null as has_report,
+  case when research is null then null else (research - '{${RESEARCH_HEAVY.join(',')}}'::text[]) || jsonb_build_object(
+    'protocolSha', research->'protocol'->'sha',
+    'counts', jsonb_build_object(
+      'ledger', jsonb_array_length(coalesce(research->'ledger', '[]')), 'agents', jsonb_array_length(coalesce(research->'agents', '[]')),
+      'caveats', jsonb_array_length(coalesce(research->'caveats', '[]')), 'figures', jsonb_array_length(coalesce(research->'figures', '[]')),
+      'artifacts', jsonb_array_length(coalesce(research->'artifacts', '[]')),
+      'problems', jsonb_array_length(coalesce(research->'review'->'problems', '[]')), 'open', research->'review'->'open',
+      'reviewed', research ? 'review', 'protocol', research ? 'protocol')) end as research`
 
 export async function labInfo() {
   const [lab] = await q('select * from lab where id = 1')
@@ -51,6 +60,7 @@ export async function buildState(user, sinceVersion) {
   const usage = (await q(
     `select call_id, campaign_id, role, tokens, usd, status, at from usage where ($1::boolean or owner_id = $2) order by at desc limit 40`, [op, user.id]))
     .map((l) => ({ id: l.call_id, campaign: l.campaign_id, role: l.role, tokens: l.tokens, usd: l.usd, status: l.status, at: l.at }))
+  const [{ s: monthSpend }] = await q(`select coalesce(sum(usd), 0) as s from usage where status = 200 and at >= date_trunc('month', now())`)
   const [{ k: refusedCalls }] = await q(`select count(*)::int as k from usage where status <> 200 and at >= date_trunc('month', now()) and ($1::boolean or owner_id = $2)`, [op, user.id])
 
   const tokens = (await q(
@@ -64,14 +74,14 @@ export async function buildState(user, sinceVersion) {
     users: users.map((u) => pubUser(u, used[u.id], full || u.id === user.id)),
     enrollments: op ? (await q(`select * from users where role = 'pending' and status = 'active' order by created_at`))
       .map((u) => ({ id: u.id, name: u.name, email: u.email, handle: u.handle, node: u.node, asked: u.asked, at: u.created_at })) : [],
-    slots, campaigns, usage, refusedCalls, tokens,
+    slots, campaigns, usage, refusedCalls, monthSpend, tokens,
     audit: op ? (await q('select id, who, text, campaign_id, at from audit order by id desc limit 80')).map((a) => ({ id: a.id, who: a.who, text: a.text, campaign: a.campaign_id, at: a.at })) : [],
     mine: [...mine],
   }
 }
 
 export async function campaignDetail(id) {
-  const [c] = await q('select id, left(patch, 20000) as excerpt, length(patch) as patch_len, report from campaigns where id = $1', [id])
+  const [c] = await q('select id, left(patch, 20000) as excerpt, length(patch) as patch_len, report, research from campaigns where id = $1', [id])
   if (!c) throw new HttpError(404, 'No such campaign')
   const [events, logs] = await Promise.all([
     q(`select seq, t, src, kind, text, hyp from (select * from events where campaign_id = $1 order by seq desc limit 500) e order by seq`, [id]),
@@ -82,6 +92,7 @@ export async function campaignDetail(id) {
   return {
     id, events: events.map((e) => ({ id: e.seq, t: e.t, src: e.src, kind: e.kind, text: e.text, hyp: e.hyp })),
     logs: byHyp, patchExcerpt: c.excerpt, patchTruncated: c.patch_len > 20000, report: c.report,
+    research: c.research ? Object.fromEntries(RESEARCH_HEAVY.filter((k) => c.research[k] != null).map((k) => [k, c.research[k]])) : null,
   }
 }
 

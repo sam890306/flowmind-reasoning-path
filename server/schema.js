@@ -1,6 +1,6 @@
 // Postgres schema. Applied idempotently on cold start (see db.js) and by `npm run db:migrate`.
 // Bump SCHEMA_VERSION whenever a statement is added so running instances re-apply.
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 export const SCHEMA = `
 create table if not exists lab (
@@ -81,6 +81,8 @@ create table if not exists campaigns (
   delivered_at timestamptz
 );
 create index if not exists campaigns_owner on campaigns(owner_id);
+-- v2: what an open-research backend adds (state.research). Null for a code-optimisation campaign.
+alter table campaigns add column if not exists research jsonb;
 
 create table if not exists hypotheses (
   campaign_id text not null references campaigns(id) on delete cascade,
