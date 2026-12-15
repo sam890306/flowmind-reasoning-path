@@ -145,7 +145,9 @@ export default function Fleet({ go }) {
       <div className="head">
         <div data-tour="fleet-head">
           <h1>Campaigns</h1>
-          <p className="sub">Each campaign is one persistent agent working one repo toward one metric, on its owner's compute.</p>
+          <p className="sub">{anyResearch
+            ? 'Each campaign is one question asked of one set of materials, with a budget and a clock. Agents design the test, do the research, and report what the test found.'
+            : "Each campaign is one persistent agent working one repo toward one metric, on its owner's compute."}</p>
         </div>
         <div className="head-a">
           <TourButton pageKey="fleet_v1" />
