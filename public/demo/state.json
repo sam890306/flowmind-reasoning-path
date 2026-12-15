@@ -3,6 +3,573 @@
  "campaigns": [
   {
    "activity": "Delivered: verdict better",
+   "best": 0.008418,
+   "cap": 150,
+   "clockH": 2.33,
+   "createdAt": "2026-12-15T20:58:26.000Z",
+   "deliveredAt": "2026-12-15T23:18:24.000Z",
+   "elapsed": 8397,
+   "evalSha": "2431bb39152eafc77219d00ba4a338a59ea24151f69fab3773dc11e808bc00da",
+   "goal": "THIS IS ONE ROUND OF A CONTINUING PROGRAMME. The standing question and the standing rules are below and do not change from round to round. What changes is up to you.\n\n/materials/prior_round holds what the previous round left. Read ROUND.md there first: the runtime wrote it, and it says how that round ended, what each directory holds and how to read it. Then read outcome/result.json, the protocol, the candidates and the ledger, and outcome/NEXT_ROUND.md if it is there: that is the previous round's own proposal for this one, written by an agent, to be checked like everything else. Nobody has told you what that round taught or what this one should do differently: work that out from the record, check it, and register before the freeze what you are changing and why. If the best next step is to test the previous round's verdict again rather than to try something new, say so and do that.\n\nThis round must end with a verdict its own registered test supports: 'better', 'worse', or a 'no evidence' whose interval excludes the smallest improvement that matters. Before the freeze register three numbers with the test you will use: the smallest improvement that matters and why; the probability of detecting it; and the effect you EXPECT on held-out data after discounting your development estimate for selection, with the probability of a 'better' verdict at that effect. If that probability is below 50%, either find data or an endpoint where it is higher, or design the round so that 'no evidence' is itself informative, and register the interval width that makes it so.\n\nWHAT IS ALREADY SPENT\n\nHeld-out data can be used once. The previous round's held-out partition is spent; ROUND.md says so and prior_round/protocol defines it. ROUND.md also lists the earlier rounds whose protocols are under prior_round/history/, and what each of those held out is spent too. Your materials do not carry every earlier round, so take these as given as well:\n  - No gene pair measured in round 12's source screen (prior_round/data/thompson2021) or round 13's (prior_round/data/scoutB/shen2017), in any cell line, may be in your candidate pool or your held-out set. They may be development data if you say so.\n  - Round 18 is not in your materials. It scored held-out weak-single pairs from the Jurkat arm of the Horlbeck 2018 CRISPRi screen (GEO GSE116198) under a pair-level split of its own. A weak-single Jurkat pair of that screen may be in a new held-out set only if you can show from files you hold that round 18 did not score it; otherwise treat it as spent.\nIf you need a source that is not in /materials, fetch it: task_contract.data_sources says what may be requested. If no source gives a usable pool, that is this round's answer: deliver what you searched and the counts.\n\nTHE QUESTION\n\nIn one cancer context you choose and name, take unordered gene pairs where BOTH single perturbations have a weak measured effect, and which never appeared in your development data. Does your method rank the experimentally positive combinations higher than a frozen no-interaction baseline built from the two single effects alone?\n\nThe single primary endpoint is the difference in ranking quality over the WHOLE held-out pool, method minus baseline. Choose one measure, for example the area under the ROC curve or average precision, fix it before the freeze, and do not change it afterwards. Hits in the top 20, the number of combinations a wet lab would test, are reported beside it as secondary description. They carry no significance claim.\n\nPAIRS THAT SHARE A GENE ARE NOT INDEPENDENT\n\nA screen of a few hundred genes gives many thousands of pairs, but each gene is in hundreds of them. A test that treats pairs as independent will call noise significant. Use a paired test, and an uncertainty, that respect shared genes, and show on development data that the test rejects about 5% of the time when there is no difference. Say how many genes, not only how many pairs, the result rests on. Say also whether t",
+   "gpus": 0,
+   "hasPatch": true,
+   "hasReport": true,
+   "hypotheses": [
+    {
+     "commit": "6bc7401",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-001",
+     "marks": {
+      "end": 8397,
+      "idea": 3036,
+      "screen": 3038
+     },
+     "n": 1,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [
+       [
+        "screening",
+        "0.01469"
+       ]
+      ],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": 0.014686,
+     "stage": "discarded",
+     "title": "Candidate p_6bc7401e by a_1ec88c76",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_1ec88c76"
+     }
+    },
+    {
+     "commit": "56cbe6c",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-002",
+     "marks": {
+      "end": 8397,
+      "idea": 3126,
+      "screen": 3129
+     },
+     "n": 2,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [
+       [
+        "screening",
+        "6.985e-05"
+       ]
+      ],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": 0.00007,
+     "stage": "discarded",
+     "title": "Candidate p_56cbe6cc by a_46494c0f",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_46494c0f"
+     }
+    },
+    {
+     "commit": "1e39619",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-003",
+     "marks": {
+      "end": 8397,
+      "idea": 3200
+     },
+     "n": 3,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_1e39619d by a_46494c0f",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_46494c0f"
+     }
+    },
+    {
+     "commit": "12d442b",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-004",
+     "marks": {
+      "end": 8397,
+      "idea": 3253
+     },
+     "n": 4,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_12d442b4 by a_1ec88c76",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_1ec88c76"
+     }
+    },
+    {
+     "commit": "b7cee64",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-005",
+     "marks": {
+      "end": 8397,
+      "idea": 3599
+     },
+     "n": 5,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_b7cee643 by a_46494c0f",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_46494c0f"
+     }
+    },
+    {
+     "commit": "cc7ea9a",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-006",
+     "marks": {
+      "end": 8397,
+      "idea": 3722,
+      "promote": 3951,
+      "screen": 3724
+     },
+     "n": 6,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": 0.012067,
+     "rejection": {
+      "at": "promote",
+      "evidence": [
+       [
+        "screening",
+        "0.01207"
+       ],
+       [
+        "promoted",
+        "0.01207"
+       ]
+      ],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": 0.012067,
+     "stage": "discarded",
+     "title": "Candidate p_cc7ea9a3 by a_1ec88c76",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_1ec88c76"
+     }
+    },
+    {
+     "commit": "8a9b28f",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-007",
+     "marks": {
+      "end": 8397,
+      "idea": 3825
+     },
+     "n": 7,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_8a9b28f0 by a_51a7e1df",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_51a7e1df"
+     }
+    },
+    {
+     "commit": "4a186d1",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-008",
+     "marks": {
+      "end": 8397,
+      "idea": 4001
+     },
+     "n": 8,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_4a186d16 by a_1ec88c76",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_1ec88c76"
+     }
+    },
+    {
+     "commit": "3aca486",
+     "cost": 0,
+     "fate": null,
+     "files": [],
+     "id": "H-009",
+     "marks": {
+      "end": 8397,
+      "idea": 4412,
+      "promote": 4659,
+      "screen": 4415
+     },
+     "n": 9,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": 0.008418,
+     "rejection": null,
+     "screen": 0.008418,
+     "stage": "kept",
+     "title": "Candidate p_3aca4867 by a_1ec88c76",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_1ec88c76"
+     }
+    },
+    {
+     "commit": "8e363ff",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-010",
+     "marks": {
+      "end": 8397,
+      "idea": 4581
+     },
+     "n": 10,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_8e363ffd by a_1ec88c76",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_1ec88c76"
+     }
+    },
+    {
+     "commit": "9762a2e",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-011",
+     "marks": {
+      "end": 8397,
+      "idea": 4582
+     },
+     "n": 11,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_9762a2ee by a_51a7e1df",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_51a7e1df"
+     }
+    },
+    {
+     "commit": "d3019f9",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-012",
+     "marks": {
+      "end": 8397,
+      "idea": 4922
+     },
+     "n": 12,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_d3019f9e by a_70db507b",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_70db507b"
+     }
+    },
+    {
+     "commit": "f88552a",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-013",
+     "marks": {
+      "end": 8397,
+      "idea": 4974
+     },
+     "n": 13,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_f88552a2 by a_51a7e1df",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_51a7e1df"
+     }
+    },
+    {
+     "commit": "4c4eb47",
+     "cost": 0,
+     "fate": "CUT",
+     "files": [],
+     "id": "H-014",
+     "marks": {
+      "end": 8397,
+      "idea": 5528
+     },
+     "n": 14,
+     "parent": null,
+     "plan": [],
+     "progress": 1,
+     "promoted": null,
+     "rejection": {
+      "at": "screen",
+      "evidence": [],
+      "lesson": null,
+      "summary": "Not the candidate selected for the held-out verification."
+     },
+     "screen": null,
+     "stage": "discarded",
+     "title": "Candidate p_4c4eb47e by a_70db507b",
+     "why": "Candidate snapshot published by a research agent; scores are on public data.",
+     "workers": {
+      "implement": "a_70db507b"
+     }
+    }
+   ],
+   "id": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "job": "ClaudeCliProvider",
+   "metric": {
+    "baseline": 0,
+    "digits": 3,
+    "dir": "up",
+    "label": "score = AUROC (absolute change)",
+    "unit": ""
+   },
+   "name": "run22 · oncology_round22 · 2e4b",
+   "node": "DockerSandbox",
+   "owner": "demo",
+   "par": 3,
+   "paused": false,
+   "pendingCommands": 0,
+   "phase": "delivered",
+   "phaseProgress": 1,
+   "questions": [],
+   "repo": "materials: oncology_round22",
+   "research": {
+    "backends": {
+     "agent": "ClaudeCliProvider",
+     "execution": "DockerSandbox"
+    },
+    "baseline": 0,
+    "comparedAgainst": "selected",
+    "counts": {
+     "agents": 10,
+     "artifacts": 17,
+     "benchmark": true,
+     "caveats": 1,
+     "figures": 4,
+     "ledger": 6,
+     "measurements": 10,
+     "open": 0,
+     "problems": 10,
+     "protocol": true,
+     "reviewed": true
+    },
+    "deliveredAt": "2026-12-15T23:18:24.000Z",
+    "headline": {
+     "baseline": 0,
+     "direction": "maximize",
+     "heldout": {
+      "ap_baseline": 0.5103132305716016,
+      "ap_method": 0.5383008773748607,
+      "asymmetry_max": 0,
+      "asymmetry_mean": 0,
+      "auroc_baseline": 0.8850749087246632,
+      "auroc_method": 0.8959248709555584,
+      "boot_frac_le_zero": 0,
+      "ci_excludes_sesoi": 1,
+      "delta_ap": 0.027987646803259048,
+      "delta_auroc": 0.010849962230895183,
+      "delta_boot_sd": 0.0027118554600207767,
+      "delta_ci_hi": 0.01645370066524572,
+      "delta_ci_lo": 0.006102077232844621,
+      "frac_rows_scored": 1,
+      "n_genes": 147,
+      "n_pairs": 3756,
+      "n_positives": 376,
+      "n_rows_expected": 7512,
+      "prevalence": 0.10010649627263046,
+      "sesoi": 0.02,
+      "top20_hits_baseline": 18,
+      "top20_hits_method": 19
+     },
+     "score": 0.010849962230895183
+    },
+    "kind": "open_research",
+    "materials": {
+     "digest": "b01e1fbf3ebbaba2339f1f29103de1acff739431dd4e1517c04057ab37f3560a",
+     "name": "oncology_round22"
+    },
+    "protocolSha": "2431bb39152eafc77219d00ba4a338a59ea24151f69fab3773dc11e808bc00da",
+    "round": {
+     "lineage": [
+      "c-cb10ae83311e4f0890192cf35ecac3b9",
+      "c-4e1dbab55c6a4b24b96d375c6d314259",
+      "c-133bd590af4e42d2b3e7abcda6d5d20b",
+      "c-b2e10e7eaa8f445fae2c978ec08ad1c8",
+      "c-c78b747c0acd40d1b473e57ff48ba5cc",
+      "c-37ecddd21ffc462ca0f8aa5c208f379e",
+      "c-1fb28abe47c84e1996cbe0979e370fd7",
+      "c-e5fca814737e4cf5b971ba6b997c85c2"
+     ],
+     "previous": "c-d884b698017a417fbb0a7acd6466385d"
+    },
+    "score": 0.010849962230895183,
+    "spend": {
+     "held": 0,
+     "settled": 73.649377,
+     "unknownAtCeiling": 1
+    },
+    "startedAt": "2026-12-15T20:58:26.000Z",
+    "verdict": "better"
+   },
+   "screenTotal": 0.008418000000000037,
+   "series": [
+    {
+     "best": 0,
+     "t": 8397
+    },
+    {
+     "best": 0.008418,
+     "t": 8397
+    }
+   ],
+   "sha": "2431bb39152e",
+   "slot": null,
+   "spend": {
+    "agent2": 0,
+    "analyst": 17.728454500000005,
+    "designer": 8.188494499999997,
+    "implementer": 11.807543500000003,
+    "planner": 0,
+    "referee": 4.1095485,
+    "reviewer": 14.428007000000004,
+    "supervisor": 9.7995225,
+    "writer": 7.587603499999998
+   },
+   "status": "running",
+   "stopWhy": "ROUND 22 DELIVERY.",
+   "updatedAt": "2026-12-15T23:19:17.410Z",
+   "verified": 0.01085
+  },
+  {
+   "activity": "Delivered: verdict better",
    "best": 0.01834,
    "cap": 300,
    "clockH": 6.35,
@@ -963,6 +1530,7 @@
       "c-1fb28abe47c84e1996cbe0979e370fd7",
       "c-e5fca814737e4cf5b971ba6b997c85c2"
      ],
+     "next": "c-2e4be3bff69e4e548e1f977317d7ecc4",
      "previous": "c-cb10ae83311e4f0890192cf35ecac3b9"
     },
     "score": 0.018712808343948385,
@@ -1000,7 +1568,7 @@
    },
    "status": "running",
    "stopWhy": "ROUND 21 COMPLETE - finalizing with p_bb4ccff84c42fb53de2bf42622ac1db5 selected (public screen AND independent promotion both +0.01833957175558243, verdict BETTER against the frozen additive baseline p_17387ed1bc033073cb",
-   "updatedAt": "2026-12-15T18:29:09.129Z",
+   "updatedAt": "2026-12-15T23:19:13.507Z",
    "verified": 0.018713
   },
   {
@@ -1648,7 +2216,7 @@
    },
    "status": "running",
    "stopWhy": "ROUND 20 IS ANSWERED AND READY FOR ITS ONE VERIFICATION.",
-   "updatedAt": "2026-12-15T18:29:08.261Z",
+   "updatedAt": "2026-12-15T23:19:13.084Z",
    "verified": 0.156474
   },
   {
@@ -2191,7 +2759,7 @@
    },
    "status": "running",
    "stopWhy": "ROUND 19 DELIVERS A NO-EVIDENCE VERDICT WHOSE ONE-SIDED INTERVAL EXCLUDES THE REGISTERED IMPROVEMENT THAT MATTERS.",
-   "updatedAt": "2026-12-15T18:29:07.337Z",
+   "updatedAt": "2026-12-15T23:19:12.402Z",
    "verified": 0.001039
   },
   {
@@ -2802,7 +3370,7 @@
    },
    "status": "running",
    "stopWhy": "ROUND 18 IS READY FOR ITS ONE VERIFICATION.",
-   "updatedAt": "2026-12-15T18:29:07.010Z",
+   "updatedAt": "2026-12-15T23:19:12.121Z",
    "verified": 0.046226
   },
   {
@@ -3761,7 +4329,7 @@
    },
    "status": "running",
    "stopWhy": "ROUND 17 DELIVERY.",
-   "updatedAt": "2026-12-15T18:29:06.624Z",
+   "updatedAt": "2026-12-15T23:19:11.792Z",
    "verified": 0.020603
   },
   {
@@ -4169,7 +4737,7 @@
    },
    "status": "running",
    "stopWhy": "RUN 13 DELIVERY: 'the evidence does not support an answer', registered BEFORE the freeze.",
-   "updatedAt": "2026-12-15T18:29:06.162Z",
+   "updatedAt": "2026-12-15T23:19:11.438Z",
    "verified": 0
   },
   {
@@ -6187,7 +6755,7 @@
    },
    "status": "running",
    "stopWhy": "Finalizing round 12.",
-   "updatedAt": "2026-12-15T18:29:05.917Z",
+   "updatedAt": "2026-12-15T23:19:11.235Z",
    "verified": 0.2
   },
   {
@@ -9188,7 +9756,7 @@
    },
    "status": "running",
    "stopWhy": "Research exhausted: robustness checks H13 to H26 done on public lines and report v25 reviewed PASS.",
-   "updatedAt": "2026-12-15T18:29:05.475Z",
+   "updatedAt": "2026-12-15T23:19:10.784Z",
    "verified": 1.837235
   },
   {
@@ -10228,7 +10796,7 @@
    },
    "status": "running",
    "stopWhy": "Research stalled with nothing executing",
-   "updatedAt": "2026-12-15T18:29:04.694Z",
+   "updatedAt": "2026-12-15T23:19:10.096Z",
    "verified": 0.081672
   },
   {
@@ -11603,7 +12171,7 @@
    },
    "status": "running",
    "stopWhy": "The required research time is now used up: min_research_seconds_left was about 8 s when the last finalize was refused.",
-   "updatedAt": "2026-12-15T18:29:13.027Z",
+   "updatedAt": "2026-12-15T23:19:17.180Z",
    "verified": 1.782467
   },
   {
@@ -12738,7 +13306,7 @@
    },
    "status": "running",
    "stopWhy": "Account holder requested finalization",
-   "updatedAt": "2026-12-15T18:29:12.195Z",
+   "updatedAt": "2026-12-15T23:19:16.413Z",
    "verified": 0.287076
   },
   {
@@ -12877,7 +13445,7 @@
    },
    "status": "running",
    "stopWhy": "Re-finalizing: ARP-30 verification fix merged, ARP-32 stale reservations released; held-out measurements already cached",
-   "updatedAt": "2026-12-15T18:29:11.344Z",
+   "updatedAt": "2026-12-15T23:19:15.410Z",
    "verified": 0.876251
   },
   {
@@ -14110,7 +14678,7 @@
    },
    "status": "running",
    "stopWhy": "Campaign or agent is not active",
-   "updatedAt": "2026-12-15T18:29:10.360Z",
+   "updatedAt": "2026-12-15T23:19:14.596Z",
    "verified": 2.320117
   },
   {
@@ -14321,7 +14889,7 @@
    },
    "status": "running",
    "stopWhy": "All workers are done and the report is written at /work/output/report.md.",
-   "updatedAt": "2026-12-15T18:29:09.994Z",
+   "updatedAt": "2026-12-15T23:19:14.209Z",
    "verified": 0.055312
   },
   {
@@ -14563,7 +15131,7 @@
    },
    "status": "running",
    "stopWhy": "Selected and promoted candidate p_6f17470d7b3a3025b9948a8762895520 (H1 kernel ridge on a line-similarity kernel from the top-20 RNA PCs plus lineage plus the own-gene RNA/CN kernel, alpha 10) scored 0.2826 on public scre",
-   "updatedAt": "2026-12-15T18:29:09.810Z",
+   "updatedAt": "2026-12-15T23:19:14.025Z",
    "verified": 0.290496
   },
   {
@@ -15333,7 +15901,7 @@
    },
    "status": "running",
    "stopWhy": "# Correcting artifacts in genome-scale Avana CRISPR-Cas9 knockout screens: copy-number and multi-cut cutting toxicity, guide efficacy, and batch effects",
-   "updatedAt": "2026-12-15T18:29:09.625Z",
+   "updatedAt": "2026-12-15T23:19:13.823Z",
    "verified": 0.05048
   },
   {
@@ -15896,7 +16464,7 @@
    },
    "status": "running",
    "stopWhy": "The selected candidate p_f04898d845752a8dd86ba0d028824084 has been promoted at 1.4583 on a fresh re-measurement.",
-   "updatedAt": "2026-12-15T18:29:09.394Z",
+   "updatedAt": "2026-12-15T23:19:13.667Z",
    "verified": 0.145402
   },
   {
@@ -17778,7 +18346,7 @@
    },
    "status": "running",
    "stopWhy": "Finalize with selected and promoted p_764ac00628013cbce60f80beab337c24 (k=1).",
-   "updatedAt": "2026-12-15T18:29:07.695Z",
+   "updatedAt": "2026-12-15T23:19:12.743Z",
    "verified": 0.470121
   },
   {
@@ -18021,7 +18589,7 @@
    },
    "status": "running",
    "stopWhy": "PAPER-STYLE REPORT.",
-   "updatedAt": "2026-12-15T18:29:07.473Z",
+   "updatedAt": "2026-12-15T23:19:12.541Z",
    "verified": 0.059471
   },
   {
@@ -18489,7 +19057,7 @@
    },
    "status": "running",
    "stopWhy": "# Correcting copy-number cutting toxicity and guide sampling noise in Avana CRISPR-Cas9 screens: a gene-dependency estimator verified on held-out cell lines",
-   "updatedAt": "2026-12-15T18:29:03.876Z",
+   "updatedAt": "2026-12-15T23:19:09.185Z",
    "verified": 0.079435
   }
  ],
@@ -18515,9 +19083,10 @@
   "quota": 0,
   "role": "viewer",
   "status": "active",
-  "used": 3180.9913821000127
+  "used": 3254.640556100015
  },
  "mine": [
+  "c-2e4be3bff69e4e548e1f977317d7ecc4",
   "c-d884b698017a417fbb0a7acd6466385d",
   "c-cb10ae83311e4f0890192cf35ecac3b9",
   "c-4e1dbab55c6a4b24b96d375c6d314259",
@@ -18539,7 +19108,7 @@
   "c-7c8b4bba6c9642ddb581b8d41259bc3d",
   "c-39be3127534a480da819b1a90e3e70ab"
  ],
- "monthSpend": 3180.9913821000127,
+ "monthSpend": 3254.640556100015,
  "refusedCalls": 0,
  "slots": [
   null,
@@ -18555,364 +19124,364 @@
  "tokens": [],
  "usage": [
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5080",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 67547,
-   "usd": 0.1609818
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5082",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 31070,
-   "usd": 0.1232956
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5084",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 28934,
-   "usd": 0.11547160000000001
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5086",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 40260,
-   "usd": 0.1945736
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5088",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 30884,
-   "usd": 0.1194076
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5090",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 101489,
-   "usd": 0.15143450000000003
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5092",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 33195,
-   "usd": 0.1293596
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5094",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 33593,
-   "usd": 0.1306696
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5096",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 38043,
-   "usd": 0.1512716
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5098",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 42470,
-   "usd": 0.1830376
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5100",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 44578,
-   "usd": 0.20984160000000002
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5102",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 43734,
-   "usd": 0.1777436
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5104",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 41067,
-   "usd": 0.1621436
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5106",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 40426,
-   "usd": 0.1593456
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5108",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 41524,
-   "usd": 0.1697976
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5110",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 39719,
-   "usd": 0.1684696
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5112",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 43185,
-   "usd": 0.17494759999999998
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5114",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 42581,
-   "usd": 0.1787296
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5116",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 41982,
-   "usd": 0.17659160000000002
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5118",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 42557,
-   "usd": 0.16842759999999998
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5122",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 39291,
-   "usd": 0.1584716
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5125",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 37229,
-   "usd": 0.1512916
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5128",
-   "role": "analyst",
-   "status": 200,
-   "tokens": 34274,
-   "usd": 0.13359759999999998
-  },
-  {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5131",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-6",
    "role": "supervisor",
    "status": 200,
-   "tokens": 30416,
-   "usd": 0.2477954
+   "tokens": 25740,
+   "usd": 0.310625
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5135",
-   "role": "analyst",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-9",
+   "role": "designer",
    "status": 200,
-   "tokens": 32730,
-   "usd": 0.1283216
+   "tokens": 22141,
+   "usd": 0.20269900000000002
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5137",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-11",
+   "role": "designer",
+   "status": 200,
+   "tokens": 26636,
+   "usd": 0.07090099999999999
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-13",
    "role": "supervisor",
    "status": 200,
-   "tokens": 28900,
-   "usd": 0.2261514
+   "tokens": 28117,
+   "usd": 0.09737950000000001
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5139",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-16",
    "role": "analyst",
    "status": 200,
-   "tokens": 38417,
-   "usd": 0.1649896
+   "tokens": 21052,
+   "usd": 0.19392399999999999
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5141",
-   "role": "analyst",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-18",
+   "role": "supervisor",
    "status": 200,
-   "tokens": 124188,
-   "usd": 0.2182731
+   "tokens": 29654,
+   "usd": 0.058172
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5143",
-   "role": "analyst",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-20",
+   "role": "designer",
    "status": 200,
-   "tokens": 41647,
-   "usd": 0.1733016
+   "tokens": 33999,
+   "usd": 0.11609750000000002
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5145",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-22",
    "role": "analyst",
    "status": 200,
-   "tokens": 88049,
-   "usd": 0.20114100000000001
+   "tokens": 25966,
+   "usd": 0.07365100000000002
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5147",
-   "role": "analyst",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-24",
+   "role": "designer",
    "status": 200,
-   "tokens": 86248,
-   "usd": 0.20139469999999998
+   "tokens": 40596,
+   "usd": 0.11917250000000001
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5149",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-26",
    "role": "analyst",
    "status": 200,
-   "tokens": 50579,
-   "usd": 0.24844360000000001
+   "tokens": 35287,
+   "usd": 0.15017199999999997
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5151",
-   "role": "analyst",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-28",
+   "role": "designer",
    "status": 200,
-   "tokens": 42675,
-   "usd": 0.17514559999999998
+   "tokens": 48145,
+   "usd": 0.13671350000000004
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5153",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-30",
    "role": "analyst",
    "status": 200,
-   "tokens": 88932,
-   "usd": 0.1964875
+   "tokens": 42387,
+   "usd": 0.17041499999999998
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5155",
-   "role": "analyst",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-32",
+   "role": "designer",
    "status": 200,
-   "tokens": 51107,
-   "usd": 0.24471160000000003
+   "tokens": 54135,
+   "usd": 0.1570785
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5157",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-34",
    "role": "analyst",
    "status": 200,
-   "tokens": 43961,
-   "usd": 0.1824436
+   "tokens": 43808,
+   "usd": 0.08742300000000003
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5159",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-36",
    "role": "analyst",
    "status": 200,
-   "tokens": 45087,
-   "usd": 0.18826759999999998
+   "tokens": 53743,
+   "usd": 0.19149499999999997
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5161",
-   "role": "analyst",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-38",
+   "role": "designer",
    "status": 200,
-   "tokens": 42519,
-   "usd": 0.1704416
+   "tokens": 61816,
+   "usd": 0.2134005
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5163",
-   "role": "analyst",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-40",
+   "role": "designer",
    "status": 200,
-   "tokens": 40038,
-   "usd": 0.1582856
+   "tokens": 62295,
+   "usd": 0.09420650000000008
   },
   {
-   "at": "2026-12-15T17:37:49.295Z",
-   "campaign": "c-e5fca814737e4cf5b971ba6b997c85c2",
-   "id": "call-5165",
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-42",
    "role": "analyst",
    "status": 200,
-   "tokens": 38841,
-   "usd": 0.1564496
+   "tokens": 55746,
+   "usd": 0.10887250000000004
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-44",
+   "role": "designer",
+   "status": 200,
+   "tokens": 65988,
+   "usd": 0.10992299999999999
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-46",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 61895,
+   "usd": 0.13449650000000002
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-49",
+   "role": "designer",
+   "status": 200,
+   "tokens": 67062,
+   "usd": 0.0770694999999999
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-50",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 66390,
+   "usd": 0.10502300000000009
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-53",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 69944,
+   "usd": 0.10608400000000007
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-56",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 74566,
+   "usd": 0.11124350000000005
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-58",
+   "role": "designer",
+   "status": 200,
+   "tokens": 74498,
+   "usd": 0.16767149999999997
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-60",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 79509,
+   "usd": 0.11768449999999997
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-61",
+   "role": "designer",
+   "status": 200,
+   "tokens": 78858,
+   "usd": 0.1263535
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-65",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 84424,
+   "usd": 0.11635649999999997
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-67",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 86730,
+   "usd": 0.0974155000000001
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-69",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 87655,
+   "usd": 0.07745650000000004
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-71",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 89996,
+   "usd": 0.09419650000000002
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-73",
+   "role": "designer",
+   "status": 200,
+   "tokens": 88407,
+   "usd": 0.2223545
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-75",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 90772,
+   "usd": 0.07307999999999981
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-77",
+   "role": "designer",
+   "status": 200,
+   "tokens": 89394,
+   "usd": 0.11472199999999999
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-79",
+   "role": "supervisor",
+   "status": 200,
+   "tokens": 34610,
+   "usd": 0.08441849999999995
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-81",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 97683,
+   "usd": 0.18205749999999998
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-83",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 98622,
+   "usd": 0.10763100000000003
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-85",
+   "role": "designer",
+   "status": 200,
+   "tokens": 96593,
+   "usd": 0.2113014999999998
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-87",
+   "role": "designer",
+   "status": 200,
+   "tokens": 99609,
+   "usd": 0.16816699999999996
+  },
+  {
+   "at": "2026-12-15T23:19:17.327Z",
+   "campaign": "c-2e4be3bff69e4e548e1f977317d7ecc4",
+   "id": "call-88",
+   "role": "analyst",
+   "status": 200,
+   "tokens": 104262,
+   "usd": 0.1765064999999999
   }
  ],
  "users": [
@@ -18927,7 +19496,7 @@
    "quota": 0,
    "role": "viewer",
    "status": "active",
-   "used": 3180.9913821000127
+   "used": 3254.640556100015
   }
  ],
  "version": 1
