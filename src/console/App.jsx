@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useSim, act, boot, watchCampaign, agentUp, ago } from './store'
+import { useSim, act, boot, watchCampaign, agentUp, ago, DEMO, DEMO_WHY } from './store'
 import { Icon, Pill, Avatar } from './ui'
 import { isResearch } from './data'
 import Gate from './Gate'
@@ -37,7 +37,7 @@ function UserMenu({ me, role }) {
       {open && (
         <div className="user-m" role="menu">
           <p><b>{me.name}</b><small>{me.email}</small><small className="mono">handle {me.handle}</small></p>
-          <button type="button" role="menuitem" onClick={act.signOut}><Icon n="out" s={15} />Sign out</button>
+          <button type="button" role="menuitem" onClick={act.signOut} disabled={DEMO} title={DEMO ? DEMO_WHY : undefined}><Icon n="out" s={15} />Sign out</button>
         </div>
       )}
     </div>
@@ -93,14 +93,15 @@ export default function App() {
           ))}
         </div>
         <div className="rail-foot">
-          <div className="host" title={s.agentSeenAt ? `Last contact ${new Date(s.agentSeenAt).toLocaleString()}` : 'The agent service has not connected to this console yet'}>
+          <div className="host" title={DEMO ? 'A frozen snapshot: no agent service is connected' : s.agentSeenAt ? `Last contact ${new Date(s.agentSeenAt).toLocaleString()}` : 'The agent service has not connected to this console yet'}>
             <span className="host-h"><i className={`dot ${up ? 'live' : 'off'}`} />Agent service</span>
-            <span className="host-r">{up ? `connected · ${used}/${s.slots.length} slots` : s.agentSeenAt ? `last seen ${ago(s.agentSeenAt)}` : 'not connected yet'}</span>
+            <span className="host-r">{DEMO ? 'snapshot · not live' : up ? `connected · ${used}/${s.slots.length} slots` : s.agentSeenAt ? `last seen ${ago(s.agentSeenAt)}` : 'not connected yet'}</span>
           </div>
         </div>
       </nav>
 
       <div className="main">
+        {DEMO && <p className="demo-banner" role="status"><b>Demo</b> — a read-only snapshot of real research runs taken on {s.demo?.exportedAt ? new Date(s.demo.exportedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'an unrecorded date'}. Nothing here is live.</p>}
         <header className="top">
           <div className="top-l">
             {!s.online && <Pill tone="warn" dot>Reconnecting…</Pill>}

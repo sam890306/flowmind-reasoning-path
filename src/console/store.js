@@ -4,12 +4,16 @@ import { useSyncExternalStore } from 'react'
 import { BASE_ROLES, ROLES, vocab } from './data'
 
 export const ACTIVE = ['plan', 'implement', 'screen', 'promote']
+// Demo build (VITE_DEMO=1, see vite.demo.config.js): the console reads a frozen snapshot from ./demo/*.json,
+// never calls /api, never polls and never writes. In the normal build this constant is false and the branches go.
+export const DEMO = import.meta.env.VITE_DEMO === '1'
+export const DEMO_WHY = 'Disabled in the demo'
 const PHASES = ['enroll', 'create', 'provision', 'setup', 'research', 'finalize', 'verify', 'delivered']
 
 export const S = {
   status: 'loading', // loading | signedout | pending | unconfigured | ready
   config: null, authError: null, online: true, toast: null,
-  role: 'viewer', me: null, profile: null, lab: { name: 'AutoResearch', slots: 9, coresPerSlot: 8, cpuBase: 8 },
+  demo: null, role: 'viewer', me: null, profile: null, lab: { name: 'AutoResearch', slots: 9, coresPerSlot: 8, cpuBase: 8 },
   campaigns: [], users: [], enrollments: [], slots: [], ledger: [], audit: [], tokens: [], refusals: 0, refusedCalls: 0, monthSpend: null, agentSeenAt: null,
 }
 
@@ -22,7 +26,27 @@ export function useSim() {
   return S
 }
 
+/* Demo: every read is a relative GET of a static file (works from any host and sub-path); every write is refused here. */
+const snapshot = {}
+function demoFile(name) {
+  return (snapshot[name] ||= fetch('demo/' + name).then((r) => {
+    if (!r.ok) throw Object.assign(new Error(`The demo snapshot is missing ${name}`), { status: r.status })
+    return r.json()
+  }))
+}
+async function demoCall(method, path) {
+  if (method !== 'GET') throw Object.assign(new Error(DEMO_WHY), { status: 403 })
+  const p = path.split('?')[0]
+  if (p === '/config') return { demo: true }
+  if (p === '/state') return demoFile('state.json')
+  if (p === '/me') return (await demoFile('state.json')).me
+  const m = /^\/campaigns\/([^/]+)$/.exec(p)
+  if (m) return demoFile(`campaigns/${decodeURIComponent(m[1])}.json`)
+  throw Object.assign(new Error('Not in the demo snapshot'), { status: 404 })
+}
+
 async function call(method, path, body) {
+  if (DEMO) return demoCall(method, path)
   const res = await fetch('/api' + path, {
     method, credentials: 'same-origin',
     headers: { 'x-requested-with': 'autoresearch', ...(body ? { 'content-type': 'application/json' } : {}) },
@@ -104,7 +128,9 @@ export async function boot() {
     return emit()
   }
   if (S.profile.role === 'pending') S.status = 'pending'
+  if (DEMO) S.demo = await demoFile('meta.json').catch(() => ({}))
   await refresh(true)
+  if (DEMO) return // a snapshot does not change: no polling
   start()
   document.addEventListener('visibilitychange', () => { if (!document.hidden && timer) refresh() })
 }
@@ -162,10 +188,11 @@ export const ago = (iso) => {
   const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000)
   return s < 90 ? 'just now' : s < 5400 ? `${Math.round(s / 60)} min ago` : s < 129600 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} days ago`
 }
-export const agentUp = () => S.agentSeenAt && Date.now() - new Date(S.agentSeenAt).getTime() < 60_000
+export const agentUp = () => !DEMO && S.agentSeenAt && Date.now() - new Date(S.agentSeenAt).getTime() < 60_000
 
 /* ---------- permissions (mirrors the server; the server is the one that enforces) ---------- */
 export function can(action, c) {
+  if (DEMO) return false // read-only: every write control stays visible and disabled
   const r = S.role
   if (action === 'control' && c?.over) return false
   if (r === 'operator') return true
@@ -175,7 +202,7 @@ export function can(action, c) {
   return false
 }
 export const whyNot = (action) =>
-  S.role === 'viewer' ? 'Viewers can only read. Ask an operator for the Member role.'
+  DEMO ? DEMO_WHY : S.role === 'viewer' ? 'Viewers can only read. Ask an operator for the Member role.'
     : action === 'control' ? 'Members control only their own campaigns.' : 'Operators only.'
 
 /* ---------- actions ---------- */
@@ -212,8 +239,9 @@ export const act = {
   async devLogin(email, name) {
     try { await call('POST', '/auth/dev', { email, name }); location.reload() } catch (e) { S.authError = e.message; emit() }
   },
-  async signOut() { await call('POST', '/auth/logout').catch(() => {}); location.reload() },
+  async signOut() { if (DEMO) return; await call('POST', '/auth/logout').catch(() => {}); location.reload() },
   async fetchArtifact(c, which) {
+    if (DEMO) { S.toast = { id: Date.now(), text: DEMO_WHY }; emit(); return }
     const res = await fetch(`/api/campaigns/${encodeURIComponent(c.id)}/${which}`, { credentials: 'same-origin' })
     if (!res.ok) { S.toast = { id: Date.now(), text: (await res.json().catch(() => ({}))).error || 'Download failed' }; emit(); return }
     const a = document.createElement('a')

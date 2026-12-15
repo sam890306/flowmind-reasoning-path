@@ -8,7 +8,9 @@
     "preview": "vite preview",
     "dev:api": "node --env-file-if-exists=.env --watch server/dev.js",
     "db:migrate": "node --env-file-if-exists=.env server/migrate.js",
-    "autoresearch": "node cli/autoresearch.js"
+    "autoresearch": "node cli/autoresearch.js",
+    "demo:export": "node --env-file-if-exists=.env cli/demo-export.js",
+    "build:demo": "vite build --config vite.demo.config.js"
   },
   "dependencies": {
     "@emotion/react": "^11.11.1",

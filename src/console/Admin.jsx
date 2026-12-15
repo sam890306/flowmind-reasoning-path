@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useSim, act, spentOf, userOf, ago } from './store'
+import { useSim, act, spentOf, userOf, ago, DEMO, DEMO_WHY } from './store'
 import { PERMS, HARD_LINES, ROLES, BASE_ROLES, roleOf, isResearch } from './data'
 import { Icon, Pill, Num, Bar, Btn, Avatar, Copy, Gap } from './ui'
 import { GapsCard } from './Research'
@@ -24,6 +24,17 @@ function Tokens() {
   const [scope, setScope] = useState('user')
   const [made, setMade] = useState(null)
   const [err, setErr] = useState(null)
+  // Demo: the token form stays visible, disabled, with no tokens listed.
+  if (DEMO) return (
+    <section className="card">
+      <header className="card-h"><h2><Icon n="key" />Tokens</h2><span className="muted">for the CLI and the agent service · none in the demo</span></header>
+      <form className="tok-new" onSubmit={(e) => e.preventDefault()} title={DEMO_WHY}>
+        <input placeholder="Name, e.g. laptop or agentd on host B" aria-label="Token name" disabled title={DEMO_WHY} />
+        <button type="submit" className="btn btn-primary" disabled title={DEMO_WHY}><Icon n="plus" s={15} />Create</button>
+      </form>
+      <ul className="toks"><li className="muted">Tokens are not part of the snapshot.</li></ul>
+    </section>
+  )
   if (s.role === 'viewer') return <Locked what="Creating tokens" />
   const create = async (e) => {
     e.preventDefault()

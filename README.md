@@ -37,3 +37,19 @@ node cli/autoresearch.js agent simulate --profile agent
 5. Deploy. The schema is created on the first request. Until the variables are set, the console shows a checklist of what is missing.
 
 Do not set `AUTH_DEV_LOGIN` in production; it is ignored there anyway.
+
+## Static demo
+
+A read-only copy of the console that runs from any static host, with no Postgres, no API and no sign-in. It shows a frozen snapshot of the campaigns in your database.
+
+```bash
+npm run demo:export    # reads DATABASE_URL from .env; writes public/demo/state.json, meta.json and campaigns/<id>.json
+npm run build:demo     # builds dist-demo/ (index.html opens the console)
+npx vite preview --outDir dist-demo      # or: cd dist-demo && python3 -m http.server
+```
+
+- **The snapshot publishes campaign content**: goals, papers, patches, agent messages, review and ledger text, spend. Committing `public/demo/` to a public repository or deploying `dist-demo/` makes all of it public. Export only from a database whose campaigns may be shown.
+- The exporter builds the payloads with the same server modules as the API (as an operator sees them), then removes everything about people and access: one neutral identity (`demo`, a viewer), no tokens, sessions, audit rows, enrollments or command queue. It then scans every exported string for local paths, email addresses, tokens and keys and exits non-zero on any hit, listing file, JSON path and an excerpt. The files are still written so you can inspect them; do not commit a snapshot whose scan failed.
+- In the demo build (`VITE_DEMO=1`, set by `vite.demo.config.js`) the store reads `./demo/*.json` by relative URL, does not poll, and refuses every write before any request is made. Write controls stay visible and disabled ("Disabled in the demo"). Replay works: it runs entirely in the browser.
+- `dist-demo/` uses relative asset paths and hash routing, so it works under any sub-path. It loads nothing from another origin: the web-font link is dropped (system fonts are used) and the KaTeX fonts are bundled.
+- The normal build (`npm run build`) does not include `public/` or the demo code paths.

@@ -1,6 +1,6 @@
 // Screens shown before the console itself: sign in, waiting for approval, and "not configured yet".
 import { useState } from 'react'
-import { useSim, act } from './store'
+import { useSim, act, DEMO } from './store'
 import { Icon, Btn } from './ui'
 
 const AUTH_ERRORS = {
@@ -46,6 +46,8 @@ export default function Gate() {
   const cfg = s.config
 
   if (s.status === 'loading') return <Frame><p className="muted">Loading…</p></Frame>
+  // The demo has no sign-in: anything but a loaded snapshot means its files are missing.
+  if (DEMO) return <Frame><h1>The demo snapshot did not load</h1><p className="sub">This build reads <span className="mono">demo/state.json</span> next to the page. Export it with <span className="mono">npm run demo:export</span> and rebuild.</p></Frame>
 
   if (s.status === 'unconfigured') {
     const rows = [

@@ -666,3 +666,8 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .tex-src, .katex-error { font: .88em var(--f-mono) !important; color: var(--fg-3) !important; background: none; padding: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 /* nothing meaningful below 12px */
 small { font-size: var(--fs-12); } .mono { font-size: max(.9em, 12px); } .prose code, .md code { font-size: max(.88em, 12px); } .md pre code { font-size: 1em; }
+
+/* demo build: a slim persistent banner */
+.demo-banner { position: sticky; top: 0; z-index: 6; margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: var(--s-2) var(--s-5);
+  font-size: var(--fs-13); line-height: 1.45; color: var(--fg); background: color-mix(in srgb, var(--warn) 14%, var(--bg-2)); border-bottom: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.demo-banner b { font-weight: 650; }
