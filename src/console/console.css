@@ -399,3 +399,44 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .tok-made { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin: 0 16px 12px; padding: 12px; border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--ok) 8%, transparent); }
 .tok-made .copy { align-self: stretch; }
 .audit time { margin-left: auto; font-size: 11.5px; white-space: nowrap; }
+
+/* ---------- open research: verdicts, gap markers, research record ---------- */
+.c-tone { color: var(--tone); }
+.t-writer { --tone: color-mix(in srgb, var(--agent) 50%, var(--bad)); } .t-referee { --tone: color-mix(in srgb, var(--accent) 55%, var(--ok)); }
+.lvl-plain.lvl-screening, .lvl-plain.lvl-promoted, .lvl-plain.lvl-verified { color: var(--fg-2); background: var(--panel-2); border: 1px solid var(--line-2); }
+.lvl-plain.lvl-screening { border-style: dashed; background: none; }
+.gap { display: inline-flex; align-items: center; margin-left: 6px; padding: 0 6px; border: 1px dashed color-mix(in srgb, var(--warn) 60%, transparent); border-radius: 5px; color: var(--warn);
+  font: 600 10px/1.6 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; cursor: help; white-space: nowrap; }
+.gap:hover, .gap:focus-visible { background: color-mix(in srgb, var(--warn) 12%, transparent); outline: none; }
+.gap-note { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; color: var(--fg-2); } .gap-note .gap { margin-left: 0; flex: none; }
+.goal { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; } .goal .link { margin-left: 0; font-size: 12.5px; }
+.goal-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.goal-open { white-space: pre-wrap; }
+.kpi.hero.vt { background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 13%, transparent), transparent 62%), var(--panel); border-color: color-mix(in srgb, var(--tone) 32%, var(--line)); }
+.verdict-hero.vt { background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--tone) 12%, transparent), transparent 60%), var(--panel); border-color: color-mix(in srgb, var(--tone) 30%, var(--line)); }
+.verdict-hero.vt .vh-l strong { color: var(--tone); text-shadow: 0 0 44px color-mix(in srgb, var(--tone) 35%, transparent); }
+.vh-l .vh-verdict { font: 500 14px/1.45 var(--f-body); color: var(--fg); }
+.res.vt:hover { border-color: color-mix(in srgb, var(--tone) 50%, transparent); }
+.res-warn { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--warn); }
+.verdict.plain { --tone: var(--fg-3); }
+.kv.kv3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.proto-m { border-top: 1px solid var(--line); display: grid; gap: 6px; } .proto-m p { white-space: pre-wrap; color: var(--fg-2); font-size: 13px; max-height: 260px; overflow: auto; }
+.ledger { display: grid; } .ledger > li { display: grid; gap: 7px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 13px; } .ledger > li:first-child { border-top: 0; }
+.ledger-h { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; font-size: 12px; } .ledger-s { color: var(--fg); white-space: pre-wrap; }
+.ledger details { color: var(--fg-2); } .ledger summary { cursor: pointer; color: var(--fg-3); font-size: 12.5px; } .ledger details p { margin-top: 8px; white-space: pre-wrap; }
+.ledger details p b { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); }
+.ledger-hist { display: grid; gap: 6px; margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--line-2); } .ledger-hist li { display: grid; grid-template-columns: 62px minmax(90px, auto) 1fr; gap: 10px; align-items: baseline; font-size: 12.5px; }
+.more-row { padding: 10px 16px; border-top: 1px solid var(--line); } .more-row .link { margin-left: 0; }
+.review-open { margin: 14px 16px 0; color: var(--fg); } .review-open svg { color: var(--warn); flex: none; } .review-ok { display: flex; gap: 6px; align-items: center; padding-bottom: 0; }
+.review-sum { color: var(--fg-2); white-space: pre-wrap; padding-bottom: 0; }
+.review-p { list-style: decimal; padding: 12px 16px 12px 36px; display: grid; gap: 7px; font-size: 13px; color: var(--fg-2); } .review-p li { white-space: pre-wrap; }
+.review-qa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 14px 16px; border-top: 1px solid var(--line); } .review-qa p { margin-top: 6px; font-size: 13px; color: var(--fg-2); white-space: pre-wrap; max-height: 280px; overflow: auto; }
+.roster { max-height: 420px; overflow: auto; } .roster .task { white-space: normal; min-width: 260px; max-width: 520px; color: var(--fg-2); }
+.role-dot { display: inline-flex; align-items: center; gap: 7px; } .role-dot i { width: 9px; height: 9px; border-radius: 2px; background: var(--tone); }
+.round-l { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; text-align: left; color: var(--accent); } .round-l:hover b { text-decoration: underline; }
+.lineage { display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; padding: 0 16px 16px; font-size: 12.5px; } .lineage li { display: flex; align-items: center; gap: 4px; } .lineage li + li::before { content: '→'; color: var(--fg-3); margin-right: 4px; }
+.caveats { display: grid; gap: 8px; padding: 14px 16px 14px 34px; list-style: disc; font-size: 13px; color: var(--fg-2); } .caveats li { white-space: pre-wrap; }
+.named { padding: 14px 16px; } .named ul { display: grid; gap: 4px; margin-top: 8px; font-size: 12.5px; } .named li { overflow-wrap: anywhere; }
+.gaps { display: grid; } .gaps li { display: grid; grid-template-columns: minmax(160px, 260px) 1fr auto; gap: 6px 14px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px; align-items: baseline; } .gaps li:first-child { border-top: 0; } .gaps span { color: var(--fg-2); }
+@media (max-width: 1080px) { .kv.kv3, .review-qa { grid-template-columns: minmax(0, 1fr); } .gaps li { grid-template-columns: minmax(0, 1fr); } }
+.verdict-hero.vt .ladder .mbar i { background: var(--tone); } .verdict-hero.vt .ladder .lv-screening i { opacity: .45; } .verdict-hero.vt .ladder .lv-promoted i { opacity: .7; }

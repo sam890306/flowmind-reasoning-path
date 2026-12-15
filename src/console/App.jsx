@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSim, act, boot, watchCampaign, agentUp, ago } from './store'
 import { Icon, Pill, Avatar } from './ui'
+import { isResearch } from './data'
 import Gate from './Gate'
 import Fleet from './Fleet'
 import Campaign from './Campaign'
@@ -70,6 +71,7 @@ export default function App() {
   const section = camp ? 'fleet' : res ? 'results' : NAV.some((n) => n[0] === route) ? route : 'fleet'
   const running = s.campaigns.filter((c) => c.live).length
   const asks = s.campaigns.reduce((a, c) => a + (c.live ? c.questions.filter((q) => !q.answer).length : 0), 0)
+  const asksResearchOnly = s.campaigns.filter((c) => c.live && c.questions.some((q) => !q.answer)).every(isResearch)
   const dark = theme ? theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches
   const up = agentUp(), used = s.slots.filter((x) => x !== null).length
 
@@ -102,7 +104,7 @@ export default function App() {
         <header className="top">
           <div className="top-l">
             {!s.online && <Pill tone="warn" dot>Reconnecting…</Pill>}
-            {asks > 0 && <Pill tone="warn" dot>{asks} question{asks > 1 ? 's' : ''} from Agent 2</Pill>}
+            {asks > 0 && <Pill tone="warn" dot>{asks} question{asks > 1 ? 's' : ''} from {asksResearchOnly ? 'the research agents' : 'Agent 2'}</Pill>}
           </div>
           <div className="top-r">
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTheme(dark ? 'light' : 'dark')} aria-label="Switch theme">{dark ? 'Light' : 'Dark'}</button>

@@ -1,6 +1,7 @@
 // Client store: polls the API, adapts its documents to the shapes the components render,
 // and sends actions. Nothing here is simulated; with no data the console shows empty states.
 import { useSyncExternalStore } from 'react'
+import { BASE_ROLES, ROLES, vocab } from './data'
 
 export const ACTIVE = ['plan', 'implement', 'screen', 'promote']
 const PHASES = ['enroll', 'create', 'provision', 'setup', 'research', 'finalize', 'verify', 'delivered']
@@ -9,7 +10,7 @@ export const S = {
   status: 'loading', // loading | signedout | pending | unconfigured | ready
   config: null, authError: null, online: true, toast: null,
   role: 'viewer', me: null, profile: null, lab: { name: 'AutoResearch', slots: 9, coresPerSlot: 8, cpuBase: 8 },
-  campaigns: [], users: [], enrollments: [], slots: [], ledger: [], audit: [], tokens: [], refusals: 0, refusedCalls: 0, agentSeenAt: null,
+  campaigns: [], users: [], enrollments: [], slots: [], ledger: [], audit: [], tokens: [], refusals: 0, refusedCalls: 0, monthSpend: null, agentSeenAt: null,
 }
 
 let version = 0, serverVersion = null, openId = null, detailFor = null, detailVersion = null, timer = null, raw = null
@@ -45,13 +46,15 @@ function adaptCampaign(c) {
     questions: c.questions.map((x) => ({ ...x, opts: x.options || [] })),
     events: d?.events || [], logs: d?.logs || {}, diff: d?.patchExcerpt || null, diffTruncated: d?.patchTruncated, reportText: d?.report || null,
     over: c.status !== 'running', live: c.status === 'running' && c.phase !== 'delivered',
+    // list payload: small research fields and counts; the heavy parts arrive with the detail
+    research: c.research ? { ...c.research, ...d?.research, detailed: Boolean(d) } : null,
   }
 }
 function apply(state) {
   Object.assign(S, {
     status: 'ready', online: true, role: state.me.role, me: state.me.id, profile: state.me, lab: state.lab, agentSeenAt: state.lab.agentSeenAt,
     users: state.users.map((u) => ({ quota: 0, used: 0, maxActive: 0, node: '', ...u })),
-    enrollments: state.enrollments, slots: state.slots, refusals: state.lab.refusals, refusedCalls: state.refusedCalls,
+    enrollments: state.enrollments, slots: state.slots, refusals: state.lab.refusals, refusedCalls: state.refusedCalls, monthSpend: state.monthSpend ?? null,
     ledger: state.usage.map((l) => ({ id: l.id, camp: l.campaign, role: l.role, tok: l.tokens, usd: l.usd, status: l.status, at: l.at })),
     audit: state.audit, tokens: state.tokens, campaigns: state.campaigns.map(adaptCampaign),
   })
@@ -113,15 +116,39 @@ export function watchCampaign(id) {
 }
 
 /* ---------- metric helpers ---------- */
+// A baseline of 0 (or none) means the metric is already a difference: gains are absolute changes in the
+// metric's own unit and a percentage would mislead, so values and deltas are shown as plain numbers.
+export const isAbs = (m) => !m.baseline
+const nf = (m, v) => v.toLocaleString('en-US', { minimumFractionDigits: m.digits, maximumFractionDigits: m.digits })
+export const fmtNum = (m, v) => (v == null ? '—' : nf(m, v) + m.unit)
+const signed = (m, d) => (d >= 0 ? '+' : '−') + nf(m, Math.abs(d)) + m.unit
 export function fmtVal(m, g) {
+  if (isAbs(m)) return fmtNum(m, m.dir === 'down' ? -(g || 0) : g || 0)
   const v = m.dir === 'down' ? m.baseline * (1 - g) : m.baseline * (1 + g)
   return v.toLocaleString('en-US', { minimumFractionDigits: m.digits, maximumFractionDigits: m.digits }) + m.unit
 }
 export function fmtDelta(m, g) {
   if (g == null) return '—'
+  if (isAbs(m)) return signed(m, m.dir === 'down' ? -g : g)
   const s = (Math.abs(g) * 100).toFixed(1) + '%'
   const up = g >= 0
   return m.dir === 'down' ? (up ? '−' : '+') + s : (up ? '+' : '−') + s
+}
+/** The delivered (held-out) result as text: real values when the research backend sent them, never a percentage on a zero baseline. */
+export function resultOf(c) {
+  const m = c.metric, r = c.research
+  if (!r || r.score == null || r.baseline == null)
+    return { base: fmtVal(m, 0), score: r && c.verified == null ? '—' : fmtVal(m, c.verified), delta: fmtDelta(m, c.verified), abs: isAbs(m) }
+  const abs = isAbs(m) || !r.baseline
+  // The delta is derived from the two values shown beside it, so the three can never disagree.
+  const g = ((r.score - r.baseline) / Math.abs(r.baseline || 1)) * (m.dir === 'down' ? -1 : 1)
+  return { base: fmtNum(m, r.baseline), score: fmtNum(m, r.score), delta: abs ? signed(m, r.score - r.baseline) : fmtDelta(m, g), abs }
+}
+/** Roles to show for one campaign: the original four for a code campaign, plus every other role that spent anything. */
+export function rolesOf(c) {
+  const research = vocab(c).kind !== 'code'
+  const known = Object.keys(ROLES).filter((k) => (research ? c.roles[k] > 0 : BASE_ROLES.includes(k) || c.roles[k] > 0))
+  return [...known, ...Object.keys(c.roles).filter((k) => !ROLES[k] && c.roles[k] > 0)]
 }
 export const spentOf = (c) => Object.values(c.roles).reduce((a, b) => a + b, 0)
 export const tPlus = (s) => {
@@ -191,7 +218,7 @@ export const act = {
     if (!res.ok) { S.toast = { id: Date.now(), text: (await res.json().catch(() => ({}))).error || 'Download failed' }; emit(); return }
     const a = document.createElement('a')
     a.href = URL.createObjectURL(await res.blob())
-    a.download = which === 'patch' ? `${c.id}.patch` : `${c.id}-REPORT.md`
+    a.download = which === 'patch' ? vocab(c).patchFile(c) : vocab(c).reportFile(c)
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 2000)
   },

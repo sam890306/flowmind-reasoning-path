@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { REASONS } from './data'
+import { GAPS, VERDICTS, VOCAB, reasonLabel } from './data'
 
 const P = {
   fleet: 'M3 5h7v6H3zM14 5h7v4h-7zM14 12h7v7h-7zM3 14h7v5H3z',
@@ -39,7 +39,9 @@ export const Pill = ({ tone = 'mute', children, dot, title }) => (
 )
 
 export const stageTone = (st) => ({ idea: 'mute', plan: 'agent', implement: 'agent', screen: 'accent', promote: 'accent', kept: 'ok', discarded: 'bad' }[st])
-export const stageLabel = (h) => ({ idea: 'Idea', plan: 'Planning', implement: 'Implementing', screen: 'Screening', promote: 'Re-measuring', kept: 'Promoted', discarded: REASONS[h.fate]?.label || 'Discarded' }[h.stage])
+export const stageLabel = (h, v = VOCAB.code) => (v.kind === 'code'
+  ? { idea: 'Idea', plan: 'Planning', implement: 'Implementing', screen: 'Screening', promote: 'Re-measuring', kept: 'Promoted', discarded: reasonLabel(h.fate) }[h.stage]
+  : h.stage === 'discarded' ? reasonLabel(h.fate, v) : v.hstages.find((s) => s.k === h.stage)?.label) || h.stage
 
 export function campStatus(c) {
   if (c.status === 'failed') return { tone: 'bad', label: 'Failed' }
@@ -53,7 +55,38 @@ export function campStatus(c) {
   return { tone: 'live', label: 'Researching' }
 }
 
-export const Level = ({ k }) => <span className={`lvl lvl-${k}`}>{k}</span>
+/** Evidence level chip. `plain` drops the success colour, for results whose verdict is not "better". */
+export const Level = ({ k, plain }) => <span className={`lvl lvl-${k}${plain ? ' lvl-plain' : ''}`}>{k}</span>
+
+/** What the research backend does not send or consume yet: a discreet chip, explained on hover and listed under Usage → Gaps. */
+export function Gap({ k, note }) {
+  const [what, why] = GAPS[k] || [k || 'gap', '']
+  const text = note || why
+  return <span className="gap" tabIndex={0} role="note" title={`Gap · ${what}: ${text}`} aria-label={`Gap: ${what}. ${text}`}>gap</span>
+}
+
+/** The registered verdict of a delivered research campaign; null for a campaign that has none to show. */
+export function verdictOf(c) {
+  if (!c.research || c.life !== 7) return null
+  const key = VERDICTS[c.research.verdict] ? c.research.verdict : 'none'
+  return { key, ...VERDICTS[key], cls: `c-tone t-${VERDICTS[key].tone}` }
+}
+export const VerdictPill = ({ c }) => {
+  const v = verdictOf(c)
+  return v && <Pill tone={v.tone} title={v.text}>{v.label}</Pill>
+}
+
+/** Goal text: clamped to three lines with a toggle when it is long, a plain paragraph otherwise. */
+export function Goal({ text = '' }) {
+  const [open, setOpen] = useState(false)
+  if (text.length <= 260 && text.split('\n').length <= 3) return <p className="sub">{text}</p>
+  return (
+    <div className="goal">
+      <p className={`sub${open ? ' goal-open' : ' goal-clamp'}`}>{text}</p>
+      <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Show more'}</button>
+    </div>
+  )
+}
 
 /** Number that eases to its new value. `fmt` turns the animated number into text. */
 export function Num({ v, fmt = (x) => x.toFixed(0), ms = 700 }) {
@@ -140,4 +173,4 @@ export const SRC = {
   agent2: ['Agent 2', 'agent'], engine: ['Run box', 'accent'], proxy: ['Model proxy', 'warn'], broker: ['Node broker', 'node'],
   verifier: ['Verifier', 'ok'], agentd: ['agentd', 'host'], service: ['Agent service', 'host'], tools: ['Tool server', 'mute'], you: ['Teammate', 'mate'],
 }
-export const srcOf = (k) => SRC[k] || [k, 'mute']
+export const srcOf = (k, v) => v?.src[k] || SRC[k] || [k, 'mute']

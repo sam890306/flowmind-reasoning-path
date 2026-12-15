@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSim, act, spentOf, userOf, ago } from './store'
-import { PERMS, HARD_LINES } from './data'
-import { Icon, Pill, Num, Bar, Btn, Avatar, Copy } from './ui'
+import { PERMS, HARD_LINES, ROLES, BASE_ROLES, roleOf, isResearch } from './data'
+import { Icon, Pill, Num, Bar, Btn, Avatar, Copy, Gap } from './ui'
+import { GapsCard } from './Research'
 
 const roleTone = { operator: 'agent', member: 'accent', viewer: 'mute' }
 
@@ -163,14 +164,20 @@ export function Usage({ go }) {
   const camps = s.campaigns.filter((c) => op || c.owner === s.me)
   const total = users.reduce((a, u) => a + u.used, 0), quota = users.reduce((a, u) => a + u.quota, 0)
   const top = Math.max(...camps.map(spentOf), 1)
-  const roles = [['agent2', 'Agent 2', 'agent'], ['planner', 'Planners', 'accent'], ['implementer', 'Implementers', 'ok'], ['reviewer', 'Reviewers', 'warn']]
+  // Every role present in the data: the original four whenever a code campaign is listed, plus any role that spent anything.
+  const anyResearch = s.campaigns.some(isResearch), anyCode = !camps.length || camps.some((c) => !isResearch(c))
+  const spentBy = {}
+  camps.forEach((c) => Object.entries(c.roles).forEach(([k, usd]) => { spentBy[k] = (spentBy[k] || 0) + usd }))
+  const roles = [...Object.keys(ROLES), ...Object.keys(spentBy).filter((k) => !ROLES[k])]
+    .filter((k) => spentBy[k] > 0 || (anyCode && BASE_ROLES.includes(k)))
+    .map((k) => [k, ...roleOf(k)])
   const ledger = s.ledger.filter((l) => op || s.campaigns.find((c) => c.id === l.camp)?.owner === s.me)
   return (
     <>
       <div className="head"><div><h1>Usage</h1><p className="sub">{op ? 'Lab-wide spend and chargeback, read from the model proxy ledgers.' : 'Your spend against your monthly quota. Spend is on the service key; you never hold an API key.'}</p></div></div>
 
       <section className="kpis">
-        <div className="kpi hero"><span className="lab">{op ? 'Lab spend this month' : 'Your spend this month'}</span><strong>$<Num v={total} /></strong><small>of ${quota} quota</small><Bar pct={quota ? total / quota : 0} tone={total / quota > 0.85 ? 'warn' : 'accent'} live /></div>
+        <div className="kpi hero"><span className="lab">{op ? 'Lab spend this month' : 'Your spend this month'}{anyResearch && <Gap k="monthSpend" />}</span><strong>$<Num v={total} /></strong><small>of ${quota} quota</small><Bar pct={quota ? total / quota : 0} tone={total / quota > 0.85 ? 'warn' : 'accent'} live /></div>
         <div className="kpi"><span className="lab">Campaigns charged</span><strong>{camps.length}</strong><small>{camps.filter((c) => c.live).length} running</small></div>
         <div className="kpi"><span className="lab">Refused by the proxy</span><strong>{s.refusedCalls}</strong><small>402 over cap · 403 past deadline</small></div>
         <div className="kpi"><span className="lab">Slot requests refused</span><strong>{s.refusals}</strong><small>when all {s.slots.length} slots are leased</small></div>
@@ -186,7 +193,7 @@ export function Usage({ go }) {
           </ul>
         </section>
         <section className="card">
-          <header className="card-h"><h2>By campaign and role</h2>
+          <header className="card-h"><h2>By campaign and role{anyResearch && <Gap k="roleCaps" />}</h2>
             <ul className="legend">{roles.map(([k, l, t]) => <li key={k} className={`t-${t}`}><i />{l}</li>)}</ul>
           </header>
           <ul className="stackbars">
@@ -220,6 +227,8 @@ export function Usage({ go }) {
           </table>
         </div>
       </section>
+
+      {(op || anyResearch) && <GapsCard />}
     </>
   )
 }

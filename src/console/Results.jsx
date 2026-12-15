@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useSim, act, can, whyNot, spentOf, fmtVal, fmtDelta, tPlus, userOf, watchCampaign } from './store'
-import { REASONS } from './data'
-import { Icon, Pill, Num, Bar, Btn, Level, Copy, Avatar } from './ui'
+import { useSim, act, can, whyNot, spentOf, fmtVal, fmtDelta, resultOf, tPlus, userOf, watchCampaign } from './store'
+import { VERDICTS, vocab, isResearch, reasonLabel } from './data'
+import { Icon, Pill, Num, Bar, Btn, Level, Copy, Avatar, Gap, Goal, VerdictPill, verdictOf } from './ui'
+import { ResearchRecord, Named, Compared } from './Research'
 
 function report(c) {
   const m = c.metric
@@ -22,7 +23,7 @@ function report(c) {
     ...kept.map((h) => `- ${h.id} ${h.t} · promoted ${fmtDelta(m, h.prom)}`),
     '',
     `## What was tried and dropped (${dead.length})`,
-    ...dead.map((h) => `- ${h.id} ${h.t} · ${REASONS[h.fate].label}`),
+    ...dead.map((h) => `- ${h.id} ${h.t} · ${reasonLabel(h.fate)}`),
     '',
     '## Run',
     `${c.hyps.length} hypotheses · $${spentOf(c).toFixed(2)} of $${c.cap} · ${tPlus(c.elapsed).slice(2)} of ${c.clockH}h · closed: ${c.stopWhy}`,
@@ -38,31 +39,37 @@ function Detail({ c, go }) {
   const files = {}
   kept.forEach((h) => h.files.forEach(([f, a, d]) => { files[f] = files[f] || [0, 0]; files[f][0] += a; files[f][1] += d }))
   const dl = can('download')
-  const ladder = [['screening', c.screenTotal, "sum of the engine's first measurements"], ['promoted', c.best, 'isolated re-measurements on the pinned slot'], ['verified', c.verified, 'trusted verifier, clean checkout, held-out data']]
+  const v = vocab(c), research = isResearch(c), vd = verdictOf(c), res = resultOf(c)
+  const plain = Boolean(vd) && vd.tone !== 'ok'
+  const ladder = [['screening', c.screenTotal, v.levels.screening], ['promoted', c.best, v.levels.promoted], ['verified', c.verified, v.levels.verified]]
   return (
     <>
       <div className="head">
         <div>
           <button type="button" className="crumb" onClick={() => go('results')}><Icon n="back" s={14} />Results</button>
-          <h1>{c.name} <Pill tone="ok" dot>Delivered</Pill></h1>
-          <p className="sub">{c.goal}</p>
+          <h1>{c.name} <Pill tone="ok" dot>Delivered</Pill><VerdictPill c={c} /></h1>
+          <Goal text={c.goal} />
+          {research && <p className="meta mono"><span>{c.id}</span><span>{v.source(c)}</span>{c.deliveredAt && <span>delivered {new Date(c.deliveredAt).toLocaleString()}</span>}</p>}
         </div>
         <div className="head-a"><Btn icon="arrow" onClick={() => go('c-' + c.id)}>Open the run</Btn></div>
       </div>
 
-      <section className="card verdict-hero">
+      <section className={`card verdict-hero${vd ? ` vt t-${vd.tone}` : ''}`}>
         <div className="vh-l">
-          <span className="lab">{m.label} <Level k="verified" /></span>
+          <span className="lab">{m.label} <Level k="verified" plain={plain} />{vd && <VerdictPill c={c} />}</span>
           <motion.strong initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 16 }}>
-            <Num v={c.verified} fmt={(g) => fmtDelta(m, g)} ms={1300} />
+            {c.research ? <span className="num">{res.delta}</span> : <Num v={c.verified} fmt={(g) => fmtDelta(m, g)} ms={1300} />}
           </motion.strong>
-          <p>{fmtVal(m, 0)} <Icon n="arrow" s={14} /> <b>{fmtVal(m, c.verified)}</b></p>
-          <small className="muted">Only the verified number counts as the reported score.</small>
+          <p>{res.base} <Icon n="arrow" s={14} /> <b>{res.score}</b></p>
+          {vd && <p className="vh-verdict">{vd.text}</p>}
+          {res.abs && c.research && <small className="muted">The baseline is 0, so the metric is already a difference: the change is shown in the metric's own unit, not as a percentage.</small>}
+          <Compared c={c} />
+          <small className="muted">{v.onlyVerified}</small>
         </div>
         <div className="ladder">
           {ladder.map(([k, g, d], i) => (
             <motion.div key={k} className="rung" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.18 }}>
-              <span><Level k={k} /><small>{d}</small></span>
+              <span><Level k={k} plain={plain} /><small>{d}</small></span>
               <div className={`mbar lv-${k}`}><motion.i initial={{ width: 0 }} animate={{ width: `${(g / top) * 100}%` }} transition={{ delay: 0.3 + i * 0.18, duration: 0.8 }} /></div>
               <b className="num">{fmtDelta(m, g)}</b>
             </motion.div>
@@ -71,29 +78,31 @@ function Detail({ c, go }) {
       </section>
 
       <section className="kpis">
-        <div className="kpi"><span className="lab">In the patch</span><strong>{kept.length}</strong><small>promoted changes</small></div>
-        <div className="kpi"><span className="lab">Tried and dropped</span><strong>{dead.length}</strong><small>each with a recorded reason</small></div>
-        <div className="kpi"><span className="lab">Spend</span><strong>${spentOf(c).toFixed(0)}</strong><small>of ${c.cap} cap</small></div>
+        <div className="kpi"><span className="lab">{v.kpiKept[0]}</span><strong>{kept.length}</strong><small>{v.kpiKept[1]}</small></div>
+        <div className="kpi"><span className="lab">{v.kpiDead[0]}{research && <Gap k="rejection" />}</span><strong>{dead.length}</strong><small>{v.kpiDead[1]}</small></div>
+        <div className="kpi"><span className="lab">Spend</span><strong>${spentOf(c).toFixed(0)}</strong><small>{c.cap > 0 ? `of $${c.cap} cap` : 'no cap recorded'}</small></div>
         <div className="kpi"><span className="lab">Duration</span><strong>{tPlus(c.elapsed).slice(2)}</strong><small>of {c.clockH}h · {c.stopWhy}</small></div>
       </section>
 
+      <ResearchRecord c={c} go={go} to="r-" agents={false} />
+
       <div className="two">
         <section className="card">
-          <header className="card-h"><h2><Icon n="check" />What made it in</h2></header>
+          <header className="card-h"><h2><Icon n="check" />{v.keptHead}</h2></header>
           <ul className="contrib">
             {kept.map((h) => (
               <li key={h.id}><span><b className="mono">{h.id}</b>{h.t}</span><Bar pct={h.prom / Math.max(...kept.map((x) => x.prom))} tone="ok" /><b className="num c-ok">{fmtDelta(m, h.prom)}</b></li>
             ))}
-            {!kept.length && <p className="empty">No change survived promotion. The verified result equals the baseline.</p>}
+            {!kept.length && <p className="empty">{v.keptEmpty}</p>}
           </ul>
         </section>
         <section className="card">
-          <header className="card-h"><h2><Icon n="x" />What did not, and why</h2></header>
+          <header className="card-h"><h2><Icon n="x" />{v.deadHead}{research && <Gap k="rejection" />}</h2></header>
           <ul className="grave">
             {dead.map((h) => (
-              <li key={h.id}><span><b className="mono">{h.id}</b>{h.t}</span><Pill tone="bad">{REASONS[h.fate].label}</Pill><small>{h.rej?.lesson || h.rej?.d}</small></li>
+              <li key={h.id}><span><b className="mono">{h.id}</b>{h.t}</span><Pill tone={research ? 'mute' : 'bad'}>{reasonLabel(h.fate, v)}</Pill><small>{h.rej?.lesson || h.rej?.d}</small></li>
             ))}
-            {!dead.length && <p className="empty">Nothing was discarded.</p>}
+            {!dead.length && <p className="empty">{v.deadEmpty}</p>}
           </ul>
         </section>
       </div>
@@ -101,39 +110,70 @@ function Detail({ c, go }) {
       <section className="card">
         <header className="card-h">
           <h2><Icon n="doc" />Deliverables</h2>
-          <div className="seg">{[['patch', 'Patch'], ['report', 'REPORT.md'], ['get', 'Download']].map(([k, l]) => <button key={k} type="button" className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
+          <div className="seg">{v.deliverables.map(([k, l]) => <button key={k} type="button" className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
         </header>
         {tab === 'patch' && (
           <>
+            {research && <p className="muted pad-s">The pipeline of the selected candidate, as a diff. <Gap k="candidateDetail" /></p>}
             <ul className="files">{Object.entries(files).map(([f, [a, d]]) => <li key={f}><span className="mono">{f}</span><span className="num"><b className="c-ok">+{a}</b> <b className="c-bad">−{d}</b></span></li>)}</ul>
             {c.diff && <pre className="diff">{c.diff.split('\n').map((l, i) => <span key={i} className={l.startsWith('+') && !l.startsWith('+++') ? 'add' : l.startsWith('-') && !l.startsWith('---') ? 'del' : l.startsWith('@@') ? 'hunk' : ''}>{l}{'\n'}</span>)}</pre>}
             {c.diff && c.diffTruncated && <p className="muted pad-s">Showing the first part of the patch. Use Download for all of it.</p>}
-            {!c.diff && <p className="muted pad-s">{c.hasPatch ? 'Loading the patch…' : 'The agent service did not attach a patch to this delivery.'}</p>}
+            {!c.diff && <p className="muted pad-s">{c.hasPatch ? 'Loading the patch…' : v.noPatch}</p>}
           </>
         )}
-        {tab === 'report' && <pre className="report">{c.reportText || report(c)}</pre>}
+        {tab === 'report' && (research && !c.reportText
+          ? <p className="muted pad-s">{c.hasReport ? 'Loading the paper…' : 'No paper was attached to this delivery.'}</p>
+          : <pre className="report">{c.reportText || report(c)}</pre>)}
         {tab === 'get' && (
           <div className="pad-s stack">
             {dl ? (
               <>
-                <div className="row-a"><Btn kind="primary" icon="doc" disabled={!c.hasPatch} why="No patch was attached" onClick={() => act.fetchArtifact(c, 'patch')}>Download patch</Btn><Btn icon="doc" disabled={!c.hasReport} why="No report was attached" onClick={() => act.fetchArtifact(c, 'report')}>Download REPORT.md</Btn></div>
+                <div className="row-a"><Btn kind="primary" icon="doc" disabled={!c.hasPatch} why={`No ${v.patchName} was attached`} onClick={() => act.fetchArtifact(c, 'patch')}>Download {v.patchName}</Btn><Btn icon="doc" disabled={!c.hasReport} why={research ? 'No paper was attached' : 'No report was attached'} onClick={() => act.fetchArtifact(c, 'report')}>Download {v.reportName}</Btn></div>
                 <p className="muted">Or fetch both from your node with the CLI:</p>
                 <Copy text={`autoresearch download ${c.id} --out ./results/${c.id}`} />
-                <Copy text={`git apply ./results/${c.id}/final.patch`} />
+                {research
+                  ? <p className="muted">The deliverable is the paper, the pipeline and the audit trail. The console holds the paper and the pipeline diff; the audit trail and the other delivered files stay in the run's delivery directory. <Gap k="artifacts" /></p>
+                  : <Copy text={`git apply ./results/${c.id}/final.patch`} />}
               </>
             ) : <p className="err">{whyNot('download')}</p>}
           </div>
         )}
       </section>
+
+      <Named c={c} />
     </>
+  )
+}
+
+function ResCard({ c, i, go }) {
+  const vd = verdictOf(c), r = resultOf(c), n = c.research?.counts
+  const kept = c.hyps.filter((h) => h.stage === 'kept').length, dead = c.hyps.filter((h) => h.stage === 'discarded').length
+  return (
+    <motion.button type="button" className={`card res${vd ? ` vt t-${vd.tone}` : ''}`} onClick={() => go('r-' + c.id)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * 0.06 }}>
+      <span className="res-h"><b>{c.name}</b>{vd ? <VerdictPill c={c} /> : <Level k="verified" />}</span>
+      <strong className={vd ? vd.cls : 'c-ok'}>{r.delta}</strong>
+      <span className="muted">{c.metric.label}: {r.base} → {r.score}{vd && <> <Level k="verified" plain={vd.tone !== 'ok'} /></>}</span>
+      {n?.open > 0 && <span className="res-warn"><Icon n="flag" s={13} />{n.open} review problem{n.open > 1 ? 's' : ''} still open</span>}
+      <span className="res-f"><span className="own"><Avatar name={userOf(c.owner).name} />{userOf(c.owner).name}</span><span className="muted num">{c.research
+        ? <>{dead + kept} candidate{dead + kept === 1 ? '' : 's'}{n?.ledger > 0 && ` · ${n.ledger} claims`} · ${spentOf(c).toFixed(0)}{c.deliveredAt && ` · ${new Date(c.deliveredAt).toLocaleDateString()}`}</>
+        : <>{kept} kept · {dead} dropped · ${spentOf(c).toFixed(0)}</>}</span></span>
+    </motion.button>
   )
 }
 
 export default function Results({ go, pick }) {
   const s = useSim()
+  const [f, setF] = useState('all')
   if (pick) return <Detail c={pick} go={go} />
-  const done = s.campaigns.filter((c) => c.life === 7)
+  const delivered = s.campaigns.filter((c) => c.life === 7)
   const run = s.campaigns.filter((c) => c.live)
+  // Filter by registered verdict; offered only when some delivered campaign is a research one.
+  const groupOf = (c) => verdictOf(c)?.key || 'code'
+  const groups = {}
+  delivered.forEach((c) => { groups[groupOf(c)] = (groups[groupOf(c)] || 0) + 1 })
+  const anyResearch = delivered.some((c) => c.research)
+  const pickF = f !== 'all' && groups[f] ? f : 'all'
+  const done = delivered.filter((c) => pickF === 'all' || groupOf(c) === pickF)
   return (
     <>
       <div className="head"><div><h1>Results</h1><p className="sub">Three levels of evidence. Screening and promoted numbers guide the search; only the verified number is reported.</p></div></div>
@@ -142,15 +182,20 @@ export default function Results({ go, pick }) {
         <div><Level k="promoted" /><span>isolated re-measurement</span></div>
         <div><Level k="verified" /><span>trusted verifier on a clean checkout, held-out data</span></div>
       </section>
+      {anyResearch && (
+        <>
+          <p className="muted small">Open research: screening and promoted are scores on public data; verified is one held-out measurement after finalize. The verdict is the registered test's answer, and a positive change without it is not a success.</p>
+          <div className="seg" role="tablist" aria-label="Filter results by verdict">
+            {[['all', 'All', delivered.length], ...['better', 'no_evidence', 'worse', 'not_tested', 'none'].map((k) => [k, VERDICTS[k].label, groups[k]]), ['code', 'Code optimisation', groups.code]].filter(([k, , n]) => k === 'all' || n > 0).map(([k, l, n]) => (
+              <button key={k} type="button" role="tab" aria-selected={pickF === k} className={pickF === k ? 'on' : ''} onClick={() => setF(k)}>{l} · {n}</button>
+            ))}
+          </div>
+        </>
+      )}
       {!done.length && <section className="card locked"><Icon n="results" s={22} /><b>No verified result yet</b><p className="muted">A campaign appears here once the verifier has re-measured its final patch on held-out data.</p></section>}
       <section className="grid-res">
         {done.map((c, i) => (
-          <motion.button key={c.id} type="button" className="card res" onClick={() => go('r-' + c.id)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}>
-            <span className="res-h"><b>{c.name}</b><Level k="verified" /></span>
-            <strong className="c-ok">{fmtDelta(c.metric, c.verified)}</strong>
-            <span className="muted">{c.metric.label}: {fmtVal(c.metric, 0)} → {fmtVal(c.metric, c.verified)}</span>
-            <span className="res-f"><span className="own"><Avatar name={userOf(c.owner).name} />{userOf(c.owner).name}</span><span className="muted num">{c.hyps.filter((h) => h.stage === 'kept').length} kept · {c.hyps.filter((h) => h.stage === 'discarded').length} dropped · ${spentOf(c).toFixed(0)}</span></span>
-          </motion.button>
+          <ResCard key={c.id} c={c} i={i} go={go} />
         ))}
       </section>
       <section className="card">

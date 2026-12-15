@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useSim, act, can, whyNot, spentOf, fmtVal, fmtDelta, tPlus, userOf, cpuRange, ACTIVE } from './store'
-import { LIFE } from './data'
-import { Icon, Pill, Num, Spark, Bar, Btn, Avatar, campStatus, Level } from './ui'
+import { useSim, act, can, whyNot, spentOf, fmtVal, fmtDelta, resultOf, tPlus, userOf, cpuRange, ACTIVE } from './store'
+import { vocab, isResearch } from './data'
+import { Icon, Pill, Num, Spark, Bar, Btn, Avatar, campStatus, Level, Gap, VerdictPill, verdictOf } from './ui'
 
 export const LifeStrip = ({ c, big }) => (
   <ol className={`life${big ? ' big' : ''}`}>
-    {LIFE.map((l, i) => {
+    {vocab(c).life.map((l, i) => {
       const st = i < c.life || c.life === 7 ? 'done' : i === c.life ? 'now' : 'todo'
       return (
         <li key={l.k} className={st} title={`${l.k} · ${l.d}`}>
@@ -27,12 +27,13 @@ function Card({ c, go }) {
   const spent = spentOf(c)
   const own = userOf(c.owner)
   const ctl = can('control', c)
+  const v = vocab(c), research = isResearch(c), [wKept, wLive, wDead] = v.countWords
   return (
     <motion.article layout className={`card camp${c.paused ? ' paused' : ''}`} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}>
       <header className="camp-h">
         <div className="camp-t">
           <a href={`#c-${c.id}`} onClick={(e) => { e.preventDefault(); go('c-' + c.id) }}>{c.name}</a>
-          <small className="mono">{c.id} · {c.repo.split('/').slice(-2).join('/')}</small>
+          <small className="mono">{c.id} · {v.sourceShort(c)}</small>
         </div>
         <Pill tone={st.tone} dot>{st.label}</Pill>
       </header>
@@ -47,18 +48,19 @@ function Card({ c, go }) {
       </div>
 
       <LifeStrip c={c} />
-      <p className="camp-act"><i className={`dot ${c.paused ? '' : 'live'}`} /><span>{c.paused ? 'Paused' : c.act}</span></p>
+      <p className="camp-act"><i className={`dot ${c.paused ? '' : 'live'}`} /><span>{c.paused ? 'Paused' : c.act}</span>{research && <><Gap k="phases" /><Gap k="live" /></>}</p>
 
       <dl className="camp-kv">
-        <div><dt>Hypotheses</dt><dd><b className="c-ok">{kept}</b> kept · <b className="c-accent">{live}</b> live · <b className="c-bad">{dead}</b> discarded</dd></div>
+        <div><dt>{v.Attempts}</dt><dd><b className="c-ok">{kept}</b> {wKept} · <b className="c-accent">{live}</b> {wLive} · <b className="c-bad">{dead}</b> {wDead}</dd></div>
         <div><dt>Spend</dt><dd>${spent.toFixed(0)} of ${c.cap}<Bar pct={spent / c.cap} tone={spent / c.cap > 0.85 ? 'warn' : 'accent'} /></dd></div>
         <div><dt>Clock</dt><dd>{tPlus(c.elapsed)} of {c.clockH}h<Bar pct={c.elapsed / (c.clockH * 3600)} tone="agent" /></dd></div>
-        <div><dt>Compute</dt><dd className="mono">{c.node} · job {c.job}{c.slot != null && <> · CPUs {cpuRange(c.slot)}</>}</dd></div>
+        <div><dt>Compute{research && <> <Gap k="compute" /></>}</dt><dd className="mono">{c.node} · job {c.job}{c.slot != null && <> · CPUs {cpuRange(c.slot)}</>}</dd></div>
       </dl>
 
       <footer className="camp-f">
         <span className="own"><Avatar name={own.name} />{own.name}</span>
         <span className="acts">
+          {research && <Gap k="commands" />}
           <Btn icon={c.paused ? 'play' : 'pause'} disabled={!ctl} why={whyNot('control')} onClick={() => act.pause(c)} aria-label={c.paused ? 'Resume' : 'Pause'} />
           <Btn icon="arrow" kind="soft" onClick={() => go('c-' + c.id)}>Open</Btn>
         </span>
@@ -70,6 +72,7 @@ function Card({ c, go }) {
 function Wizard({ onClose, go }) {
   const s = useSim()
   const me = userOf(s.me)
+  const anyResearch = s.campaigns.some(isResearch)
   const [f, setF] = useState({ name: '', repo: '', goal: '', metric: '', job: '', node: me.node || '', gpus: 1, cap: 250, clockH: 6 })
   const [err, setErr] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -93,7 +96,7 @@ function Wizard({ onClose, go }) {
   return (
     <motion.div className="scrim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.form className="modal" onSubmit={submit} onClick={(e) => e.stopPropagation()} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 16, opacity: 0 }} aria-label="New campaign">
-        <header><h2>New campaign</h2><Btn icon="x" onClick={onClose} aria-label="Close" /></header>
+        <header><h2>New campaign{anyResearch && <> <Gap k="wizard" /></>}</h2><Btn icon="x" onClick={onClose} aria-label="Close" /></header>
         <p className="sub">You hand over a repo and a goal. The agent service picks the request up, sets up AutoResearch on its own branch and runs experiments on your Slurm job. No API key needed.</p>
         <div className="form">
           <label className="span2" htmlFor="w-name">Name<input id="w-name" value={f.name} onChange={set('name')} placeholder="tokenizer encode speed" autoFocus /></label>
@@ -104,6 +107,7 @@ function Wizard({ onClose, go }) {
           <label htmlFor="w-job">Running Slurm job<input id="w-job" className="mono" value={f.job} onChange={set('job')} /></label>
           <label htmlFor="w-gpus">GPUs in the job<input id="w-gpus" type="number" min="0" max="8" value={f.gpus} onChange={set('gpus')} /></label>
           <label htmlFor="w-cap">Cost cap (USD)<input id="w-cap" type="number" min="20" value={f.cap} onChange={set('cap')} /><small className={Number(f.cap) > left ? 'c-bad' : ''}>${left.toFixed(0)} left in your monthly quota</small></label>
+          {anyResearch && <p className="span2 gap-note"><Gap k="wizard" />This form starts a code-optimisation campaign. An open-research run needs materials, a question, budget, hours and rounds, and its backend does not pick up console requests yet.</p>}
           <label htmlFor="w-clock">Wall clock (hours)<input id="w-clock" type="number" min="4" value={f.clockH} onChange={set('clockH')} /><small className={Number(f.clockH) < 4 ? 'c-bad' : ''}>At least 4 hours</small></label>
         </div>
         <div className="preflight">
@@ -127,7 +131,9 @@ export default function Fleet({ go }) {
   const total = s.slots.length, L = s.lab
   const done = s.campaigns.filter((c) => c.life === 7)
   const all = s.campaigns.filter((c) => c.live)
-  const spend = s.campaigns.reduce((a, c) => a + spentOf(c), 0)
+  // Month-to-date, from usage rows by their timestamp (the server scopes it: lab-wide for operators, own spend otherwise).
+  const op = s.role === 'operator', anyResearch = s.campaigns.some(isResearch)
+  const spend = s.monthSpend ?? s.campaigns.reduce((a, c) => a + spentOf(c), 0)
   const tested = s.campaigns.reduce((a, c) => a + c.hyps.filter((h) => h.stage === 'kept' || h.stage === 'discarded').length, 0)
   const liveH = all.reduce((a, c) => a + c.hyps.filter((h) => ACTIVE.includes(h.stage)).length, 0)
   const used = s.slots.filter((x) => x !== null).length
@@ -147,13 +153,13 @@ export default function Fleet({ go }) {
       <section className="kpis">
         <div className="kpi"><span className="lab">Running now</span><strong><Num v={all.length} /></strong><small>{liveH} hypotheses in flight</small></div>
         <div className="kpi"><span className="lab">Hypotheses settled</span><strong><Num v={tested} /></strong><small>kept or discarded, with a reason</small></div>
-        <div className="kpi"><span className="lab">Verified deliveries</span><strong><Num v={done.length} /></strong><small>patch + REPORT.md handed back</small></div>
-        <div className="kpi"><span className="lab">Lab spend this month</span><strong>$<Num v={spend} /></strong><small>through the model proxy</small></div>
+        <div className="kpi"><span className="lab">Verified deliveries</span><strong><Num v={done.length} /></strong><small>{anyResearch ? 'patch + REPORT.md, or paper + pipeline + audit trail' : 'patch + REPORT.md handed back'}</small></div>
+        <div className="kpi"><span className="lab">{op ? 'Lab spend this month' : 'Your spend this month'}{anyResearch && <Gap k="monthSpend" />}</span><strong>$<Num v={spend} /></strong><small>through the model proxy</small></div>
       </section>
 
       <section className="card rack">
         <header className="card-h">
-          <h2><Icon n="cpu" />Measurement slots</h2>
+          <h2><Icon n="cpu" />Measurement slots{anyResearch && <Gap k="slots" />}</h2>
           <span className="muted">{L.coresPerSlot} pinned cores each, CPUs {L.cpuBase}–{L.cpuBase + total * L.coresPerSlot - 1} · with all {total} leased, a new campaign is refused, not queued{s.refusals > 0 && ` · ${s.refusals} refused`}</span>
         </header>
         <div className="slots">
@@ -208,18 +214,21 @@ export default function Fleet({ go }) {
           <header className="card-h"><h2><Icon n="results" />Delivered</h2><a className="more" href="#results" onClick={(e) => { e.preventDefault(); go('results') }}>All results</a></header>
           <div className="tbl-wrap">
             <table className="tbl">
-              <thead><tr><th>Campaign</th><th>Owner</th><th>Verified score</th><th>Change</th><th>Spend</th><th>Duration</th></tr></thead>
+              <thead><tr><th>Campaign</th><th>Owner</th><th>Verified score</th><th>{anyResearch ? 'Change · verdict' : 'Change'}</th><th>Spend</th><th>Duration</th></tr></thead>
               <tbody>
-                {done.map((c) => (
-                  <tr key={c.id} onClick={() => go('r-' + c.id)} className="rowlink">
-                    <td><b>{c.name}</b><small className="mono">{c.id}</small></td>
-                    <td>{userOf(c.owner).name}</td>
-                    <td className="num">{fmtVal(c.metric, c.verified)} <Level k="verified" /></td>
-                    <td className="num c-ok">{fmtDelta(c.metric, c.verified)}</td>
-                    <td className="num">${spentOf(c).toFixed(0)}</td>
-                    <td className="num">{tPlus(c.elapsed).slice(2)}</td>
-                  </tr>
-                ))}
+                {done.map((c) => {
+                  const r = resultOf(c), vd = verdictOf(c)
+                  return (
+                    <tr key={c.id} onClick={() => go('r-' + c.id)} className="rowlink">
+                      <td><b>{c.name}</b><small className="mono">{c.id}{c.research && c.deliveredAt && ` · delivered ${new Date(c.deliveredAt).toLocaleDateString()}`}</small></td>
+                      <td>{userOf(c.owner).name}</td>
+                      <td className="num">{r.score} <Level k="verified" plain={Boolean(vd) && vd.tone !== 'ok'} /></td>
+                      <td className={`num ${vd ? vd.cls : 'c-ok'}`}>{r.delta}{vd && <> <VerdictPill c={c} /></>}</td>
+                      <td className="num">${spentOf(c).toFixed(0)}</td>
+                      <td className="num">{tPlus(c.elapsed).slice(2)}</td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>
