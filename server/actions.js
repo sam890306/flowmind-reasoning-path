@@ -72,7 +72,7 @@ const CONTROL = {
   async steer(run, c, user, { text }) {
     text = String(text || '').trim().slice(0, 1000)
     if (!text) throw new HttpError(400, 'text is required')
-    await event(run, c, 'Note to Agent 2: ' + text); await command(run, c, user, 'steer', { text }); await audit(run, user.handle, 'sent a note to ' + c.id, c.id)
+    await event(run, c, (c.research ? 'Note to the research agents: ' : 'Note to Agent 2: ') + text); await command(run, c, user, 'steer', { text }); await audit(run, user.handle, 'sent a note to ' + c.id, c.id)
   },
   async answer(run, c, user, { question, option }) {
     const [qu] = await run('select * from questions where campaign_id = $1 and qid = $2', [c.id, String(question)])

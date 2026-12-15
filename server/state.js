@@ -60,7 +60,7 @@ export async function buildState(user, sinceVersion) {
   const usage = (await q(
     `select call_id, campaign_id, role, tokens, usd, status, at from usage where ($1::boolean or owner_id = $2) order by at desc limit 40`, [op, user.id]))
     .map((l) => ({ id: l.call_id, campaign: l.campaign_id, role: l.role, tokens: l.tokens, usd: l.usd, status: l.status, at: l.at }))
-  const [{ s: monthSpend }] = await q(`select coalesce(sum(usd), 0) as s from usage where status = 200 and at >= date_trunc('month', now())`)
+  const [{ s: monthSpend }] = await q(`select coalesce(sum(usd), 0) as s from usage where status = 200 and at >= date_trunc('month', now()) and ($1::boolean or owner_id = $2)`, [op, user.id])
   const [{ k: refusedCalls }] = await q(`select count(*)::int as k from usage where status <> 200 and at >= date_trunc('month', now()) and ($1::boolean or owner_id = $2)`, [op, user.id])
 
   const tokens = (await q(
