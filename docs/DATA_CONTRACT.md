@@ -19,12 +19,12 @@ What the console shows, where every number comes from, and how the agent service
 
 | Screen | Data | Source |
 | --- | --- | --- |
-| Campaigns: KPI row | running count, hypotheses settled, deliveries, month spend | derived from campaigns, hypotheses, usage |
+| Campaigns: KPI row | running count, hypotheses settled, deliveries, month spend | derived from campaigns, hypotheses, usage (`monthSpend`: usage rows of the current month; lab-wide for operators, own campaigns otherwise) |
 | Campaigns: measurement slots | `lab.slots`, `campaign.slot` | slot is allocated by the console at create; the agent may override |
 | Campaign card / header | name, repo, sha, goal, metric, owner, node, job, gpus, cap, clock, phase, activity, paused | `state` records |
 | Score and sparkline | `best`, `series[]` | derived from kept hypotheses (or `state.best` if the agent reports it) |
 | Lifecycle strip | `phase`, `phaseProgress` | `state` |
-| Live topology | phase + stages of in-flight hypotheses | `state`, `hypothesis` |
+| Run journal | phase, activity, latest feed event, hypotheses in flight or to review | `state`, `event`, `hypothesis` |
 | Live feed | events (`src`, `kind`, `text`, `hyp`, `t`) | `event` records, plus events the console writes for teammate actions |
 | Questions | id, text, options, answer | `question` records; the answer is written by the console |
 | Hypothesis board, lineage, drawer | id, parent, title, why, plan, files, stage, progress, marks, screen, promoted, workers, fate, rejection | `hypothesis` records |
@@ -32,6 +32,7 @@ What the console shows, where every number comes from, and how the agent service
 | Spend by role, cost per hypothesis, quota used | usd per role / hypothesis / owner | `usage` records (one per model-proxy call) |
 | Proxy ledger, refused calls | call id, role, tokens, usd, status (200 / 402 / 403) | `usage` records |
 | Results | `verified`, `screenTotal`, `best`, `patch`, `report`, `stopWhy` | `state` at delivery |
+| Verdict, frozen protocol, hypothesis ledger, paper review, agents, round chain, caveats, backends | `research` | `state.research` (open-research campaigns only, §9) |
 | Access: members, approvals | users, roles, quotas | Google sign-in + operator actions (console only) |
 | Access: tokens, audit log | tokens, audit rows | console only |
 | Rail: "Agent service connected" | `lab.agent_seen_at` | touched by every ingest and command poll |
@@ -80,6 +81,9 @@ Gains (`screen`, `promoted`, `best`, `verified`) are fractions relative to the b
 - **Stage timestamps.** When a hypothesis changes stage the console stamps `marks[stage]` with the campaign's `elapsed`, and `marks.end` on `kept` / `discarded`. Send `marks` only to back-fill.
 - **Derived score.** When a hypothesis becomes `kept` the console recomputes `screenTotal` and, unless the agent has ever sent `state.best`, `best` (compounded gains) and appends a point to `series`.
 - **Derived spend.** Each new `usage` row with status 200 adds to the campaign's spend for that role, the hypothesis cost and the owner's month-to-date total. Rows with 402 / 403 are listed but not charged.
+- **Nulls.** A `state` field sent as `null` is treated as not sent unless the field can really be empty (`slot`, `stopWhy`, `evalSha`, `verified`, `patch`, `report`). A new campaign without `cap` or `clockH` is registered with 0, which the console shows as "no cap recorded". `state.metric` must be an object.
+- **Fate.** `fate` is upper-cased and must be one of the listed values; anything else is a 400. The UI still shows an unknown stored fate as plain text instead of failing.
+- **Usage time.** A usage row may carry `"at"` (ISO-8601), the time the call really happened; it defaults to the time of ingest and is never in the future. Month-to-date spend and quotas are computed from it, so a back-filled run should send it.
 - **Idempotency.** Safe to retry a whole batch: `events` are de-duplicated on `id` (optional but recommended), `usage` on `id` (required), `logs` on `(hyp, seq)`, `questions` on `id`. State and hypotheses are last-write-wins.
 - **Terminal states.** `phase: "delivered"` or a `status` other than `running` releases the slot.
 - **Limits.** 4.5 MB per request; per batch 200 hypotheses, 500 events, 1000 logs, 1000 usage rows. The console keeps all events and shows the latest 500 per campaign.
@@ -161,7 +165,7 @@ Postgres, one schema (`server/schema.js`), applied automatically on first reques
 | --- | --- |
 | `lab` | one row: name, slot layout, change counter, last agent contact |
 | `users`, `tokens`, `audit` | people, hashed API tokens, operator-visible audit trail |
-| `campaigns` | one row per campaign: config, phase, score, spend by role, series, patch, report |
+| `campaigns` | one row per campaign: config, phase, score, spend by role, series, patch, report, `research` (jsonb, null for a code-optimisation campaign) |
 | `hypotheses` | one JSON document per hypothesis, keyed `(campaign, id)` |
 | `events`, `hyp_logs`, `questions`, `usage` | append-only streams from the agent |
 | `commands` | console → agent queue |
@@ -172,3 +176,49 @@ Postgres, one schema (`server/schema.js`), applied automatically on first reques
 - Retention: events, logs and usage rows are kept forever; `GET /api/state` returns every campaign.
 - Large patches (> ~3 MB) should move to object storage.
 - A device-code flow for `autoresearch login` so tokens are not copy-pasted.
+
+## 9. Open research: `state.research`
+
+One optional object inside `state`. A campaign without it is a code-optimisation campaign and renders exactly as described above. A campaign with it is an open-research campaign: the console switches vocabulary (materials and protocol instead of repo and sha, candidates instead of hypotheses, paper + pipeline + audit trail instead of patch + REPORT.md), colours the result by the registered verdict, and shows the panels listed below. Everything in the object is optional.
+
+```jsonc
+"research": {
+  "kind": "open_research",
+  "verdict": "better",                    // better | no_evidence | worse | not_tested | null; anything else is a 400
+  "score": 0.9688, "baseline": 0.6105,    // absolute held-out values, in the metric's own unit
+  "comparedAgainst": "selected",          // what the baseline was (free text)
+  "caveats": ["…"],                       // ≤ 50
+  "materials": { "name": "oncology_round21", "digest": "33d61f…" },
+  "protocol": { "sha": "40422e…", "partitionsSha": "17a540…", "frozenAt": 1242,   // campaign-clock seconds
+                "metric": "full text of the registered metric and decision rule",
+                "direction": "maximize", "metricNames": ["r2", "rmse"], "reserved": false },
+  "round": { "previous": "c-cb10…", "next": null, "decision": "stop", "lineage": ["c-4e1d…", "c-133b…"] },   // campaign ids
+  "ledger": [{ "id": "h_89d6…", "author": "analyst", "statement": "…", "rationale": "…", "testPlan": "…",
+               "state": "supported",      // proposed | supported | refuted | abandoned | free text
+               "check": "upheld",         // second agent's check: upheld | disputed | null
+               "history": [{ "state": "supported", "by": "reviewer", "note": "…", "t": 2210 }] }],   // ≤ 300, history ≤ 20 each
+  "review": { "summary": "…", "problems": ["…"], "answer": "writer's reply", "recheck": "referee's second look", "open": 3 },
+  "agents": [{ "id": "a_…", "role": "designer", "task": "…", "state": "done", "turns": 13, "parent": "supervisor" }],   // ≤ 200
+  "backends": { "execution": "DockerSandbox", "agent": "ClaudeCliProvider" },
+  "spend": { "settled": 13.84, "held": 0, "unknownAtCeiling": 0.8 },
+  "figures": ["fig1.png"], "artifacts": ["power_statement.md"],   // names only, ≤ 100 / ≤ 200
+  "startedAt": "2026-12-11T03:10:00Z", "deliveredAt": "2026-12-11T09:28:00Z"
+}
+```
+
+- **Merge.** Shallow: a key present in the batch replaces that key, a key sent as `null` removes it, absent keys are kept. Unknown keys are dropped. Arrays over their limit are cut, strings are truncated (statements 4 000 characters, the protocol metric 8 000, tasks 1 000).
+- **Validation.** `research` and its sub-objects must be objects, lists must be arrays, dates must parse; otherwise 400 and nothing in the batch is applied.
+- **Real dates.** `startedAt` / `deliveredAt` overwrite the campaign's `createdAt` / `deliveredAt`, so a back-filled run sorts and displays by when it really ran.
+- **Verdict.** It decides how a result is coloured and worded: `better` success, `no_evidence` amber, `worse` danger, `not_tested` and no verdict muted. A positive number with `no_evidence` is not a success. The verdict is shown once the campaign is delivered.
+- **Zero baseline.** When `metric.baseline` is 0 the metric is already a difference: gains are read as absolute changes in the metric's unit and no percentage is shown. When `research.score` and `research.baseline` are both present the result is shown as `baseline → score` with the delta computed from those two values.
+- **Roles.** `usage[].role` may be `supervisor designer implementer analyst reviewer writer referee` besides the original four; spend views show every role that spent anything.
+- **Hypotheses vs ledger.** `hypotheses` stay what they are, attempts; for a research campaign the UI calls them candidates. `research.ledger` holds the scientific claims and is shown separately.
+
+### Where it is returned
+
+- `GET /api/state` → each campaign carries `research` (or `null`) with the small fields only: `kind verdict score baseline comparedAgainst materials round backends spend startedAt deliveredAt`, plus `protocolSha` and `counts: { ledger, agents, caveats, figures, artifacts, problems, open, reviewed, protocol }`.
+- `GET /api/campaigns/<id>` → `research: { protocol, ledger, review, agents, caveats, figures, artifacts }` (those present), next to `events`, `logs`, `report` and the patch excerpt.
+
+### What the research backend does not send or consume yet
+
+The console keeps the features and marks each of these where it appears; Usage → Gaps lists them (source: `GAPS` in `src/console/data.js`): console → backend commands (pause, resume, steer, finalize, raise cap, create), questions, live streaming, phases for design / protocol freeze / reporting / paper review, measurement slots and pinned cores, node / Slurm job / GPUs / branch, per-role caps, usage timestamps for back-filled runs, per-candidate plan / files / log / cost, the reason a candidate was not selected, candidate lineage and ledger links, figure and artifact files.
