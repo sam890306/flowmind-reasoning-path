@@ -174,6 +174,24 @@ export const GAPS = {
   candidateCost: ['Cost per candidate', 'Usage rows carry no candidate id, so spend cannot be attributed to a candidate.'],
   rejection: ['Why a candidate was not selected', 'The feeder marks every non-selected candidate CUT with a fixed sentence. The real reason is not sent.'],
   lineage: ['Candidate lineage and ledger links', 'Candidates carry no parent, and ledger hypotheses are not linked to the candidates that test them.'],
+  plain: ['Plain-language meaning of the headline number', 'The runtime does not yet write a plain-language statement of what the headline number means; this sentence is assembled by the console from metric names.'],
+  reviewStatus: ['Status of each review problem', 'Only the number of problems still open at delivery is sent, not which ones, so a single problem cannot be marked resolved or open unless all or none are.'],
   figures: ['Figures', 'Only file names are sent. The image files are not uploaded, so they cannot be shown or downloaded.'],
   artifacts: ['Artifacts and audit trail', 'Only file names are sent. The paper and the pipeline diff are uploaded; the other delivered files and the audit trail are not.'],
+}
+
+/* Jargon explained in place: <Term k="…"/> shows the word with this text as its title. */
+export const GLOSSARY = {
+  screening: 'Screening: the first score a candidate gets, on public data. It guides the search and is not the reported result.',
+  promoted: 'Promoted: a second, repeated score on public data for a candidate that passed screening. Still not the reported result.',
+  verified: 'Verified (held-out): one measurement of the selected candidate on data no research agent ever saw, taken once after finalize. This is the reported result.',
+  'held-out': 'Held-out data: samples set aside by the frozen split before research began. Research agents never see them.',
+  freeze: 'Protocol freeze: the moment the evaluation (split, metric, baseline, decision rule) is hashed and can no longer change. Research starts after it.',
+  finalize: 'Finalize: every agent is frozen and one candidate is selected for the single held-out measurement.',
+  candidate: 'Candidate: one attempt, a snapshot of a pipeline published by a research agent and scored on public data.',
+  ledger: 'Hypothesis ledger: the scientific claims the agents registered, each with its fate. A claim is not a candidate.',
+  referee: 'Referee: an agent that reads the paper before delivery and lists problems; the writer answers and the referee rechecks.',
+  baseline: 'Baseline: the reference method the designers froze with the protocol. Every result is read against it.',
+  verdict: 'Verdict: the answer of the test the designers registered before seeing held-out data: better, no evidence, worse, or not tested.',
+  interval: 'Interval: the range the evaluator reported around the effect. If it includes zero, the data do not distinguish the method from the baseline.',
 }

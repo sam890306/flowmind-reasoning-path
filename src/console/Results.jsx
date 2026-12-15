@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useSim, act, can, whyNot, spentOf, fmtVal, fmtDelta, resultOf, tPlus, userOf, watchCampaign } from './store'
 import { VERDICTS, vocab, isResearch, reasonLabel } from './data'
-import { Icon, Pill, Num, Bar, Btn, Level, Copy, Avatar, Gap, Goal, VerdictPill, verdictOf } from './ui'
-import { ResearchRecord, Named, Compared } from './Research'
+import { Icon, Pill, Num, Bar, Btn, Level, Copy, Avatar, Gap, Goal, Term, Clamp, Id, usd, fmtDate, VerdictPill, verdictOf } from './ui'
+import { ResearchRecord, Named, Compared, Protocol, Ledger, Review, Agents, Rounds, Caveats, Backends } from './Research'
+import Benchmark, { useReplay, summaryOf } from './Benchmark'
+import { fmtMetric } from './metrics'
 
 function report(c) {
   const m = c.metric
@@ -30,6 +32,100 @@ function report(c) {
   ].join('\n')
 }
 
+/* Open research: answer first, then the evidence, how it was produced, the scrutiny, and last cost and people. */
+function ResearchDetail({ c, go }) {
+  const replay = useReplay(c)
+  const [tab, setTab] = useState('report')
+  const v = vocab(c), dl = can('download'), n = c.research.counts || {}
+  const kept = c.hyps.filter((h) => h.stage === 'kept'), dead = c.hyps.filter((h) => h.stage === 'discarded')
+  const [allDead, setAllDead] = useState(false)
+  const score = (h) => (h.rej?.ev || []).map(([k, val]) => `${k} ${val}`).join(' · ')
+  // Raw public scores of a candidate, in the campaign's own metric (not a percentage against anything).
+  const publicScores = (h) => ['screening', 'promoted'].map((st) => [st, (c.research.benchmark?.measurements || []).filter((x) => x.hyp === h.id && x.stage === st).pop()?.score])
+    .filter(([, x]) => x != null).map(([st, x]) => `${st} ${fmtMetric(x)}`).join(' · ')
+  return (
+    <>
+      <div className="head">
+        <div>
+          <button type="button" className="crumb" onClick={() => go('results')}><Icon n="back" s={14} />Results</button>
+          <h1>{c.name} <Pill tone="ok" dot>Delivered</Pill><VerdictPill c={c} /></h1>
+          <p className="meta"><Id v={c.id} /><span>materials <b>{v.sourceShort(c)}</b></span><span>delivered {fmtDate(c.deliveredAt, true)}</span><span>{tPlus(c.elapsed).slice(2)} h:m · {usd(spentOf(c))}</span></p>
+        </div>
+        <div className="head-a"><Btn icon="arrow" onClick={() => go('c-' + c.id)}>Open the run</Btn></div>
+      </div>
+      <div className="question"><span className="lab">The question this round was asked</span><Goal text={c.goal} /></div>
+
+      <Benchmark c={c} replay={replay} onPick={() => go('c-' + c.id)} metricsOpen />
+
+      <h2 className="sect">How it was produced<small>the frozen evaluation, the attempts and what was handed back</small></h2>
+      <Protocol c={c} />
+      <div className="two">
+        <section className="card">
+          <header className="card-h"><h2><Icon n="check" />{v.keptHead}</h2><span className="muted">the one <Term k="candidate">candidate</Term> measured on <Term k="held-out">held-out data</Term></span></header>
+          <ul className="grave">
+            {kept.map((h) => <li key={h.id}><span><b className="mono">{h.id}</b>{h.t}</span><Pill tone="ok">selected</Pill><small>{publicScores(h) ? `scores on public data: ${publicScores(h)}` : 'its public scores were not sent'}</small></li>)}
+            {!kept.length && <p className="empty pad-s">{v.keptEmpty}</p>}
+          </ul>
+        </section>
+        <section className="card">
+          <header className="card-h"><h2><Icon n="x" />{v.deadHead}<Gap k="rejection" /></h2><span className="muted">{dead.length} scored on public data only</span></header>
+          <ul className="grave">
+            {(allDead ? dead : dead.slice(0, 5)).map((h) => <li key={h.id}><span><b className="mono">{h.id}</b>{h.t}</span><Pill>{reasonLabel(h.fate, v)}</Pill>{score(h) && <small>{score(h)}</small>}</li>)}
+            {dead.length > 5 && <li className="more-row"><button type="button" className="link" onClick={() => setAllDead(!allDead)}>{allDead ? 'Show fewer' : `Show all ${dead.length}`}</button></li>}
+            {!dead.length && <p className="empty pad-s">{v.deadEmpty}</p>}
+          </ul>
+        </section>
+      </div>
+      <section className="card">
+        <header className="card-h">
+          <h2><Icon n="doc" />Deliverables</h2>
+          <div className="seg">{[['report', 'Paper'], ['patch', 'Pipeline'], ['get', 'Download']].map(([k, l]) => <button key={k} type="button" className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
+        </header>
+        {tab === 'report' && (c.reportText ? <pre className="report paper">{c.reportText}</pre> : <p className="muted pad-s">{c.hasReport ? 'Loading the paper…' : 'No paper was attached to this delivery.'}</p>)}
+        {tab === 'patch' && (
+          <>
+            <p className="muted pad-s">The pipeline of the selected candidate, as a diff. <Gap k="candidateDetail" /></p>
+            {c.diff && <pre className="diff">{c.diff.split('\n').map((l, i) => <span key={i} className={l.startsWith('+') && !l.startsWith('+++') ? 'add' : l.startsWith('-') && !l.startsWith('---') ? 'del' : l.startsWith('@@') ? 'hunk' : ''}>{l}{'\n'}</span>)}</pre>}
+            {c.diff && c.diffTruncated && <p className="muted pad-s">Showing the first part of the diff. Use Download for all of it.</p>}
+            {!c.diff && <p className="muted pad-s">{c.hasPatch ? 'Loading the pipeline diff…' : v.noPatch}</p>}
+          </>
+        )}
+        {tab === 'get' && (
+          <div className="pad-s stack">
+            {dl ? (
+              <>
+                <div className="row-a"><Btn kind="primary" icon="doc" disabled={!c.hasReport} why="No paper was attached" onClick={() => act.fetchArtifact(c, 'report')}>Download paper</Btn><Btn icon="doc" disabled={!c.hasPatch} why="No pipeline diff was attached" onClick={() => act.fetchArtifact(c, 'patch')}>Download pipeline diff</Btn></div>
+                <p className="muted">Or fetch both with the CLI:</p>
+                <Copy text={`autoresearch download ${c.id} --out ./results/${c.id}`} />
+                <p className="muted prose">The deliverable is the paper, the pipeline and the audit trail. The console holds the paper and the pipeline diff; the audit trail and the other delivered files stay in the run's delivery directory. <Gap k="artifacts" /></p>
+              </>
+            ) : <p className="err">{whyNot('download')}</p>}
+          </div>
+        )}
+      </section>
+      <Named c={c} />
+
+      <h2 className="sect">Scrutiny<small>what limits the result, and who checked it</small></h2>
+      <Caveats c={c} />
+      <Review c={c} />
+      <Ledger c={c} />
+      {!n.caveats && !n.reviewed && !n.ledger && <p className="muted">No caveats, paper review or hypothesis ledger were recorded for this run.</p>}
+
+      <h2 className="sect">Cost and people<small>what it took</small></h2>
+      <section className="kpis">
+        <div className="kpi"><span className="lab">Spend</span><strong>{usd(spentOf(c))}</strong><small>{c.cap > 0 ? `of $${c.cap} cap` : 'no cap recorded'}</small></div>
+        <div className="kpi"><span className="lab">Duration</span><strong>{tPlus(c.elapsed).slice(2)}</strong><small>hours:minutes{c.clockH > 0 && ` of ${c.clockH}h`}</small></div>
+        <div className="kpi"><span className="lab">{v.Attempts}</span><strong>{c.hyps.length}</strong><small>{kept.length} selected · {dead.length} not selected</small></div>
+        <div className="kpi"><span className="lab">Agents</span><strong>{n.agents || '—'}</strong><small>spawned over the run</small></div>
+      </section>
+      {c.stopWhy && <section className="card pad"><span className="lab">Why the run was closed</span><Clamp text={c.stopWhy} lines={2} /></section>}
+      <Backends c={c} />
+      <Rounds c={c} go={go} to="r-" />
+      <Agents c={c} />
+    </>
+  )
+}
+
 function Detail({ c, go }) {
   const m = c.metric
   const [tab, setTab] = useState('patch')
@@ -41,6 +137,7 @@ function Detail({ c, go }) {
   const dl = can('download')
   const v = vocab(c), research = isResearch(c), vd = verdictOf(c), res = resultOf(c)
   const plain = Boolean(vd) && vd.tone !== 'ok'
+  if (research) return <ResearchDetail c={c} go={go} />
   const ladder = [['screening', c.screenTotal, v.levels.screening], ['promoted', c.best, v.levels.promoted], ['verified', c.verified, v.levels.verified]]
   return (
     <>
@@ -146,16 +243,25 @@ function Detail({ c, go }) {
 }
 
 function ResCard({ c, i, go }) {
-  const vd = verdictOf(c), r = resultOf(c), n = c.research?.counts
+  const vd = verdictOf(c), r = resultOf(c), n = c.research?.counts, sum = c.research ? summaryOf(c) : null
   const kept = c.hyps.filter((h) => h.stage === 'kept').length, dead = c.hyps.filter((h) => h.stage === 'discarded').length
   return (
     <motion.button type="button" className={`card res${vd ? ` vt t-${vd.tone}` : ''}`} onClick={() => go('r-' + c.id)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * 0.06 }}>
       <span className="res-h"><b>{c.name}</b>{vd ? <VerdictPill c={c} /> : <Level k="verified" />}</span>
-      <strong className={vd ? vd.cls : 'c-ok'}>{r.delta}</strong>
-      <span className="muted">{c.metric.label}: {r.base} → {r.score}{vd && <> <Level k="verified" plain={vd.tone !== 'ok'} /></>}</span>
+      {sum ? (
+        <>
+          <strong className={`res-sum ${vd ? vd.cls : ''}`}>{sum.head}</strong>
+          <span className="muted">{sum.notes.join(' · ') || 'held-out result'} <Level k="verified" plain={!vd || vd.tone !== 'ok'} /></span>
+        </>
+      ) : (
+        <>
+          <strong className={vd ? vd.cls : 'c-ok'}>{r.delta}</strong>
+          <span className="muted">{c.metric.label}: {r.base} → {r.score}{vd && <> <Level k="verified" plain={vd.tone !== 'ok'} /></>}</span>
+        </>
+      )}
       {n?.open > 0 && <span className="res-warn"><Icon n="flag" s={13} />{n.open} review problem{n.open > 1 ? 's' : ''} still open</span>}
       <span className="res-f"><span className="own"><Avatar name={userOf(c.owner).name} />{userOf(c.owner).name}</span><span className="muted num">{c.research
-        ? <>{dead + kept} candidate{dead + kept === 1 ? '' : 's'}{n?.ledger > 0 && ` · ${n.ledger} claims`} · ${spentOf(c).toFixed(0)}{c.deliveredAt && ` · ${new Date(c.deliveredAt).toLocaleDateString()}`}</>
+        ? <>{dead + kept} candidate{dead + kept === 1 ? '' : 's'}{n?.ledger > 0 && ` · ${n.ledger} claims`} · {usd(spentOf(c))}{c.deliveredAt && ` · ${fmtDate(c.deliveredAt)}`}</>
         : <>{kept} kept · {dead} dropped · ${spentOf(c).toFixed(0)}</>}</span></span>
     </motion.button>
   )

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSim, act, can, whyNot, spentOf, fmtVal, fmtDelta, resultOf, tPlus, userOf, cpuRange, ACTIVE } from './store'
 import { vocab, isResearch } from './data'
-import { Icon, Pill, Num, Spark, Bar, Btn, Avatar, campStatus, Level, Gap, VerdictPill, verdictOf } from './ui'
+import { Icon, Pill, Num, Spark, Bar, Btn, Avatar, campStatus, Level, Gap, Id, usd, fmtDate, VerdictPill, verdictOf } from './ui'
+import { summaryOf } from './Benchmark'
 
 export const LifeStrip = ({ c, big }) => (
   <ol className={`life${big ? ' big' : ''}`}>
@@ -214,17 +215,21 @@ export default function Fleet({ go }) {
           <header className="card-h"><h2><Icon n="results" />Delivered</h2><a className="more" href="#results" onClick={(e) => { e.preventDefault(); go('results') }}>All results</a></header>
           <div className="tbl-wrap">
             <table className="tbl">
-              <thead><tr><th>Campaign</th><th>Owner</th><th>Verified score</th><th>{anyResearch ? 'Change · verdict' : 'Change'}</th><th>Spend</th><th>Duration</th></tr></thead>
+              <thead><tr><th>Campaign</th><th>Owner</th><th>{anyResearch ? 'Verified result' : 'Verified score'}</th><th>{anyResearch ? 'Change · verdict' : 'Change'}</th><th>Spend</th><th>Duration</th></tr></thead>
               <tbody>
                 {done.map((c) => {
-                  const r = resultOf(c), vd = verdictOf(c)
+                  const r = resultOf(c), vd = verdictOf(c), sum = c.research ? summaryOf(c) : null
                   return (
                     <tr key={c.id} onClick={() => go('r-' + c.id)} className="rowlink">
-                      <td><b>{c.name}</b><small className="mono">{c.id}{c.research && c.deliveredAt && ` · delivered ${new Date(c.deliveredAt).toLocaleDateString()}`}</small></td>
+                      <td><b>{c.name}</b>{c.research ? <small><Id v={c.id} />{c.deliveredAt && ` · delivered ${fmtDate(c.deliveredAt)}`}</small> : <small className="mono">{c.id}</small>}</td>
                       <td>{userOf(c.owner).name}</td>
-                      <td className="num">{r.score} <Level k="verified" plain={Boolean(vd) && vd.tone !== 'ok'} /></td>
-                      <td className={`num ${vd ? vd.cls : 'c-ok'}`}>{r.delta}{vd && <> <VerdictPill c={c} /></>}</td>
-                      <td className="num">${spentOf(c).toFixed(0)}</td>
+                      {sum
+                        ? <td className="sum-cell"><b className={vd ? vd.cls : ''}>{sum.head}</b><small>{sum.notes.slice(0, 2).join(' · ') || 'held-out result'}</small></td>
+                        : <td className="num">{r.score} <Level k="verified" plain={Boolean(vd) && vd.tone !== 'ok'} /></td>}
+                      {sum
+                        ? <td>{vd && <VerdictPill c={c} />}</td>
+                        : <td className={`num ${vd ? vd.cls : 'c-ok'}`}>{r.delta}{vd && <> <VerdictPill c={c} /></>}</td>}
+                      <td className="num">{c.research ? usd(spentOf(c)) : `$${spentOf(c).toFixed(0)}`}</td>
                       <td className="num">{tPlus(c.elapsed).slice(2)}</td>
                     </tr>
                   )

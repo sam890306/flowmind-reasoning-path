@@ -202,6 +202,14 @@ One optional object inside `state`. A campaign without it is a code-optimisation
   "backends": { "execution": "DockerSandbox", "agent": "ClaudeCliProvider" },
   "spend": { "settled": 13.84, "held": 0, "unknownAtCeiling": 0.8 },
   "figures": ["fig1.png"], "artifacts": ["power_statement.md"],   // names only, ≤ 100 / ≤ 200
+  "benchmark": {                          // the campaign's own benchmark; nothing about it is fixed
+    "metricText": "what is measured and the decision rule, as registered", "direction": "maximize",
+    "score": 0.0206, "baseline": 0.0, "verdict": "no_evidence", "plain": null,   // plain: a sentence saying what the number means, when the runtime writes one
+    "heldout": { "auroc_method": 0.831, "auroc_baseline": 0.8104, "delta_auroc": 0.0206, "delta_auroc_ci_low": -0.0131, "delta_auroc_ci_high": 0.058, "n_pairs": 290 },
+    "heldoutBaseline": { "auroc_method": 0.8104, "delta_auroc": 0.0 },            // the same evaluator on the baseline candidate
+    "measurements": [{ "candidate": "p_0b32b32cf6d8", "hyp": "H-014", "stage": "screening", "score": 0.0285, "verdict": "better", "t": 9120,
+                       "metrics": { "auroc_method": 0.82, "delta_auroc": 0.0285 } }]   // ≤ 300, time order; hyp is a hypothesis id or "baseline"
+  },
   "startedAt": "2026-12-11T03:10:00Z", "deliveredAt": "2026-12-11T09:28:00Z"
 }
 ```
@@ -214,11 +222,22 @@ One optional object inside `state`. A campaign without it is a code-optimisation
 - **Roles.** `usage[].role` may be `supervisor designer implementer analyst reviewer writer referee` besides the original four; spend views show every role that spent anything.
 - **Hypotheses vs ledger.** `hypotheses` stay what they are, attempts; for a research campaign the UI calls them candidates. `research.ledger` holds the scientific claims and is shown separately.
 
+### `research.benchmark`: rendered from data
+
+Every campaign designs its own metric, so the console knows no metric by name. `heldout`, `heldoutBaseline` and each `metrics` object are `{ name: number }` maps: non-numeric values are dropped and each map is cut at 80 keys. The benchmark view (`src/console/metrics.js`, `Benchmark.jsx`) is built from naming patterns only:
+
+- **Primary metric**: the `heldout` key whose value equals `score`; a delta-like name (`delta_*`, `*_diff`, `*_gain`, `d<metric>`) wins a tie. With no match the score is shown as "score".
+- **Method / baseline pairs**: `<x>_method` + `<x>_baseline`, `method_<x>` + `baseline_<x>`, or `<x>` + `baseline_<x>` / `<x>_base`.
+- **Interval**: a low / high key pair (`*_ci_low|lo|lower` + `*_ci_high|hi|upper`, `ci95_lo_*`, `*_p05` + `*_p95`) named after the primary; an unnamed or `score_` interval only when it contains the primary value; otherwise an interval on an effect key (`gain_ci_*`, `diff_ci_*`). `half_width*` is shown as ± with no claim about zero. A level (95 %, 90 %) is stated only when the name states it.
+- **p-value**: a key with a `p` token (never `p05`-style percentiles or a `worse` tail); **sample size**: `n_pairs`, `n_scored`, `n_eval`, … in that order.
+- One sentence is assembled from what was found and never says more; `plain`, when sent, replaces it. Every key is also listed, grouped as comparison pairs, effect and uncertainty, tests, counts, fractions, other.
+- `measurements` drive the evidence chart and the replay: each point is drawn at its `t`, any numeric key can be plotted, and the same clock filters the feed and the candidate board. A live campaign is the same view with the clock pinned to `elapsed`.
+
 ### Where it is returned
 
-- `GET /api/state` → each campaign carries `research` (or `null`) with the small fields only: `kind verdict score baseline comparedAgainst materials round backends spend startedAt deliveredAt`, plus `protocolSha` and `counts: { ledger, agents, caveats, figures, artifacts, problems, open, reviewed, protocol }`.
-- `GET /api/campaigns/<id>` → `research: { protocol, ledger, review, agents, caveats, figures, artifacts }` (those present), next to `events`, `logs`, `report` and the patch excerpt.
+- `GET /api/state` → each campaign carries `research` (or `null`) with the small fields only: `kind verdict score baseline comparedAgainst materials round backends spend startedAt deliveredAt`, plus `protocolSha`, `counts: { ledger, agents, caveats, figures, artifacts, problems, open, reviewed, protocol, benchmark, measurements }` and `headline: { heldout, score, baseline, direction, plain }` (the held-out numbers only, from which cards build their one-line summary).
+- `GET /api/campaigns/<id>` → `research: { protocol, ledger, review, agents, caveats, figures, artifacts, benchmark }` (those present), next to `events`, `logs`, `report` and the patch excerpt.
 
 ### What the research backend does not send or consume yet
 
-The console keeps the features and marks each of these where it appears; Usage → Gaps lists them (source: `GAPS` in `src/console/data.js`): console → backend commands (pause, resume, steer, finalize, raise cap, create), questions, live streaming, phases for design / protocol freeze / reporting / paper review, measurement slots and pinned cores, node / Slurm job / GPUs / branch, per-role caps, usage timestamps for back-filled runs, per-candidate plan / files / log / cost, the reason a candidate was not selected, candidate lineage and ledger links, figure and artifact files.
+The console keeps the features and marks each of these where it appears; Usage → Gaps lists them (source: `GAPS` in `src/console/data.js`): console → backend commands (pause, resume, steer, finalize, raise cap, create), questions, live streaming, phases for design / protocol freeze / reporting / paper review, measurement slots and pinned cores, node / Slurm job / GPUs / branch, per-role caps, usage timestamps for back-filled runs, per-candidate plan / files / log / cost, the reason a candidate was not selected, candidate lineage and ledger links, figure and artifact files, a plain-language statement of what the headline number means (`benchmark.plain`), which review problems are still open (only their count is sent).

@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import { useSim, act, can, whyNot, spentOf, rolesOf, resultOf, fmtVal, fmtDelta, tPlus, userOf, cpuRange, logFor, ACTIVE } from './store'
 import { ROLE_SHARE, roleOf, vocab, isResearch, reasonLabel } from './data'
-import { Icon, Pill, Num, Ring, Bar, Btn, Avatar, campStatus, Level, stageTone, stageLabel, srcOf, Gap, Goal, VerdictPill, verdictOf } from './ui'
+import { Icon, Pill, Num, Ring, Bar, Btn, Avatar, campStatus, Level, stageTone, stageLabel, srcOf, Gap, Goal, Id, Term, Clamp, usd, VerdictPill, verdictOf } from './ui'
+import Benchmark, { useReplay, viewAt, analysisOf } from './Benchmark'
+import { sentence } from './metrics'
 import { ResearchRecord, Backends, Named, Compared, hasRecord } from './Research'
 
 function RunJournal({ c, live, onPick, onViewHypotheses }) {
@@ -387,9 +389,12 @@ export default function Campaign({ c, go }) {
   const ctl = can('control', c)
   const own = userOf(c.owner)
   const spent = spentOf(c)
-  const kept = c.hyps.filter((h) => h.stage === 'kept')
-  const dead = c.hyps.filter((h) => h.stage === 'discarded')
-  const live = c.hyps.filter((h) => ACTIVE.includes(h.stage))
+  // Open research: one clock (replay, or now) decides what the page shows. Pinned, `at` is the campaign itself.
+  const replay = useReplay(c)
+  const at = c.research ? viewAt(c, replay) : c
+  const kept = at.hyps.filter((h) => h.stage === 'kept')
+  const dead = at.hyps.filter((h) => h.stage === 'discarded')
+  const live = at.hyps.filter((h) => ACTIVE.includes(h.stage))
   const selH = sel && c.hyps.find((h) => h.id === sel)
   useEffect(() => {
     const esc = (e) => e.key === 'Escape' && setSel(null)
@@ -402,6 +407,7 @@ export default function Campaign({ c, go }) {
   const score = c.life === 7 ? c.verified : c.best
   const v = vocab(c), research = isResearch(c), vd = verdictOf(c), res = resultOf(c), [wKept, wLive, wDead] = v.countWords
   const record = hasRecord(c)
+  const bmA = research ? analysisOf(c) : null
   return (
     <>
       <div className="head">
@@ -409,7 +415,7 @@ export default function Campaign({ c, go }) {
           <button type="button" className="crumb" onClick={() => go('fleet')}><Icon n="back" s={14} />Campaigns</button>
           <h1>{c.name} <Pill tone={st.tone} dot>{st.label}</Pill><VerdictPill c={c} /></h1>
           <Goal text={c.goal} />
-          <p className="meta mono"><span>{c.id}</span><span>{v.source(c)}</span><span className="own"><Avatar name={own.name} />{own.name}</span></p>
+          <p className="meta mono">{research ? <Id v={c.id} /> : <span>{c.id}</span>}<span>{v.source(c)}</span><span className="own"><Avatar name={own.name} />{own.name}</span></p>
         </div>
         <div className="head-a">
           {c.live ? (
@@ -424,8 +430,15 @@ export default function Campaign({ c, go }) {
 
       {c.over && <p className="err" role="alert">This campaign {c.status === 'failed' ? 'failed' : 'was cancelled'}{c.stopWhy ? `: ${c.stopWhy}` : '.'}</p>}
       {c.live && c.pendingCommands > 0 && <p className="notice"><Icon n="clock" s={14} />{c.pendingCommands} request{c.pendingCommands > 1 ? 's' : ''} waiting for the agent service to pick up.</p>}
+      {research && tab !== 'live' && (
+        <p className={`answer-strip t-${vd?.tone || 'accent'}`}>
+          {vd ? <VerdictPill c={c} /> : <Pill tone="accent" dot>not yet verified</Pill>}
+          <span>{vd && bmA ? (c.research.benchmark?.plain || c.research.headline?.plain || sentence(bmA)) : vd ? vd.text : 'The held-out measurement has not been taken yet.'}</span>
+          <button type="button" className="link" onClick={() => setTab('live')}>See the evidence</button>
+        </p>
+      )}
       <section className="kpis">
-        {vd ? (
+        {research ? null : vd ? (
           <div className={`kpi hero vt t-${vd.tone}`}>
             <span className="lab">{c.metric.label} <Level k="verified" plain={vd.tone !== 'ok'} /><VerdictPill c={c} /></span>
             <strong>{res.score}</strong>
@@ -440,11 +453,11 @@ export default function Campaign({ c, go }) {
             <small><b className="c-ok">{fmtDelta(c.metric, score)}</b> vs baseline {fmtVal(c.metric, 0)}</small>
           </div>
         )}
-        <div className="kpi row"><Ring pct={c.cap > 0 ? spent / c.cap : 0} tone={spent / c.cap > 0.85 ? 'warn' : 'accent'}><b>{c.cap > 0 ? `${Math.round((spent / c.cap) * 100)}%` : '—'}</b></Ring><div><span className="lab">Spend</span><strong>$<Num v={spent} /></strong><small>{c.cap > 0 ? `of $${c.cap} cap` : 'no cap recorded'}</small></div></div>
+        <div className="kpi row"><Ring pct={c.cap > 0 ? spent / c.cap : 0} tone={spent / c.cap > 0.85 ? 'warn' : 'accent'}><b>{c.cap > 0 ? `${Math.round((spent / c.cap) * 100)}%` : '—'}</b></Ring><div><span className="lab">Spend</span><strong>{research && spent < 1 ? usd(spent) : <>$<Num v={spent} /></>}</strong><small>{c.cap > 0 ? `of $${c.cap} cap` : 'no cap recorded'}</small></div></div>
         <div className="kpi row"><Ring pct={c.elapsed / (c.clockH * 3600)} tone="agent"><Icon n="clock" /></Ring><div><span className="lab">Clock</span><strong>{tPlus(c.elapsed).slice(2)}</strong><small>{!c.live ? (c.life === 7 ? 'finished' : c.status) : `${Math.floor(left / 3600)}h ${Math.floor((left % 3600) / 60)}m left of ${c.clockH}h`}</small></div></div>
         <div className="kpi">
           <span className="lab">{v.Attempts}</span>
-          <strong><Num v={c.hyps.length} /></strong>
+          <strong><Num v={at.hyps.length} /></strong>
           <small><b className="c-ok">{kept.length} {wKept}</b> · <b className="c-accent">{live.length} {wLive}</b> · <b className={research ? 'muted' : 'c-bad'}>{dead.length} {wDead}</b></small>
         </div>
       </section>
@@ -457,13 +470,14 @@ export default function Campaign({ c, go }) {
 
       {tab === 'live' && (
         <>
-          <RunJournal c={c} live={live} onPick={setSel} onViewHypotheses={() => setTab('hyp')} />
+          {research && <Benchmark c={c} replay={replay} onPick={setSel} />}
+          <RunJournal c={at} live={live} onPick={setSel} onViewHypotheses={() => setTab('hyp')} />
           <div className="two wide-l">
-            <Feed c={c} onPick={setSel} />
+            <Feed c={at} onPick={setSel} />
             <div className="stack">
               <section className="card">
                 <header className="card-h"><h2><Icon n="results" />Score over time</h2><span className="muted">{v.chartHint}</span></header>
-                <ScoreChart c={c} onPick={setSel} />
+                <ScoreChart c={at} onPick={setSel} />
               </section>
             </div>
           </div>
@@ -494,7 +508,7 @@ export default function Campaign({ c, go }) {
                 {research && <Gap k="lineage" />}
               </div>
             </header>
-            {view === 'board' ? <Board c={c} onPick={setSel} /> : <Tree c={c} onPick={setSel} />}
+            {view === 'board' ? <Board c={at} onPick={setSel} /> : <Tree c={at} onPick={setSel} />}
           </section>
         </>
       )}

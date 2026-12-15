@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { GAPS, VERDICTS, VOCAB, reasonLabel } from './data'
+import { GAPS, GLOSSARY, VERDICTS, VOCAB, reasonLabel } from './data'
 
 const P = {
   fleet: 'M3 5h7v6H3zM14 5h7v4h-7zM14 12h7v7h-7zM3 14h7v5H3z',
@@ -75,6 +75,36 @@ export const VerdictPill = ({ c }) => {
   const v = verdictOf(c)
   return v && <Pill tone={v.tone} title={v.text}>{v.label}</Pill>
 }
+
+/** A word of jargon, explained in place by its title. */
+export const Term = ({ k, children }) => <span className="term" tabIndex={0} title={GLOSSARY[k]}>{children || k}</span>
+
+/** Long agent-written text: a comfortable measure, paragraph breaks kept, clamped to a few lines with a toggle. */
+export function Clamp({ text, lines = 3, className = '' }) {
+  const [open, setOpen] = useState(false)
+  if (!text) return null
+  const body = String(text).trim()
+  if (body.length <= lines * 90 && body.split('\n').length <= lines) return <p className={`prose ${className}`}>{body}</p>
+  return (
+    <div className="clamp">
+      <p className={`prose ${className}${open ? '' : ' clamped'}`} style={{ '--lines': lines }}>{body}</p>
+      <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Show more'}</button>
+    </div>
+  )
+}
+
+/** A long id: shortened, full value in the title, copied on click. */
+export function Id({ v, n = 12 }) {
+  const [ok, setOk] = useState(false)
+  if (!v) return null
+  const s = String(v)
+  const copy = (e) => { e.stopPropagation(); try { navigator.clipboard.writeText(s).then(() => { setOk(true); setTimeout(() => setOk(false), 1200) }, () => {}) } catch { /* clipboard unavailable */ } }
+  return <button type="button" className="id mono" title={`${s} · click to copy`} onClick={copy}>{ok ? 'copied' : s.length > n + 1 ? s.slice(0, n) + '…' : s}</button>
+}
+
+/** Dollars for reading: cents under $1 (never "$0" for real spend), whole dollars above. */
+export const usd = (v) => (v == null ? '—' : v > 0 && v < 1 ? '$' + v.toFixed(2) : '$' + v.toFixed(0))
+export const fmtDate = (iso, time) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', ...(time ? { hour: '2-digit', minute: '2-digit' } : {}) }) : '—')
 
 /** Goal text: clamped to three lines with a toggle when it is long, a plain paragraph otherwise. */
 export function Goal({ text = '' }) {

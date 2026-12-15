@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useSim, tPlus, fmtNum } from './store'
 import { GAPS, roleOf } from './data'
-import { Icon, Pill, Gap, verdictOf } from './ui'
+import { Icon, Pill, Gap, Term, Clamp, Id, verdictOf } from './ui'
 
 const stateTone = (s) => ({ supported: 'ok', upheld: 'ok', done: 'ok', refuted: 'bad', disputed: 'bad', failed: 'bad', abandoned: 'mute', retired: 'mute', proposed: 'accent', active: 'live', running: 'live' }[s] || 'mute')
 const words = (s) => String(s).replace(/_/g, ' ')
@@ -25,56 +25,63 @@ function More({ items, first = 6, noun, children }) {
   )
 }
 
-function Protocol({ c }) {
+export function Protocol({ c }) {
   const r = c.research, p = r.protocol
   if (!p) return r.counts?.protocol ? <section className="card"><header className="card-h"><h2><Icon n="lock" />Frozen protocol</h2></header><Loading c={c} n={1} /></section> : null
   return (
     <section className="card">
-      <header className="card-h"><h2><Icon n="lock" />Frozen protocol</h2><span className="muted">the evaluation the agents designed and froze before research began</span></header>
+      <header className="card-h"><h2><Icon n="lock" />Frozen protocol</h2><span className="muted">the evaluation the agents designed, then <Term k="freeze">froze</Term> before research began</span></header>
       <dl className="kv kv3">
-        <div><dt>Protocol sha256</dt><dd className="mono" title={p.sha}>{sha(p.sha)}</dd></div>
-        <div><dt>Partitions sha256</dt><dd className="mono" title={p.partitionsSha}>{sha(p.partitionsSha)}</dd></div>
+        <div><dt>Protocol sha256</dt><dd><Id v={p.sha} /></dd></div>
+        <div><dt>Partitions sha256</dt><dd><Id v={p.partitionsSha} /></dd></div>
         <div><dt>Frozen at</dt><dd className="mono">{p.frozenAt != null ? tPlus(p.frozenAt) : '—'}</dd></div>
         <div><dt>Direction</dt><dd>{p.direction || '—'}</dd></div>
         <div><dt>Metric names</dt><dd className="mono">{p.metricNames?.join(', ') || '—'}</dd></div>
         <div><dt>Reserved for the next round</dt><dd>{p.reserved == null ? '—' : p.reserved ? <Pill tone="accent">yes</Pill> : <Pill>no</Pill>}</dd></div>
       </dl>
-      {p.metric && <div className="pad-s proto-m"><span className="lab">Registered metric and decision rule</span><p>{p.metric}</p></div>}
     </section>
   )
 }
 
-function Ledger({ c }) {
+export function Ledger({ c }) {
   const r = c.research, list = r.ledger || []
   const n = r.counts?.ledger || list.length
+  const [f, setF] = useState('all')
   if (!n) return null
-  const by = {}
-  list.forEach((h) => { const k = h.state || 'unknown'; by[k] = (by[k] || 0) + 1 })
+  const count = (get) => list.reduce((acc, h) => { const k = get(h); if (k) acc[k] = (acc[k] || 0) + 1; return acc }, {})
+  const states = count((h) => h.state || 'unknown'), checks = count((h) => h.check)
+  const chips = [['all', 'All', list.length], ...Object.entries(states).map(([k, v]) => ['s:' + k, words(k), v, stateTone(k)]), ...Object.entries(checks).map(([k, v]) => ['c:' + k, `check ${words(k)}`, v, stateTone(k)])]
+  const shown = list.filter((h) => f === 'all' || (f.startsWith('s:') ? (h.state || 'unknown') === f.slice(2) : h.check === f.slice(2)))
   return (
     <section className="card">
       <header className="card-h">
-        <h2><Icon n="doc" />Hypothesis ledger <Gap k="lineage" /></h2>
-        <span className="muted">{n} scientific claim{n > 1 ? 's' : ''} with their fate · not the candidates, which are attempts{Object.keys(by).length > 0 && <> · {Object.entries(by).map(([k, v]) => `${v} ${words(k)}`).join(' · ')}</>}</span>
+        <h2><Icon n="doc" /><Term k="ledger">Hypothesis ledger</Term> <Gap k="lineage" /></h2>
+        <span className="muted">{n} scientific claim{n > 1 ? 's' : ''}, each with its fate · claims are not <Term k="candidate">candidates</Term></span>
       </header>
       <Loading c={c} n={n} />
+      {list.length > 0 && (
+        <div className="chips" role="tablist" aria-label="Filter claims">
+          {chips.map(([k, l, v, tone]) => <button key={k} type="button" role="tab" aria-selected={f === k} className={`chip${f === k ? ' on' : ''}${tone ? ` t-${tone}` : ''}`} onClick={() => setF(k)}>{l}<b>{v}</b></button>)}
+        </div>
+      )}
       <ul className="ledger">
-        <More items={list} noun="claims">
+        <More key={f} items={shown} first={5} noun="claims">
           {(h, i) => (
-            <li key={h.id || i}>
+            <li key={h.id || i} className={`t-${stateTone(h.state)}`}>
               <div className="ledger-h">
                 {h.state && <Pill tone={stateTone(h.state)}>{words(h.state)}</Pill>}
                 <span className="muted">second-agent check: {h.check ? <b className={`c-tone t-${stateTone(h.check)}`}>{words(h.check)}</b> : 'none recorded'}</span>
-                <span className="muted mono">{h.id}{h.author && ` · ${h.author}`}</span>
+                <span className="muted">{h.author && `by ${h.author} · `}<Id v={h.id} n={10} /></span>
               </div>
-              <p className="ledger-s">{h.statement || 'No statement was recorded.'}</p>
+              <Clamp text={h.statement || 'No statement was recorded.'} lines={3} className="ledger-s" />
               {(h.rationale || h.testPlan || h.history?.length > 0) && (
                 <details>
                   <summary>Rationale, test plan and history{h.history?.length > 0 && ` · ${h.history.length} note${h.history.length > 1 ? 's' : ''}`}</summary>
-                  {h.rationale && <p><b>Rationale</b>{h.rationale}</p>}
-                  {h.testPlan && <p><b>Test plan</b>{h.testPlan}</p>}
+                  {h.rationale && <div className="ledger-d"><span className="lab">Rationale</span><Clamp text={h.rationale} lines={4} /></div>}
+                  {h.testPlan && <div className="ledger-d"><span className="lab">Test plan</span><Clamp text={h.testPlan} lines={4} /></div>}
                   {h.history?.length > 0 && (
                     <ol className="ledger-hist">
-                      {h.history.map((x, j) => <li key={j}><time className="mono">{x.t != null ? tPlus(x.t) : '—'}</time><span>{x.state && <Pill tone={stateTone(x.state)}>{words(x.state)}</Pill>}{x.by && <small className="muted"> by {x.by}</small>}</span><span>{x.note}</span></li>)}
+                      {h.history.map((x, j) => <li key={j}><time className="mono">{x.t != null ? tPlus(x.t) : '—'}</time><span>{x.state && <Pill tone={stateTone(x.state)}>{words(x.state)}</Pill>}{x.by && <small className="muted"> by {x.by}</small>}</span><Clamp text={x.note} lines={2} /></li>)}
                     </ol>
                   )}
                 </details>
@@ -82,37 +89,53 @@ function Ledger({ c }) {
             </li>
           )}
         </More>
+        {list.length > 0 && !shown.length && <li className="muted">No claim matches this filter.</li>}
       </ul>
     </section>
   )
 }
 
-function Review({ c }) {
+const firstSentence = (t) => { const s = String(t).trim().split(/(?<=[.!?])\s|\n/)[0]; return s.length > 130 ? s.slice(0, 129) + '…' : s }
+
+export function Review({ c }) {
   const r = c.research, v = r.review
   if (!v) return r.counts?.reviewed ? <section className="card"><header className="card-h"><h2><Icon n="q" />Paper review</h2></header><Loading c={c} n={1} /></section> : null
-  const problems = v.problems || [], open = v.open ?? 0
+  const problems = v.problems || [], open = v.open ?? null
+  // Only the count of open problems is sent: a single problem can be labelled only when all or none are open.
+  const status = open === 0 ? ['resolved', 'ok'] : open != null && open >= problems.length ? ['still open', 'warn'] : null
   return (
     <section className="card">
       <header className="card-h">
         <h2><Icon n="q" />Paper review</h2>
-        <span className="muted">a referee read the paper before delivery · {problems.length} problem{problems.length === 1 ? '' : 's'} raised</span>
+        <span className="muted">a <Term k="referee">referee</Term> read the paper before delivery · {problems.length} problem{problems.length === 1 ? '' : 's'} raised{open != null && ` · ${open} still open`}</span>
       </header>
       {open > 0
-        ? <p className="notice review-open" role="alert"><Icon n="flag" s={14} /><b>{open} problem{open > 1 ? 's' : ''} still open at delivery.</b> Read the paper with them in mind.</p>
-        : v.open != null && <p className="pad-s c-ok review-ok"><Icon n="check" s={14} /> No problem was left open at delivery.</p>}
-      {v.summary && <p className="pad-s review-sum">{v.summary}</p>}
-      {problems.length > 0 && <ol className="review-p">{problems.map((p, i) => <li key={i}>{p}</li>)}</ol>}
+        ? <p className="notice review-open" role="alert"><Icon n="flag" s={14} /><span><b>{open} of {problems.length} problem{problems.length > 1 ? 's' : ''} still open at delivery.</b> Read the paper with them in mind.</span></p>
+        : open === 0 && <p className="pad-s c-ok review-ok"><Icon n="check" s={14} /> No problem was left open at delivery.</p>}
+      {v.summary && <div className="pad-s review-sum"><span className="lab">Referee's summary</span><Clamp text={v.summary} lines={3} /></div>}
+      {problems.length > 0 && (
+        <ol className="review-p">
+          {problems.map((p, i) => (
+            <li key={i}>
+              <details>
+                <summary><span className="review-n num">{i + 1}</span><span className="review-t">{firstSentence(p)}</span>{status ? <Pill tone={status[1]}>{status[0]}</Pill> : <span className="review-u"><Pill>status not sent</Pill>{i === 0 && <Gap k="reviewStatus" />}</span>}</summary>
+                <p className="prose">{String(p).trim()}</p>
+              </details>
+            </li>
+          ))}
+        </ol>
+      )}
       {(v.answer || v.recheck) && (
         <div className="review-qa">
-          {v.answer && <div><span className="lab">Writer's answer</span><p>{v.answer}</p></div>}
-          {v.recheck && <div><span className="lab">Referee's recheck</span><p>{v.recheck}</p></div>}
+          {v.answer && <div><span className="lab">Writer's answer</span><Clamp text={v.answer} lines={4} /></div>}
+          {v.recheck && <div><span className="lab">Referee's recheck</span><Clamp text={v.recheck} lines={4} /></div>}
         </div>
       )}
     </section>
   )
 }
 
-function Agents({ c }) {
+export function Agents({ c }) {
   const r = c.research, list = r.agents || []
   const n = r.counts?.agents || list.length
   if (!n) return null
@@ -127,9 +150,9 @@ function Agents({ c }) {
             <tbody>
               {list.map((a, i) => (
                 <tr key={a.id || i}>
-                  <td className="mono">{a.id || '—'}{a.parent && <small>from {a.parent}</small>}</td>
+                  <td>{a.id ? <Id v={a.id} n={10} /> : '—'}{a.parent && <small>from {a.parent}</small>}</td>
                   <td><span className={`role-dot t-${roleOf(a.role)[1]}`}><i />{a.role || '—'}</span></td>
-                  <td className="task" title={a.task}>{a.task ? (a.task.length > 180 ? a.task.slice(0, 179) + '…' : a.task) : '—'}</td>
+                  <td className="task">{a.task ? <Clamp text={a.task} lines={2} /> : '—'}</td>
                   <td>{a.state ? <Pill tone={stateTone(a.state)}>{words(a.state)}</Pill> : '—'}</td>
                   <td className="num">{a.turns ?? '—'}</td>
                 </tr>
@@ -142,7 +165,7 @@ function Agents({ c }) {
   )
 }
 
-function Rounds({ c, go, to }) {
+export function Rounds({ c, go, to }) {
   const s = useSim()
   const rd = c.research.round
   if (!rd || !(rd.previous || rd.next || rd.decision || rd.lineage?.length)) return null
@@ -165,7 +188,7 @@ function Rounds({ c, go, to }) {
   )
 }
 
-function Caveats({ c }) {
+export function Caveats({ c }) {
   const r = c.research, list = r.caveats || []
   const n = r.counts?.caveats || list.length
   if (!n) return null
@@ -173,7 +196,7 @@ function Caveats({ c }) {
     <section className="card">
       <header className="card-h"><h2><Icon n="flag" />Caveats</h2><span className="muted">attached to the result by the runtime</span></header>
       <Loading c={c} n={n} />
-      <ul className="caveats">{list.map((x, i) => <li key={i}>{x}</li>)}</ul>
+      <ul className="caveats">{list.map((x, i) => <li key={i}><Clamp text={x} lines={3} /></li>)}</ul>
     </section>
   )
 }
@@ -237,11 +260,13 @@ export function ResearchRecord({ c, go, to = 'c-', agents = true }) {
   if (!c.research) return null
   return (
     <>
+      <h2 className="sect">Scrutiny<small>what limits the result and who checked it</small></h2>
       <Caveats c={c} />
       <Review c={c} />
-      <Rounds c={c} go={go} to={to} />
-      <Protocol c={c} />
       <Ledger c={c} />
+      <h2 className="sect">How it was produced<small>the frozen evaluation and the programme this round belongs to</small></h2>
+      <Protocol c={c} />
+      <Rounds c={c} go={go} to={to} />
       {agents && <Agents c={c} />}
     </>
   )
