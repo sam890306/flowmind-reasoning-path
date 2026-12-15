@@ -4,8 +4,8 @@ import { HttpError } from './auth.js'
 
 export const VERDICTS = ['better', 'no_evidence', 'worse', 'not_tested']
 // Keys the list payload leaves out; they travel only with GET /api/campaigns/<id>.
-export const RESEARCH_HEAVY = ['protocol', 'ledger', 'review', 'agents', 'caveats', 'figures', 'artifacts']
-export const RESEARCH_LIMITS = { ledger: 300, history: 20, agents: 200, caveats: 50, problems: 100, figures: 100, artifacts: 200, lineage: 50, metricNames: 20 }
+export const RESEARCH_HEAVY = ['protocol', 'ledger', 'review', 'agents', 'caveats', 'figures', 'artifacts', 'benchmark']
+export const RESEARCH_LIMITS = { ledger: 300, history: 20, agents: 200, caveats: 50, problems: 100, figures: 100, artifacts: 200, lineage: 50, metricNames: 20, measurements: 300, metricKeys: 80 }
 
 const str = (v, max = 4000) => (v == null ? null : String(v).slice(0, max))
 const num = (v) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v))
@@ -24,6 +24,23 @@ const strings = (v, path, max, len) => list(v, path, max, (x) => str(x, len))
 /** Keep only the keys that carry a value, so a stored document never holds a null the UI must guard. */
 const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null))
 
+/** A { name: number } map as the evaluator reported it: finite numbers only, at most RESEARCH_LIMITS.metricKeys of them. */
+function numbers(v, path) {
+  obj(v, path)
+  const out = {}
+  for (const [k, x] of Object.entries(v)) {
+    if (Object.keys(out).length >= RESEARCH_LIMITS.metricKeys) break
+    if (typeof x === 'boolean' || x == null || x === '') continue
+    const n = Number(x)
+    if (Number.isFinite(n)) out[String(k).slice(0, 80)] = n
+  }
+  return out
+}
+const verdict = (v, path) => {
+  if (!VERDICTS.includes(v)) throw new HttpError(400, `${path} must be one of ${VERDICTS.join(', ')} or null`)
+  return v
+}
+
 export function isoDate(v, path) {
   const d = new Date(v)
   if (typeof v !== 'string' && typeof v !== 'number' || Number.isNaN(d.getTime())) throw new HttpError(400, `${path} must be an ISO-8601 date-time`)
@@ -32,10 +49,7 @@ export function isoDate(v, path) {
 
 const FIELDS = {
   kind: (v) => str(v, 40),
-  verdict: (v) => {
-    if (!VERDICTS.includes(v)) throw new HttpError(400, `state.research.verdict must be one of ${VERDICTS.join(', ')} or null`)
-    return v
-  },
+  verdict,
   score: num, baseline: num,
   comparedAgainst: (v) => str(v, 200),
   caveats: (v, p) => strings(v, p, RESEARCH_LIMITS.caveats, 1000),
@@ -77,6 +91,24 @@ const FIELDS = {
     obj(a, ap)
     return compact({ id: str(a.id, 80), role: str(a.role, 40), task: str(a.task, 1000), state: str(a.state, 40), turns: num(a.turns), parent: str(a.parent, 80) })
   }),
+  // The campaign's own benchmark: every campaign designs its metric, so names and count of the numbers are free.
+  benchmark: (v, p) => {
+    obj(v, p)
+    return compact({
+      metricText: str(v.metricText, 8000), direction: str(v.direction, 20), score: num(v.score), baseline: num(v.baseline),
+      verdict: v.verdict == null ? null : verdict(v.verdict, `${p}.verdict`), plain: str(v.plain, 2000),
+      heldout: v.heldout == null ? null : numbers(v.heldout, `${p}.heldout`),
+      heldoutBaseline: v.heldoutBaseline == null ? null : numbers(v.heldoutBaseline, `${p}.heldoutBaseline`),
+      measurements: v.measurements == null ? null : list(v.measurements, `${p}.measurements`, RESEARCH_LIMITS.measurements, (m, mp) => {
+        obj(m, mp)
+        return compact({
+          candidate: str(m.candidate, 80), hyp: str(m.hyp, 40), stage: str(m.stage, 40), score: num(m.score), t: num(m.t),
+          verdict: m.verdict == null ? null : str(m.verdict, 40),
+          metrics: m.metrics == null ? null : numbers(m.metrics, `${mp}.metrics`),
+        })
+      }),
+    })
+  },
   backends: (v, p) => { obj(v, p); return compact({ execution: str(v.execution, 80), agent: str(v.agent, 80) }) },
   spend: (v, p) => { obj(v, p); return compact({ settled: num(v.settled), held: num(v.held), unknownAtCeiling: num(v.unknownAtCeiling) }) },
   figures: (v, p) => strings(v, p, RESEARCH_LIMITS.figures, 200),

@@ -21,12 +21,15 @@ const CAMP_COLS = `id, owner_id, name, repo, sha, goal, metric, node, job, gpus,
   patch is not null as has_patch, report is not null as has_report,
   case when research is null then null else (research - '{${RESEARCH_HEAVY.join(',')}}'::text[]) || jsonb_build_object(
     'protocolSha', research->'protocol'->'sha',
+    'headline', case when research ? 'benchmark' then jsonb_strip_nulls(jsonb_build_object('heldout', research->'benchmark'->'heldout', 'plain', research->'benchmark'->'plain',
+      'score', research->'benchmark'->'score', 'baseline', research->'benchmark'->'baseline', 'direction', research->'benchmark'->'direction')) end,
     'counts', jsonb_build_object(
       'ledger', jsonb_array_length(coalesce(research->'ledger', '[]')), 'agents', jsonb_array_length(coalesce(research->'agents', '[]')),
       'caveats', jsonb_array_length(coalesce(research->'caveats', '[]')), 'figures', jsonb_array_length(coalesce(research->'figures', '[]')),
       'artifacts', jsonb_array_length(coalesce(research->'artifacts', '[]')),
       'problems', jsonb_array_length(coalesce(research->'review'->'problems', '[]')), 'open', research->'review'->'open',
-      'reviewed', research ? 'review', 'protocol', research ? 'protocol')) end as research`
+      'reviewed', research ? 'review', 'protocol', research ? 'protocol', 'benchmark', research ? 'benchmark',
+      'measurements', jsonb_array_length(coalesce(research->'benchmark'->'measurements', '[]')))) end as research`
 
 export async function labInfo() {
   const [lab] = await q('select * from lab where id = 1')
