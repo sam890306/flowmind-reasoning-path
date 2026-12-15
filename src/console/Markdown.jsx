@@ -39,7 +39,7 @@ export function Tex({ src, display }) {
 /* ---------- inline: math and code first, then **bold**, *italic*, [text](url) as plain text, ![alt](src) as a note ---------- */
 const OPEN = '\uE000', CLOSE = '\uE001'
 const SLOT = /\uE000(\d+)\uE001/
-const INLINE = /!\[([^\]]*)\]\([^)]*\)|\[([^\]]+)\]\([^)]*\)|\*\*([^*]+?)\*\*|__([^_]+?)__|(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])|(?<![\w_])_([^_\s][^_]*?)_(?![\w_])/g
+const INLINE = /!\[([^\]]*)\]\([^)]*\)|\[([^\]]+)\]\(([^)]*)\)|\*\*([^*]+?)\*\*|__([^_]+?)__|(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])|(?<![\w_])_([^_\s][^_]*?)_(?![\w_])/g
 
 /**
  * Lift code spans and formulas out of the text before any Markdown is read, so `_`, `*`, `^` and `\` inside a formula
@@ -84,6 +84,9 @@ function protect(text, key) {
 
 const restore = (str, slots) => str.split(SLOT).map((part, i) => (i % 2 ? slots[Number(part)] : part)).filter((x) => x !== '')
 
+// Set while one <Markdown> builds its elements (synchronously): href → URL to link to, or null to keep the text plain.
+let linkFor = null
+
 function spans(text, key, slots) {
   const out = []
   let last = 0, n = 0
@@ -91,9 +94,13 @@ function spans(text, key, slots) {
     if (m.index > last) out.push(...restore(text.slice(last, m.index), slots))
     const k = `${key}-${n++}`
     if (m[1] != null) out.push(<span key={k} className="md-fig">[figure: {m[1] || 'untitled'}]</span>)
-    else if (m[2] != null) out.push(<span key={k}>{spans(m[2], k, slots)}</span>)
-    else if (m[3] != null || m[4] != null) out.push(<strong key={k}>{spans(m[3] ?? m[4], k, slots)}</strong>)
-    else out.push(<em key={k}>{spans(m[5] ?? m[6], k, slots)}</em>)
+    else if (m[2] != null) {
+      // A link is plain text unless the caller vouches for it (the bundled manual does, for its own pages).
+      const to = linkFor && linkFor(m[3])
+      out.push(to ? <a key={k} href={to}>{spans(m[2], k, slots)}</a> : <span key={k}>{spans(m[2], k, slots)}</span>)
+    }
+    else if (m[4] != null || m[5] != null) out.push(<strong key={k}>{spans(m[4] ?? m[5], k, slots)}</strong>)
+    else out.push(<em key={k}>{spans(m[6] ?? m[7], k, slots)}</em>)
     last = m.index + m[0].length
   }
   if (last < text.length) out.push(...restore(text.slice(last), slots))
@@ -145,7 +152,17 @@ export function Prose({ text, className = '' }) {
 const cells = (line) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'))
 const isRule = (line) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line) && line.includes('-')
 
-export default function Markdown({ text }) {
+/**
+ * `link(href)` returns the URL an internal link should open, or null; without it every link is plain text.
+ * `anchorId(text)` gives h2 / h3 headings an id, so a page can be linked to by heading.
+ */
+export default function Markdown({ text, link = null, anchorId = null }) {
+  const outer = linkFor
+  linkFor = link
+  try { return markdownBlocks(text, link, anchorId) } finally { linkFor = outer }
+}
+
+function markdownBlocks(text, link, anchorId) {
   const lines = String(text ?? '').replace(/\r/g, '').split('\n')
   const out = []
   let i = 0
@@ -179,7 +196,7 @@ export default function Markdown({ text }) {
       if (found) { out.push(<div key={key()} className="tex-row"><Tex src={body.join('\n').trim()} display /></div>); i = j + 1; continue }
     }
     const h = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line)
-    if (h) { const Tag = `h${Math.min(4, h[1].length)}`; out.push(<Tag key={key()}>{inline(h[2], key())}</Tag>); i++; continue }
+    if (h) { const Tag = `h${Math.min(4, h[1].length)}`; out.push(<Tag key={key()} id={anchorId && h[1].length > 1 && h[1].length < 4 ? anchorId(h[2]) : undefined}>{inline(h[2], key())}</Tag>); i++; continue }
     if (/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(line)) { out.push(<hr key={key()} />); i++; continue }
     if (line.includes('|') && i + 1 < lines.length && isRule(lines[i + 1])) {
       const head = cells(line), rows = []
@@ -198,7 +215,7 @@ export default function Markdown({ text }) {
     if (/^\s{0,3}>/.test(line)) {
       const body = []
       while (i < lines.length && /^\s{0,3}>/.test(lines[i])) body.push(lines[i++].replace(/^\s{0,3}>\s?/, ''))
-      out.push(<blockquote key={key()}><Markdown text={body.join('\n')} /></blockquote>)
+      out.push(<blockquote key={key()}><Markdown text={body.join('\n')} link={link} /></blockquote>)
       continue
     }
     if (listItem(line)) {

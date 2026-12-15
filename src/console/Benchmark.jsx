@@ -6,6 +6,7 @@ import { tPlus } from './store'
 import { VERDICTS, vocab } from './data'
 import { analyse, sentence, summary, groups, seriesKeys, valueOf, fmtMetric, humanize } from './metrics'
 import { Icon, Pill, Gap, Term, Clamp, Emph, verdictOf } from './ui'
+import { ManualLink } from './tours/onboarding'
 
 const SPEEDS = [1, 5, 20] // minutes of campaign time per second of replay
 const TICK = 100
@@ -281,11 +282,11 @@ export default function Benchmark({ c, replay, onPick, metricsOpen = false }) {
 
   return (
     <section className={`card bench t-${before ? 'accent' : tone}`} aria-labelledby="bench-h">
-      <div className="bench-answer">
+      <div className="bench-answer" data-tour="result-answer">
         <div className="bench-top">
           <h2 id="bench-h">{before || c.life !== 7 ? 'Where the run stands' : 'The answer'}</h2>
           {before || c.life !== 7 ? <Pill tone="accent" dot>not yet verified</Pill> : vd && <Pill tone={vd.tone} title={VERDICTS[vd.key].text}>{vd.label}</Pill>}
-          {!before && c.life === 7 && <span className="muted small"><Term k="verdict">what is a verdict?</Term></span>}
+          {!before && c.life === 7 && <span className="muted small"><Term k="verdict">what is a verdict?</Term><ManualLink to="verdicts-explained" /></span>}
         </div>
         {before || c.life !== 7 ? (
           <p className="bench-say">
@@ -298,21 +299,21 @@ export default function Benchmark({ c, replay, onPick, metricsOpen = false }) {
             <p className="bench-say"><Emph text={bm.plain || sentence(a)} />{!bm.plain && <Gap k="plain" />}</p>
           )}
         {!before && c.life === 7 && a && !a.empty && (
-          <div className="bench-vis">
+          <div className="bench-vis" data-tour="result-picture">
             {a.pair && <Dumbbell pair={a.pair} tone={tone} label={a.pair.fromScore ? a.primary.label : humanize(a.pair.stem)} />}
             {a.ci && <IntervalPlot a={a} tone={tone} />}
           </div>
         )}
       </div>
 
-      <div className="bench-ladder">
-        <div className="bench-sub"><h3>Evidence over time</h3><span className="muted small">{v.onlyVerified}</span></div>
+      <div className="bench-ladder" data-tour="result-evidence">
+        <div className="bench-sub"><h3>Evidence over time <ManualLink to="evidence-and-replay" /></h3><span className="muted small">{v.onlyVerified}</span></div>
         <ReplayBar c={c} replay={replay} />
         <Ladder c={c} replay={replay} tone={tone} onPick={onPick} />
       </div>
 
       {(full?.metricText || r.protocol?.metric) && (
-        <div className="bench-reg">
+        <div className="bench-reg" data-tour="result-registered">
           <span className="lab">What was registered before the data was seen</span>
           <Clamp text={full?.metricText || r.protocol.metric} lines={2} />
         </div>

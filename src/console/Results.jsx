@@ -7,6 +7,7 @@ import { ResearchRecord, Named, Compared, Protocol, Ledger, Review, Agents, Roun
 import Benchmark, { useReplay, summaryOf } from './Benchmark'
 import { fmtMetric } from './metrics'
 import Markdown from './Markdown'
+import { PageTour, TourButton, ManualLink } from './tours/onboarding'
 
 function report(c) {
   const m = c.metric
@@ -52,15 +53,16 @@ function ResearchDetail({ c, go }) {
           <h1>{c.name} <Pill tone="ok" dot>Delivered</Pill><VerdictPill c={c} /></h1>
           <p className="meta"><Id v={c.id} /><span>materials <b>{v.sourceShort(c)}</b></span><span>delivered {fmtDate(c.deliveredAt, true)}</span><span>{tPlus(c.elapsed).slice(2)} h:m · {usd(spentOf(c))}</span></p>
         </div>
-        <div className="head-a"><Btn icon="arrow" onClick={() => go('c-' + c.id)}>Open the run</Btn></div>
+        <div className="head-a"><TourButton pageKey="result_v1" /><Btn icon="arrow" onClick={() => go('c-' + c.id)}>Open the run</Btn></div>
       </div>
-      <div className="question"><span className="lab">The question this round was asked</span><Goal text={c.goal} /></div>
+      <PageTour pageKey="result_v1" ready={Boolean(c.research.detailed)} />
+      <div className="question" data-tour="result-question"><span className="lab">The question this round was asked</span><Goal text={c.goal} /></div>
 
       <Benchmark c={c} replay={replay} onPick={() => go('c-' + c.id)} metricsOpen />
 
       <h2 className="sect">How it was produced<small>the frozen evaluation, the attempts and what was handed back</small></h2>
       <Protocol c={c} />
-      <div className="two">
+      <div className="two" data-tour="result-candidates">
         <section className="card">
           <header className="card-h"><h2><Icon n="check" />{v.keptHead}</h2><span className="muted">the one <Term k="candidate">candidate</Term> measured on <Term k="held-out">held-out data</Term></span></header>
           <ul className="grave">
@@ -77,9 +79,9 @@ function ResearchDetail({ c, go }) {
           </ul>
         </section>
       </div>
-      <section className="card">
+      <section className="card" data-tour="result-deliverables">
         <header className="card-h">
-          <h2><Icon n="doc" />Deliverables</h2>
+          <h2><Icon n="doc" />Deliverables <ManualLink to="paper-and-deliverables" /></h2>
           <div className="seg">{[['report', 'Paper'], ['patch', 'Pipeline'], ['get', 'Download']].map(([k, l]) => <button key={k} type="button" className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
         </header>
         {tab === 'report' && (c.reportText ? <div className="md-wrap"><article className="md"><Markdown text={c.reportText} /></article></div> : <p className="muted pad-s">{c.hasReport ? 'Loading the paper…' : 'No paper was attached to this delivery.'}</p>)}
@@ -247,7 +249,7 @@ function ResCard({ c, i, go }) {
   const vd = verdictOf(c), r = resultOf(c), n = c.research?.counts, sum = c.research ? summaryOf(c) : null
   const kept = c.hyps.filter((h) => h.stage === 'kept').length, dead = c.hyps.filter((h) => h.stage === 'discarded').length
   return (
-    <motion.button type="button" className={`card res${vd ? ` vt t-${vd.tone}` : ''}`} onClick={() => go('r-' + c.id)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * 0.06 }}>
+    <motion.button type="button" data-tour={i === 0 ? 'results-card' : undefined} className={`card res${vd ? ` vt t-${vd.tone}` : ''}`} onClick={() => go('r-' + c.id)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * 0.06 }}>
       <span className="res-h"><b>{c.name}</b>{vd ? <VerdictPill c={c} /> : <Level k="verified" />}</span>
       {sum ? (
         <>
@@ -283,8 +285,9 @@ export default function Results({ go, pick }) {
   const done = delivered.filter((c) => pickF === 'all' || groupOf(c) === pickF)
   return (
     <>
-      <div className="head"><div><h1>Results</h1><p className="sub">Three levels of evidence. Screening and promoted numbers guide the search; only the verified number is reported.</p></div></div>
-      <section className="levels">
+      <PageTour pageKey="results_v1" />
+      <div className="head"><div><h1>Results</h1><p className="sub">Three levels of evidence. Screening and promoted numbers guide the search; only the verified number is reported.</p></div><div className="head-a"><TourButton pageKey="results_v1" /></div></div>
+      <section className="levels" data-tour="results-levels">
         <div><Level k="screening" /><span>engine's first measurement</span></div>
         <div><Level k="promoted" /><span>isolated re-measurement</span></div>
         <div><Level k="verified" /><span>trusted verifier on a clean checkout, held-out data</span></div>
@@ -292,7 +295,7 @@ export default function Results({ go, pick }) {
       {anyResearch && (
         <>
           <p className="muted small">Open research: screening and promoted are scores on public data; verified is one held-out measurement after finalize. The verdict is the registered test's answer, and a positive change without it is not a success.</p>
-          <div className="seg" role="tablist" aria-label="Filter results by verdict">
+          <div className="seg" role="tablist" aria-label="Filter results by verdict" data-tour="results-filter">
             {[['all', 'All', delivered.length], ...['better', 'no_evidence', 'worse', 'not_tested', 'none'].map((k) => [k, VERDICTS[k].label, groups[k]]), ['code', 'Code optimisation', groups.code]].filter(([k, , n]) => k === 'all' || n > 0).map(([k, l, n]) => (
               <button key={k} type="button" role="tab" aria-selected={pickF === k} className={pickF === k ? 'on' : ''} onClick={() => setF(k)}>{l} · {n}</button>
             ))}

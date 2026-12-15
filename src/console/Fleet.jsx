@@ -4,6 +4,7 @@ import { useSim, act, can, whyNot, spentOf, fmtVal, fmtDelta, resultOf, tPlus, u
 import { vocab, isResearch } from './data'
 import { Icon, Pill, Num, Spark, Bar, Btn, Avatar, campStatus, Level, Gap, Id, usd, fmtDate, VerdictPill, verdictOf } from './ui'
 import { summaryOf } from './Benchmark'
+import { PageTour, TourButton } from './tours/onboarding'
 
 export const LifeStrip = ({ c, big }) => (
   <ol className={`life${big ? ' big' : ''}`}>
@@ -140,18 +141,22 @@ export default function Fleet({ go }) {
   const used = s.slots.filter((x) => x !== null).length
   return (
     <>
+      <PageTour pageKey="fleet_v1" />
       <div className="head">
-        <div>
+        <div data-tour="fleet-head">
           <h1>Campaigns</h1>
-          <p className="sub">Each campaign is one persistent agent working one repo toward one metric, on its owner's compute.</p>
+          <p className="sub">{anyResearch
+            ? 'Each campaign is one question asked of one set of materials, with a budget and a clock. Agents design the test, do the research, and report what the test found.'
+            : "Each campaign is one persistent agent working one repo toward one metric, on its owner's compute."}</p>
         </div>
         <div className="head-a">
+          <TourButton pageKey="fleet_v1" />
           <label className="check" htmlFor="mine"><input id="mine" type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} />Only mine</label>
           <Btn icon="plus" kind="primary" disabled={!can('create')} why={whyNot('create')} onClick={() => setOpen(true)}>New campaign</Btn>
         </div>
       </div>
 
-      <section className="kpis">
+      <section className="kpis" data-tour="fleet-kpis">
         <div className="kpi"><span className="lab">Running now</span><strong><Num v={all.length} /></strong><small>{liveH} hypotheses in flight</small></div>
         <div className="kpi"><span className="lab">Hypotheses settled</span><strong><Num v={tested} /></strong><small>kept or discarded, with a reason</small></div>
         <div className="kpi"><span className="lab">Verified deliveries</span><strong><Num v={done.length} /></strong><small>{anyResearch ? 'patch + REPORT.md, or paper + pipeline + audit trail' : 'patch + REPORT.md handed back'}</small></div>
@@ -211,7 +216,7 @@ export default function Fleet({ go }) {
       )}
 
       {done.length > 0 && (
-        <section className="card">
+        <section className="card" data-tour="fleet-delivered">
           <header className="card-h"><h2><Icon n="results" />Delivered</h2><a className="more" href="#results" onClick={(e) => { e.preventDefault(); go('results') }}>All results</a></header>
           <div className="tbl-wrap">
             <table className="tbl">

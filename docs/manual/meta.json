@@ -1,0 +1,60 @@
+{
+  "title": {
+    "en": "User manual",
+    "zh-CN": "使用手册"
+  },
+  "sections": [
+    {
+      "id": "introduction",
+      "title": {
+        "en": "Introduction",
+        "zh-CN": "简介"
+      },
+      "pages": [
+        "what-this-console-is",
+        "getting-started"
+      ]
+    },
+    {
+      "id": "reading-results",
+      "title": {
+        "en": "Reading results",
+        "zh-CN": "阅读结果"
+      },
+      "pages": [
+        "reading-a-result",
+        "verdicts-explained",
+        "evidence-and-replay",
+        "frozen-protocol",
+        "candidates-and-ledger",
+        "paper-review",
+        "paper-and-deliverables",
+        "rounds"
+      ]
+    },
+    {
+      "id": "running-research",
+      "title": {
+        "en": "Running research",
+        "zh-CN": "开展研究"
+      },
+      "pages": [
+        "campaign-lifecycle",
+        "what-you-can-control",
+        "spend-budgets-roles"
+      ]
+    },
+    {
+      "id": "reference",
+      "title": {
+        "en": "Reference",
+        "zh-CN": "参考"
+      },
+      "pages": [
+        "glossary",
+        "troubleshooting",
+        "for-operators"
+      ]
+    }
+  ]
+}

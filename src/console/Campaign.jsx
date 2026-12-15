@@ -5,6 +5,7 @@ import { ROLE_SHARE, roleOf, vocab, isResearch, reasonLabel } from './data'
 import { Icon, Pill, Num, Ring, Bar, Btn, Avatar, campStatus, Level, stageTone, stageLabel, srcOf, Gap, Goal, Id, Term, Clamp, Emph, usd, VerdictPill, verdictOf } from './ui'
 import Benchmark, { useReplay, viewAt, analysisOf } from './Benchmark'
 import { sentence } from './metrics'
+import { PageTour, TourButton } from './tours/onboarding'
 import { ResearchRecord, Backends, Named, Compared, hasRecord } from './Research'
 
 function RunJournal({ c, live, onPick, onViewHypotheses }) {
@@ -21,7 +22,7 @@ function RunJournal({ c, live, onPick, onViewHypotheses }) {
   const linkedHypothesis = last?.hyp && c.hyps.some((h) => h.id === last.hyp)
 
   return (
-    <section className="run-journal" aria-labelledby="run-journal-heading">
+    <section className="run-journal" aria-labelledby="run-journal-heading" data-tour="run-journal">
       <header className="run-journal-head">
         <h2 id="run-journal-heading">Run journal</h2>
         <p className="run-status"><Pill tone={status.tone} dot>{status.label}</Pill>{phase && <span>{phase}</span>}{research && <Gap k="phases" />}</p>
@@ -296,7 +297,7 @@ function Feed({ c, onPick }) {
   const open = c.questions.filter((q) => !q.answer)
   const send = (e) => { e.preventDefault(); if (note.trim()) { act.steer(c, note.trim()); setNote('') } }
   return (
-    <section className="card feed">
+    <section className="card feed" data-tour="run-feed">
       <header className="card-h">
         <h2><i className={`dot ${c.paused || !c.live ? '' : 'live'}`} />Live feed{research && <><Gap k="live" /><Gap k="questions" /></>}</h2>
         <div className="seg" role="tablist" aria-label="Filter feed">
@@ -418,6 +419,7 @@ export default function Campaign({ c, go }) {
           <p className="meta mono">{research ? <Id v={c.id} /> : <span>{c.id}</span>}<span>{v.source(c)}</span><span className="own"><Avatar name={own.name} />{own.name}</span></p>
         </div>
         <div className="head-a">
+          {research && <><PageTour pageKey="campaign_v1" ready={tab === 'live' && Boolean(c.research.detailed)} /><TourButton pageKey="campaign_v1" /></>}
           {c.live ? (
             <>
               {research && <Gap k="commands" />}
@@ -437,7 +439,7 @@ export default function Campaign({ c, go }) {
           <button type="button" className="link" onClick={() => setTab('live')}>See the evidence</button>
         </p>
       )}
-      <section className="kpis">
+      <section className="kpis" data-tour="run-kpis">
         {research ? null : vd ? (
           <div className={`kpi hero vt t-${vd.tone}`}>
             <span className="lab">{c.metric.label} <Level k="verified" plain={vd.tone !== 'ok'} /><VerdictPill c={c} /></span>
@@ -462,7 +464,7 @@ export default function Campaign({ c, go }) {
         </div>
       </section>
 
-      <div className="tabs" role="tablist">
+      <div className="tabs" role="tablist" data-tour="run-tabs">
         {[['live', 'Overview'], ['hyp', `${v.Attempts} · ${c.hyps.length}`], ...(record ? [['record', `Research record${c.research.counts?.open > 0 ? ` · ${c.research.counts.open} open` : ''}`]] : []), ['spend', 'Spend and compute']].map(([k, l]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>
         ))}

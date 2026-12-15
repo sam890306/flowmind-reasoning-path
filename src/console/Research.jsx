@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useSim, tPlus, fmtNum } from './store'
 import { GAPS, roleOf } from './data'
 import { Icon, Pill, Gap, Term, Clamp, Id, verdictOf } from './ui'
+import { ManualLink } from './tours/onboarding'
 
 const stateTone = (s) => ({ supported: 'ok', upheld: 'ok', done: 'ok', refuted: 'bad', disputed: 'bad', failed: 'bad', abandoned: 'mute', retired: 'mute', proposed: 'accent', active: 'live', running: 'live' }[s] || 'mute')
 const words = (s) => String(s).replace(/_/g, ' ')
@@ -30,7 +31,7 @@ export function Protocol({ c }) {
   if (!p) return r.counts?.protocol ? <section className="card"><header className="card-h"><h2><Icon n="lock" />Frozen protocol</h2></header><Loading c={c} n={1} /></section> : null
   return (
     <section className="card">
-      <header className="card-h"><h2><Icon n="lock" />Frozen protocol</h2><span className="muted">the evaluation the agents designed, then <Term k="freeze">froze</Term> before research began</span></header>
+      <header className="card-h"><h2><Icon n="lock" />Frozen protocol <ManualLink to="frozen-protocol" /></h2><span className="muted">the evaluation the agents designed, then <Term k="freeze">froze</Term> before research began</span></header>
       <dl className="kv kv3">
         <div><dt>Protocol sha256</dt><dd><Id v={p.sha} /></dd></div>
         <div><dt>Partitions sha256</dt><dd><Id v={p.partitionsSha} /></dd></div>
@@ -53,9 +54,9 @@ export function Ledger({ c }) {
   const chips = [['all', 'All', list.length], ...Object.entries(states).map(([k, v]) => ['s:' + k, words(k), v, stateTone(k)]), ...Object.entries(checks).map(([k, v]) => ['c:' + k, `check ${words(k)}`, v, stateTone(k)])]
   const shown = list.filter((h) => f === 'all' || (f.startsWith('s:') ? (h.state || 'unknown') === f.slice(2) : h.check === f.slice(2)))
   return (
-    <section className="card">
+    <section className="card" data-tour="result-ledger">
       <header className="card-h">
-        <h2><Icon n="doc" /><Term k="ledger">Hypothesis ledger</Term> <Gap k="lineage" /></h2>
+        <h2><Icon n="doc" /><Term k="ledger">Hypothesis ledger</Term> <ManualLink to="candidates-and-ledger" /><Gap k="lineage" /></h2>
         <span className="muted">{n} scientific claim{n > 1 ? 's' : ''}, each with its fate · claims are not <Term k="candidate">candidates</Term></span>
       </header>
       <Loading c={c} n={n} />
@@ -104,9 +105,9 @@ export function Review({ c }) {
   // Only the count of open problems is sent: a single problem can be labelled only when all or none are open.
   const status = open === 0 ? ['resolved', 'ok'] : open != null && open >= problems.length ? ['still open', 'warn'] : null
   return (
-    <section className="card">
+    <section className="card" data-tour="result-review">
       <header className="card-h">
-        <h2><Icon n="q" />Paper review</h2>
+        <h2><Icon n="q" />Paper review <ManualLink to="paper-review" /></h2>
         <span className="muted">a <Term k="referee">referee</Term> read the paper before delivery · {problems.length} problem{problems.length === 1 ? '' : 's'} raised{open != null && ` · ${open} still open`}</span>
       </header>
       {open > 0
@@ -281,7 +282,7 @@ export function GapsCard() {
   const list = Object.entries(GAPS)
   return (
     <section className="card" id="gaps">
-      <header className="card-h"><h2><Icon n="flag" />Gaps with the open-research backend</h2><span className="muted">{list.length} features kept in the console that the research backend does not feed or obey yet · each is marked <Gap k="live" note="This is what a gap marker looks like." /> where it appears</span></header>
+      <header className="card-h"><h2><Icon n="flag" />Gaps with the open-research backend <ManualLink to="what-you-can-control" /></h2><span className="muted">{list.length} features kept in the console that the research backend does not feed or obey yet · each is marked <Gap k="live" note="This is what a gap marker looks like." /> where it appears</span></header>
       <ol className="gaps">
         {list.map(([k, [what, why]]) => <li key={k}><b>{what}</b><span>{why}</span><code className="mono muted">{k}</code></li>)}
       </ol>
