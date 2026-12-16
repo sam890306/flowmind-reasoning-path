@@ -56,12 +56,11 @@ npx vite preview --outDir dist-demo      # or: cd dist-demo && python3 -m http.s
 
 ## Onboarding and manual
 
-The console teaches itself: a first-visit welcome, one guided tour per page (driver.js, themed in `console.css`), a Help menu in the navigation, and a user manual at `#manual`. Tours and manual exist in English and Simplified Chinese; the rest of the interface is English. What a person has seen, and their language, are kept in `localStorage` (`ar-tour-seen:<user id>:<page key>`, `ar-lang`); nothing is stored on the server.
+The console teaches itself: a first-visit welcome, one guided tour per page (driver.js, themed in `console.css`), a Help menu in the navigation, and a user manual at `#manual`. The console, its tours and its manual are English-only. What a person has seen is kept in `localStorage` (`ar-tour-seen:<user id>:<page key>`); nothing is stored on the server.
 
-- **Add a tour step.** Put `data-tour="name"` on the element, add `step('page_v1.name', { anchor: 'name' })` to the tour in `src/console/tours/registry.js`, and write `page_v1.name.title` and `.body` in `src/console/tours/copy.js` for every language. A step whose anchor is not on screen is skipped, so a panel that only some campaigns have is safe to point at. When a tour's content changes, bump its key (`result_v1` → `result_v2`) so people who saw the old one are offered the new one.
+- **Add a tour step.** Put `data-tour="name"` on the element, add `step('page_v1.name', { anchor: 'name' })` to the tour in `src/console/tours/registry.js`, and write `page_v1.name.title` and `.body` in `src/console/tours/copy.js`. A step whose anchor is not on screen is skipped, so a panel that only some campaigns have is safe to point at. When a tour's content changes, bump its key (`result_v1` → `result_v2`) so people who saw the old one are offered the new one.
 - **Add a tour.** Add an entry to `TOURS` (with the `sources` files that hold its anchors) and mount `<PageTour pageKey="…"/>` and `<TourButton pageKey="…"/>` on the page.
-- **Add a manual page.** Write `docs/manual/<slug>.md` and `docs/manual/<slug>.zh-CN.md` (same headings, a single `# ` title, 150–450 words) and list the slug in a section of `docs/manual/meta.json`. Link between pages with `[text](other-slug)` or `[text](other-slug#heading-anchor)`. Formulas and tables work as in a delivered paper.
+- **Add a manual page.** Write `docs/manual/<slug>.md` (a single `# ` title, 150–450 words) and list the slug in a section of `docs/manual/meta.json`. Link between pages with `[text](other-slug)` or `[text](other-slug#heading-anchor)`. Formulas and tables work as in a delivered paper.
 - **Link from the UI.** `<ManualLink to="slug" />` renders the small "?" that opens that page.
-- **Add a language.** Add it to `LANGS` and `COPY` in `copy.js`, add `<slug>.<lang>.md` files, a title per section in `meta.json`, and a button in `LangSwitch`.
 
-`npm test` checks that every copy key and manual page exists in every language, that every tour anchor is in the source of its page, that `meta.json` lists exactly the files present, and that no manual link points at a missing page or heading.
+`npm test` checks that every tour step has its copy, that every tour anchor is in the source of its page, that `meta.json` lists exactly the files present, and that no manual link points at a missing page or heading.

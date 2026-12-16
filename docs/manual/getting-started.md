@@ -24,11 +24,7 @@ The public demo is a **read-only snapshot** of real runs. There is no sign-in: y
 - **Results** lists delivered answers and lets you filter them by verdict.
 - **Usage** shows spend, and the list of gaps with the research backend.
 - **Access** shows people, roles and tokens.
-- **Help** (the question mark in the navigation) opens a tour of the page you are on, this manual, and the language switch.
-
-## Language
-
-Only the tours and this manual are translated into Chinese. The rest of the console is in English. Switch language from Help or at the top of the manual.
+- **Help** (the question mark in the navigation) opens a tour of the page you are on and this manual.
 
 ## A good first five minutes
 

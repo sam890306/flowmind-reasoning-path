@@ -4,13 +4,14 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import 'driver.js/dist/driver.css'
 import { S, DEMO } from '../store'
-import { Icon, Gap } from '../ui'
+import { Icon } from '../ui'
 import { t } from './copy'
 import { TOURS, WELCOME_KEY } from './registry'
-import { isSeen, markSeen, clearSeen, storedLang, storeLang, resolveLang } from './persist'
+import { isSeen, markSeen, clearSeen } from './persist'
 
-/* ---------- a small store: language, the tour of the page on screen, whether the welcome is open ---------- */
-const state = { lang: resolveLang(storedLang(), typeof navigator === 'undefined' ? '' : navigator.language), page: null, welcome: null }
+/* ---------- a small store: the tour of the page on screen, whether the welcome is open ---------- */
+// The console is English-only; `lang` stays in the copy lookups so a language can be added in one place later.
+const state = { lang: 'en', page: null, welcome: null }
 const subs = new Set()
 let rev = 0
 const emit = () => { rev++; subs.forEach((f) => f()) }
@@ -18,7 +19,6 @@ export function useOnboarding() {
   useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f) }, () => rev)
   return state
 }
-export const setLang = (lang) => { state.lang = lang; storeLang(lang); emit() }
 const uid = () => S.me || 'anon'
 
 /** Hook points for product analytics. None exists, so these do nothing; replace them to observe tours. */
@@ -132,20 +132,7 @@ export function Welcome({ go }) {
           <button type="button" className="btn" onClick={manual}>{t(o.lang, 'ui.welcomeManual')}</button>
           <button type="button" className="btn btn-ghost" onClick={later}>{t(o.lang, 'ui.welcomeLater')}</button>
         </div>
-        <LangSwitch />
       </div>
-    </div>
-  )
-}
-
-export function LangSwitch() {
-  const o = useOnboarding()
-  return (
-    <div className="lang" role="group" aria-label={t(o.lang, 'ui.language')}>
-      <div className="seg">
-        {[['en', 'EN'], ['zh-CN', '中文']].map(([k, l]) => <button key={k} type="button" className={o.lang === k ? 'on' : ''} aria-pressed={o.lang === k} onClick={() => setLang(k)}>{l}</button>)}
-      </div>
-      <Gap k="language" />
     </div>
   )
 }
@@ -179,8 +166,6 @@ export function HelpMenu({ go }) {
           <button type="button" role="menuitem" disabled={!o.page} onClick={run(() => startTour(o.page))}><Icon n="play" s={15} />{o.page ? t(o.lang, 'ui.tourThisPage') : t(o.lang, 'ui.noTourHere')}</button>
           <button type="button" role="menuitem" onClick={run(() => go('manual'))}><Icon n="doc" s={15} />{t(o.lang, 'ui.userManual')}</button>
           <button type="button" role="menuitem" onClick={run(openWelcome)}><Icon n="bolt" s={15} />{t(o.lang, 'ui.replayWelcome')}</button>
-          <div className="help-lang"><span>{t(o.lang, 'ui.language')}</span><LangSwitch /></div>
-          <small className="muted">{t(o.lang, 'ui.langNote')}</small>
         </div>
       )}
     </>

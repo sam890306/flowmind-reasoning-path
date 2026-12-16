@@ -16,7 +16,7 @@ const meta = JSON.parse(read('docs/manual/meta.json'))
 const slugs = meta.sections.flatMap((s) => s.pages)
 const fileOf = (slug, lang) => `docs/manual/${slug}${lang === 'en' ? '' : '.' + lang}.md`
 
-test('every copy key exists in every language, and no text is empty', () => {
+test('every copy key exists in every listed language, and no text is empty', () => {
   const en = leaves(COPY.en).sort()
   for (const lang of LANGS) {
     assert.deepEqual(leaves(COPY[lang]).sort(), en, `copy keys differ in ${lang}`)
@@ -24,7 +24,7 @@ test('every copy key exists in every language, and no text is empty', () => {
   }
 })
 
-test('every tour step has a title and a body in every language', () => {
+test('every tour step has a title and a body', () => {
   for (const [pageKey, tour] of Object.entries(TOURS)) {
     assert.match(pageKey, /_v\d+$/, `${pageKey} must be versioned`)
     assert.ok(tour.steps.length >= 4 && tour.steps.length <= 10, `${pageKey} has ${tour.steps.length} steps`)
@@ -52,7 +52,7 @@ test('every tour hands off to a manual page that exists', () => {
   }
 })
 
-test('meta.json lists exactly the manual files present, in both languages', () => {
+test('meta.json lists exactly the manual files present', () => {
   assert.equal(new Set(slugs).size, slugs.length, 'a page is listed twice')
   const expected = slugs.flatMap((s) => LANGS.map((l) => path.basename(fileOf(s, l)))).sort()
   const present = fs.readdirSync(manualDir).filter((f) => f.endsWith('.md')).sort()
@@ -60,7 +60,7 @@ test('meta.json lists exactly the manual files present, in both languages', () =
   for (const s of meta.sections) for (const l of LANGS) assert.ok(s.title[l], `section ${s.id} has no ${l} title`)
 })
 
-test('every manual page has a title, the same structure in both languages, and a sensible length', () => {
+test('every manual page has a title, unique heading anchors and a sensible length', () => {
   for (const slug of slugs) {
     const en = outline(read(fileOf(slug, 'en')))
     for (const lang of LANGS) {

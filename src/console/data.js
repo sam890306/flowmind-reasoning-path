@@ -176,7 +176,6 @@ export const GAPS = {
   lineage: ['Candidate lineage and ledger links', 'Candidates carry no parent, and ledger hypotheses are not linked to the candidates that test them.'],
   plain: ['Plain-language meaning of the headline number', 'The runtime does not yet write a plain-language statement of what the headline number means; this sentence is assembled by the console from metric names.'],
   reviewStatus: ['Status of each review problem', 'Only the number of problems still open at delivery is sent, not which ones, so a single problem cannot be marked resolved or open unless all or none are.'],
-  language: ['Interface language', 'Only the guided tours and the user manual are translated (English and Simplified Chinese). The rest of the console is in English.'],
   figures: ['Figures', 'Only file names are sent. The image files are not uploaded, so they cannot be shown or downloaded.'],
   artifacts: ['Artifacts and audit trail', 'Only file names are sent. The paper and the pipeline diff are uploaded; the other delivered files and the audit trail are not.'],
 }

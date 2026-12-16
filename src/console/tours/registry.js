@@ -3,7 +3,7 @@
 // suffix, and people who saw the old one are offered the new one.
 //
 // To add a step: put data-tour="name" on the element, add step('page_v1.name', { anchor: 'name' }) below, and write
-// `page_v1.name.title` / `.body` in copy.js for every language. `sources` lists the files that must contain the
+// `page_v1.name.title` / `.body` in copy.js. `sources` lists the files that must contain the
 // anchors; tests/onboarding.test.js checks both.
 
 export const anchor = (name) => `[data-tour="${name}"]`
