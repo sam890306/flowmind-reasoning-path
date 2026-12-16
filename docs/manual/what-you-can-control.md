@@ -27,7 +27,6 @@ The console was first built for code-optimisation campaigns. For research campai
 - **Files.** Figures and artifacts are listed by name only.
 - **Plain-language meaning.** The answer sentence is assembled by the console.
 - **Review status.** Only the number of open problems is sent.
-- **Language.** Only the tours and this manual are translated.
 
 ## Related
 

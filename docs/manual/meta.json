@@ -1,14 +1,12 @@
 {
   "title": {
-    "en": "User manual",
-    "zh-CN": "使用手册"
+    "en": "User manual"
   },
   "sections": [
     {
       "id": "introduction",
       "title": {
-        "en": "Introduction",
-        "zh-CN": "简介"
+        "en": "Introduction"
       },
       "pages": [
         "what-this-console-is",
@@ -18,8 +16,7 @@
     {
       "id": "reading-results",
       "title": {
-        "en": "Reading results",
-        "zh-CN": "阅读结果"
+        "en": "Reading results"
       },
       "pages": [
         "reading-a-result",
@@ -35,8 +32,7 @@
     {
       "id": "running-research",
       "title": {
-        "en": "Running research",
-        "zh-CN": "开展研究"
+        "en": "Running research"
       },
       "pages": [
         "campaign-lifecycle",
@@ -47,8 +43,7 @@
     {
       "id": "reference",
       "title": {
-        "en": "Reference",
-        "zh-CN": "参考"
+        "en": "Reference"
       },
       "pages": [
         "glossary",

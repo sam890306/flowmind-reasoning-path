@@ -1,18 +1,17 @@
-// The user manual, in the app: Markdown pages bundled from docs/manual (one `<slug>.md` + `<slug>.zh-CN.md` pair per
-// page, sections and order in meta.json). Routes: #manual, #manual/<slug>, #manual/<slug>/<heading>.
+// The user manual, in the app: Markdown pages bundled from docs/manual (one `<slug>.md` per page, sections and
+// order in meta.json). Routes: #manual, #manual/<slug>, #manual/<slug>/<heading>.
 // Loaded as its own chunk the first time the manual is opened; works the same in the static demo build.
 import { useEffect, useMemo, useState } from 'react'
 import Markdown from './Markdown'
 import { Icon } from './ui'
 import { slugify, outline } from './manual/slug'
-import { useOnboarding, LangSwitch } from './tours/onboarding'
 import META from '../../docs/manual/meta.json'
 
 const FILES = import.meta.glob('../../docs/manual/*.md', { query: '?raw', import: 'default', eager: true })
 const PAGES = {}
 for (const [file, text] of Object.entries(FILES)) {
-  const m = /([^/]+?)(\.zh-CN)?\.md$/.exec(file)
-  ;(PAGES[m[1]] ||= {})[m[2] ? 'zh-CN' : 'en'] = text
+  const m = /([^/]+?)\.md$/.exec(file)
+  ;(PAGES[m[1]] ||= {}).en = text
 }
 const ORDER = META.sections.flatMap((s) => s.pages)
 const textOf = (slug, lang) => PAGES[slug]?.[lang] ?? PAGES[slug]?.en ?? ''
@@ -20,11 +19,10 @@ const plain = (md) => md.replace(/```[\s\S]*?```/g, ' ').replace(/[#*_`>|]|\]\([
 
 const UI = {
   en: { manual: 'User manual', search: 'Search the manual', none: 'Nothing matches.', prev: 'Previous', next: 'Next', onPage: 'On this page', missing: 'This page does not exist.', results: 'results' },
-  'zh-CN': { manual: '使用手册', search: '搜索手册', none: '没有匹配的内容。', prev: '上一页', next: '下一页', onPage: '本页内容', missing: '没有这个页面。', results: '条结果' },
 }
 
 export default function Manual({ route }) {
-  const { lang } = useOnboarding()
+  const lang = 'en' // the console is English-only
   const [, rawSlug, rawAnchor] = route.split('/')
   const slug = rawSlug && PAGES[rawSlug] ? rawSlug : rawSlug ? null : ORDER[0]
   const anchor = rawAnchor ? decodeURIComponent(rawAnchor) : null
@@ -58,7 +56,7 @@ export default function Manual({ route }) {
   return (
     <div className="manual" lang={lang}>
       <nav className="manual-toc" aria-label={ui.manual}>
-        <div className="manual-top"><b>{ui.manual}</b><LangSwitch /></div>
+        <div className="manual-top"><b>{ui.manual}</b></div>
         <label className="manual-search"><Icon n="q" s={15} /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ui.search} aria-label={ui.search} /></label>
         {hits ? (
           <ul className="manual-hits" aria-live="polite">
